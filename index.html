@@ -7,7 +7,10 @@
   <title>CONEL — Complex Blueprint Logo Intro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -16,16 +19,108 @@
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="drafting-grid" aria-hidden="true"></div>
 
-  <!-- Navbar bar (appears cleanly once logo docks top-left as Navbar Home) -->
+  <!-- 3-Column Swiss Navbar (appears cleanly once logo docks top-left as Navbar Home) -->
   <header class="docked-topbar" id="dockedTopbar" aria-label="Main Navigation">
-    <div class="topbar-spacer" aria-hidden="true"></div>
-    <nav class="topbar-nav" aria-label="Primary">
-      <a href="#top" class="nav-link is-active" id="navHomeLink">HOME</a>
-      <a href="#work" class="nav-link">WORK</a>
-      <a href="#about" class="nav-link">ABOUT</a>
-      <a href="#contact" class="nav-link nav-accent">CONTACT</a>
-    </nav>
+    <div class="topbar-left" aria-hidden="true"></div>
+
+    <div class="topbar-center">
+      <button
+        class="nav-trigger"
+        id="menuToggleBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="editorialMenu"
+      >
+        <span class="trigger-label trigger-open">MENU</span>
+        <span class="trigger-label trigger-close">CLOSE</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button
+        class="nav-trigger"
+        id="searchToggleBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="searchBar"
+      >
+        SEARCH
+      </button>
+    </div>
   </header>
+
+  <!-- Dimmed backdrop peeking at the bottom when menu is open -->
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <!-- Full-Width Swiss Editorial Curtain Menu Drawer -->
+  <aside class="editorial-menu" id="editorialMenu" aria-hidden="true" aria-label="Site Menu">
+    <div class="menu-inner">
+      <!-- Left half intentionally open (matching reference layout starting under center CLOSE) -->
+      <div class="menu-void" aria-hidden="true"></div>
+
+      <!-- Right half: 2-Column Editorial Grid -->
+      <div class="menu-grid">
+        <!-- Column 1: Primary Pages -->
+        <div class="menu-col menu-col-primary">
+          <div class="menu-section-head">
+            <span class="head-mask"><span class="head-text">Pages</span></span>
+            <span class="menu-divider" aria-hidden="true"></span>
+          </div>
+          <ul class="menu-primary-list">
+            <li><span class="link-mask"><a href="#work" class="menu-primary-link">Work</a></span></li>
+            <li><span class="link-mask"><a href="#case-studies" class="menu-primary-link">Case Studies</a></span></li>
+            <li><span class="link-mask"><a href="#showreels" class="menu-primary-link">Showreels</a></span></li>
+            <li><span class="link-mask"><a href="#capabilities" class="menu-primary-link">Capabilities</a></span></li>
+            <li><span class="link-mask"><a href="#technology" class="menu-primary-link">Technology</a></span></li>
+            <li><span class="link-mask"><a href="#contact" class="menu-primary-link">Contact</a></span></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Explore + Socials -->
+        <div class="menu-col menu-col-secondary">
+          <div class="menu-sub-group menu-sub-explore">
+            <div class="menu-section-head">
+              <span class="head-mask"><span class="head-text">Explore</span></span>
+              <span class="menu-divider" aria-hidden="true"></span>
+            </div>
+            <ul class="menu-secondary-list">
+              <li><span class="link-mask"><a href="#news" class="menu-secondary-link">News</a></span></li>
+              <li><span class="link-mask"><a href="#people" class="menu-secondary-link">People</a></span></li>
+              <li><span class="link-mask"><a href="#partners" class="menu-secondary-link">Partners</a></span></li>
+              <li><span class="link-mask"><a href="#privacy" class="menu-secondary-link">Privacy Policy</a></span></li>
+              <li><span class="link-mask"><a href="#terms" class="menu-secondary-link">Terms &amp; Conditions</a></span></li>
+            </ul>
+          </div>
+
+          <div class="menu-sub-group menu-sub-socials">
+            <div class="menu-section-head">
+              <span class="head-mask"><span class="head-text">Socials</span></span>
+              <span class="menu-divider" aria-hidden="true"></span>
+            </div>
+            <ul class="menu-secondary-list">
+              <li><span class="link-mask"><a href="#instagram" class="menu-secondary-link">Instagram</a></span></li>
+              <li><span class="link-mask"><a href="#linkedin" class="menu-secondary-link">LinkedIn</a></span></li>
+              <li><span class="link-mask"><a href="#youtube" class="menu-secondary-link">YouTube</a></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Minimal Slide-Down Search Strip -->
+  <div class="search-drawer" id="searchBar" aria-hidden="true">
+    <div class="search-inner">
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search projects, capabilities, technology..."
+        autocomplete="off"
+      />
+      <button type="button" class="search-close-btn" id="searchCloseBtn">ESC</button>
+    </div>
+  </div>
 
   <!-- Signature horizontal red scanline during loading -->
   <div class="preloader-bar" id="preloaderBar" aria-hidden="true">

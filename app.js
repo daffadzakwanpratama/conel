@@ -12,6 +12,14 @@
   const replayBtn = document.getElementById('replayBtn');
   const xrayBtn = document.getElementById('xrayBtn');
 
+  const menuToggleBtn = document.getElementById('menuToggleBtn');
+  const editorialMenu = document.getElementById('editorialMenu');
+  const menuBackdrop = document.getElementById('menuBackdrop');
+  const searchToggleBtn = document.getElementById('searchToggleBtn');
+  const searchBar = document.getElementById('searchBar');
+  const searchInput = document.getElementById('searchInput');
+  const searchCloseBtn = document.getElementById('searchCloseBtn');
+
   const cadDatum = document.getElementById('cadDatum');
   const cadConstruction = document.getElementById('cadConstruction');
   const cadPixels = document.getElementById('cadPixels');
@@ -631,7 +639,7 @@
         x: vx - 2.5, y: vy - 2.5, width: 5, height: 5,
         stroke: i % 3 === 0 ? red : inkDark,
         'stroke-width': 0.9,
-        fill: '#f3f2ec',
+        fill: '#ffffff',
       }, s, Math.min(0.99, s + 0.06));
     });
 
@@ -725,6 +733,8 @@
     if (finishTimer) clearTimeout(finishTimer);
 
     // Reset back to centered intro state
+    closeMenu();
+    closeSearch();
     window.scrollTo({ top: 0, behavior: 'instant' });
     isDocked = false;
     isWireframePinned = false;
@@ -834,6 +844,73 @@
   });
 
   /* ========================================================================
+     SWISS EDITORIAL MENU & SEARCH DRAWER CONTROLS
+     ======================================================================== */
+
+  function openMenu() {
+    closeSearch();
+    body.classList.add('is-menu-open');
+    menuToggleBtn.setAttribute('aria-expanded', 'true');
+    editorialMenu.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeMenu() {
+    body.classList.remove('is-menu-open');
+    menuToggleBtn.setAttribute('aria-expanded', 'false');
+    editorialMenu.setAttribute('aria-hidden', 'true');
+  }
+
+  function toggleMenu() {
+    if (body.classList.contains('is-menu-open')) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  }
+
+  function openSearch() {
+    closeMenu();
+    body.classList.add('is-search-open');
+    searchToggleBtn.setAttribute('aria-expanded', 'true');
+    searchBar.setAttribute('aria-hidden', 'false');
+    setTimeout(() => searchInput.focus(), 180);
+  }
+
+  function closeSearch() {
+    body.classList.remove('is-search-open');
+    searchToggleBtn.setAttribute('aria-expanded', 'false');
+    searchBar.setAttribute('aria-hidden', 'true');
+  }
+
+  menuToggleBtn.addEventListener('click', toggleMenu);
+  menuBackdrop.addEventListener('click', closeMenu);
+
+  searchToggleBtn.addEventListener('click', () => {
+    if (body.classList.contains('is-search-open')) {
+      closeSearch();
+    } else {
+      openSearch();
+    }
+  });
+  searchCloseBtn.addEventListener('click', closeSearch);
+
+  // Close menu when clicking any menu link (dummy navigation)
+  editorialMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMenu();
+    });
+  });
+
+  // Escape key closes menu or search
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMenu();
+      closeSearch();
+    }
+  });
+
+  /* ========================================================================
      INTERACTIVE CONTROLS (NAVBAR HOME CLICK + REPLAY + WIREFRAME)
      ======================================================================== */
 
@@ -851,6 +928,8 @@
   function handleLogoActivate() {
     if (!body.classList.contains('is-ready')) return;
     if (isDocked) {
+      closeMenu();
+      closeSearch();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
