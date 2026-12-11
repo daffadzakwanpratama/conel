@@ -17,14 +17,17 @@
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="drafting-grid" aria-hidden="true"></div>
 
+  <!-- Subtle architectural top bar backdrop (fades in as logo docks top-left) -->
+  <div class="docked-topbar" id="dockedTopbar" aria-hidden="true"></div>
+
   <!-- Signature horizontal red scanline during loading -->
   <div class="preloader-bar" id="preloaderBar" aria-hidden="true">
     <span class="preloader-percent" id="preloaderPercent">0%</span>
     <div class="preloader-line" id="preloaderLine"></div>
   </div>
 
-  <!-- Pure Centered Logo Stage -->
-  <main class="pure-stage" id="stage">
+  <!-- Fixed Logo Layer that flies smoothly from Center -> Top-Left on scroll -->
+  <div class="logo-flight-layer" id="logoFlightLayer">
     <div class="logo-viewport" id="logoViewport">
       <!-- LAYER 1: Final Solid CONEL Logo (Reveals smoothly at 100%) -->
       <svg
@@ -129,6 +132,27 @@
         <g id="cadAnnotations"></g>
       </svg>
     </div>
+  </div>
+
+  <!-- Scrollable Document Runway -->
+  <main class="scroll-canvas" id="scrollCanvas">
+    <!-- Section 1: Initial centered viewport -->
+    <section class="hero-spacer" aria-label="Intro Stage">
+      <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Section 2: Clean architectural canvas below so user can experience docked state -->
+    <section class="below-fold" aria-label="Content Canvas">
+      <div class="canvas-frame">
+        <span class="frame-cross tl">+</span>
+        <span class="frame-cross tr">+</span>
+        <span class="frame-cross bl">+</span>
+        <span class="frame-cross br">+</span>
+      </div>
+    </section>
   </main>
 
   <!-- Minimal floating controls (visible after intro finishes) -->

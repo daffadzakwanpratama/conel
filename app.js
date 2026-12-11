@@ -9,6 +9,9 @@
   const preloaderLine = document.getElementById('preloaderLine');
   const preloaderPercent = document.getElementById('preloaderPercent');
   const logoViewport = document.getElementById('logoViewport');
+  const logoWireframe = document.getElementById('logoWireframe');
+  const dockedTopbar = document.getElementById('dockedTopbar');
+  const scrollCue = document.getElementById('scrollCue');
   const replayBtn = document.getElementById('replayBtn');
   const xrayBtn = document.getElementById('xrayBtn');
 
@@ -24,8 +27,14 @@
   const HOLD_AT_100_MS = 320;
 
   let rafId = null;
+  let scrollRafId = null;
   let finishTimer = null;
   let isWireframePinned = false;
+
+  // Smooth scroll-to-top-left docking state
+  let targetScrollT = 0;
+  let currentScrollT = 0;
+  const DOCK_SCROLL_DISTANCE = 360;
 
   const strokeEntries = [];
   const pixelEntries = [];
@@ -722,6 +731,14 @@
     if (rafId) cancelAnimationFrame(rafId);
     if (finishTimer) clearTimeout(finishTimer);
 
+    // Reset scroll back to top so intro always plays dead center
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    targetScrollT = 0;
+    currentScrollT = 0;
+    logoViewport.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
+    logoWireframe.style.opacity = '';
+    dockedTopbar.style.opacity = '0';
+
     isWireframePinned = false;
     xrayBtn.classList.remove('is-active');
     xrayBtn.setAttribute('aria-pressed', 'false');
@@ -746,6 +763,7 @@
         finishTimer = setTimeout(() => {
           body.classList.remove('is-loading');
           body.classList.add('is-ready');
+          updateScrollTarget();
         }, HOLD_AT_100_MS);
       }
     }
@@ -754,7 +772,89 @@
   }
 
   /* ========================================================================
-     INTERACTIVE CONTROLS (REPLAY + WIREFRAME INSPECTION)
+     SMOOTH SCROLL-DRIVEN DOCK TO TOP-LEFT CORNER (60FPS LERP)
+     ======================================================================== */
+
+  function updateScrollTarget() {
+    if (!body.classList.contains('is-ready')) {
+      targetScrollT = 0;
+      return;
+    }
+    targetScrollT = Math.max(0, Math.min(1, window.scrollY / DOCK_SCROLL_DISTANCE));
+    startScrollLoop();
+  }
+
+  function applyScrollTransform(t) {
+    // Smooth cubic ease-out feel on top of lerp damping
+    const eased = 1 - Math.pow(1 - t, 2.4);
+
+    // Base unscaled width of logoViewport (offsetWidth is unaffected by CSS transform)
+    const baseWidth = logoViewport.offsetWidth || Math.min(1040, window.innerWidth * 0.92);
+    const targetViewportWidth = Math.min(168, Math.max(132, window.innerWidth * 0.13));
+    const targetScale = targetViewportWidth / baseWidth;
+
+    // Visual left edge of CONEL mark sits at x=104/1040 (10% inside viewport)
+    // Align visual left edge to 28px from left and vertical center to 32px inside 64px topbar
+    const dockMarginLeft = window.innerWidth < 640 ? 16 : 28;
+    const dockedCenterX = dockMarginLeft + baseWidth * targetScale * 0.40;
+    const dockedCenterY = 32;
+
+    const restCenterX = window.innerWidth / 2;
+    const restCenterY = window.innerHeight / 2;
+
+    const dx = (dockedCenterX - restCenterX) * eased;
+    const dy = (dockedCenterY - restCenterY) * eased;
+    const scale = 1 + (targetScale - 1) * eased;
+
+    logoViewport.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    logoViewport.style.cursor = eased > 0.7 ? 'pointer' : 'default';
+
+    // Fade topbar in cleanly as logo nears top-left dock
+    const topbarAlpha = Math.max(0, Math.min(1, (eased - 0.5) / 0.45));
+    dockedTopbar.style.opacity = topbarAlpha.toFixed(3);
+
+    // Fade scroll cue out as soon as scrolling begins
+    if (scrollCue) {
+      scrollCue.style.opacity = Math.max(0, 1 - t * 4).toFixed(3);
+    }
+
+    // Gently fade out subtle background wireframe as logo shrinks into header size
+    if (!isWireframePinned && !body.classList.contains('show-wireframe')) {
+      logoWireframe.style.opacity = (0.13 * (1 - eased)).toFixed(3);
+    } else {
+      logoWireframe.style.opacity = '';
+    }
+  }
+
+  function startScrollLoop() {
+    if (scrollRafId) return;
+
+    function step() {
+      const diff = targetScrollT - currentScrollT;
+      if (Math.abs(diff) < 0.0006) {
+        currentScrollT = targetScrollT;
+        applyScrollTransform(currentScrollT);
+        scrollRafId = null;
+        return;
+      }
+
+      currentScrollT += diff * 0.12;
+      applyScrollTransform(currentScrollT);
+      scrollRafId = requestAnimationFrame(step);
+    }
+
+    scrollRafId = requestAnimationFrame(step);
+  }
+
+  window.addEventListener('scroll', updateScrollTarget, { passive: true });
+  window.addEventListener('resize', () => {
+    if (body.classList.contains('is-ready')) {
+      applyScrollTransform(currentScrollT);
+    }
+  });
+
+  /* ========================================================================
+     INTERACTIVE CONTROLS (REPLAY + WIREFRAME INSPECTION + CLICK TO TOP)
      ======================================================================== */
 
   replayBtn.addEventListener('click', startIntro);
@@ -765,17 +865,27 @@
     body.classList.toggle('show-wireframe', isWireframePinned);
     xrayBtn.classList.toggle('is-active', isWireframePinned);
     xrayBtn.setAttribute('aria-pressed', String(isWireframePinned));
+    applyScrollTransform(currentScrollT);
   });
 
-  // Press & hold directly on the logo to peek at the full dense wireframe
+  // Clicking logo when docked scrolls smoothly back to top; holding when centered peeks wireframe
   logoViewport.addEventListener('pointerdown', () => {
-    if (!body.classList.contains('is-ready') || isWireframePinned) return;
+    if (!body.classList.contains('is-ready')) return;
+    if (currentScrollT > 0.7) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (isWireframePinned) return;
     body.classList.add('show-wireframe');
+    logoWireframe.style.opacity = '';
   });
 
   window.addEventListener('pointerup', () => {
     if (!isWireframePinned) {
       body.classList.remove('show-wireframe');
+      if (body.classList.contains('is-ready')) {
+        applyScrollTransform(currentScrollT);
+      }
     }
   });
 
