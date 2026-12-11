@@ -14,12 +14,13 @@
 
   const cadDatum = document.getElementById('cadDatum');
   const cadConstruction = document.getElementById('cadConstruction');
+  const cadPixels = document.getElementById('cadPixels');
   const cadHatching = document.getElementById('cadHatching');
   const cadSkeleton = document.getElementById('cadSkeleton');
   const cadPrimary = document.getElementById('cadPrimary');
   const cadAnnotations = document.getElementById('cadAnnotations');
 
-  const PRELOADER_DURATION_MS = 5600;
+  const PRELOADER_DURATION_MS = 5800;
   const HOLD_AT_100_MS = 320;
 
   let rafId = null;
@@ -27,6 +28,7 @@
   let isWireframePinned = false;
 
   const strokeEntries = [];
+  const pixelEntries = [];
 
   /* ========================================================================
      SVG HELPERS
@@ -92,7 +94,8 @@
 
   function buildComplexCadGeometry() {
     strokeEntries.length = 0;
-    [cadDatum, cadConstruction, cadHatching, cadSkeleton, cadPrimary, cadAnnotations].forEach(
+    pixelEntries.length = 0;
+    [cadDatum, cadConstruction, cadPixels, cadHatching, cadSkeleton, cadPrimary, cadAnnotations].forEach(
       (g) => (g.innerHTML = '')
     );
 
@@ -311,6 +314,130 @@
         'stroke-width': 0.55,
         'stroke-opacity': 0.38,
       }, 0.31 + i * 0.018, 0.45 + i * 0.018);
+    });
+
+    /* ----------------------------------------------------------------------
+       STAGE 2.5 (0.10 - 0.86): DITHERED 10x10 PIXEL-MATRIX COALESCENCE
+       Forms the 3 stepped squares from scattered micro-pixels (left & bottom
+       trail -> crisp 10x10 pixel grid -> seamlessly fuses into solid squares).
+       ---------------------------------------------------------------------- */
+
+    const pixelSquares = [
+      { x: 104, y: 248, size: 54, color: '#65686E', appear: 0.08, coalesce: 0.44, fuse: 0.64 },
+      { x: 154, y: 198, size: 54, color: '#A6A9AF', appear: 0.16, coalesce: 0.52, fuse: 0.72 },
+      { x: 204, y: 148, size: 54, color: '#EE5024', appear: 0.24, coalesce: 0.60, fuse: 0.80 },
+    ];
+
+    // Deterministic 4x4 Bayer-like dither threshold for authentic scattered pixel edges
+    const bayer4 = [
+      [0.06, 0.56, 0.18, 0.68],
+      [0.81, 0.31, 0.93, 0.43],
+      [0.25, 0.75, 0.12, 0.62],
+      [0.99, 0.49, 0.87, 0.37],
+    ];
+
+    pixelSquares.forEach((sq, sqIdx) => {
+      const N = 10;
+      const step = sq.size / N; // 5.4px
+      const basePx = 4.15;      // Crisp 1.25px hairline gap between pixels
+      const solidPx = step + 0.2;
+
+      const sqGroup = createSvgEl('g', {});
+      cadPixels.appendChild(sqGroup);
+
+      // 1. Core 10x10 pixel matrix
+      for (let row = 0; row < N; row++) {
+        for (let col = 0; col < N; col++) {
+          const cx = sq.x + col * step + step / 2;
+          const cy = sq.y + row * step + step / 2;
+
+          // Diagonal wave from bottom-left (col=0, row=9) -> top-right (col=9, row=0)
+          const diagFrac = ((col + (N - 1 - row)) / (2 * (N - 1)));
+          const jitter = bayer4[row & 3][col & 3] * 0.09;
+          const pStart = sq.appear + diagFrac * 0.16 + jitter;
+          const pEnd = pStart + 0.08;
+
+          const rect = createSvgEl('rect', {
+            x: cx - basePx / 2,
+            y: cy - basePx / 2,
+            width: basePx,
+            height: basePx,
+            fill: sq.color,
+            opacity: 0,
+          });
+          sqGroup.appendChild(rect);
+
+          pixelEntries.push({
+            el: rect,
+            kind: 'core',
+            cx,
+            cy,
+            basePx,
+            solidPx,
+            appearStart: pStart,
+            appearEnd: pEnd,
+            fuseStart: sq.fuse + diagFrac * 0.06,
+            fuseEnd: Math.min(0.97, sq.fuse + 0.14 + diagFrac * 0.06),
+          });
+        }
+      }
+
+      // 2. Trailing dithered scatter pixels along LEFT and BOTTOM edges (just like reference!)
+      for (let row = 0; row < N + 5; row++) {
+        for (let col = -5; col < N; col++) {
+          // Skip interior of the 10x10 core
+          if (row >= 0 && row < N && col >= 0 && col < N) continue;
+
+          // Compute Manhattan/radial distance outside the left/bottom border
+          const dx = col < 0 ? -col : 0;
+          const dy = row >= N ? row - (N - 1) : 0;
+          const dist = Math.hypot(dx, dy);
+
+          // Fade density smoothly as distance increases (1..5.5 cells out)
+          if (dist > 5.2) continue;
+          const density = Math.max(0, 1 - (dist - 0.5) / 5.0);
+          const threshold = bayer4[(row + sqIdx + 8) & 3][(col + sqIdx + 8) & 3];
+          if (threshold > density * 0.92) continue;
+
+          const startCx = sq.x + col * step + step / 2;
+          const startCy = sq.y + row * step + step / 2;
+
+          // Target pull point inside the nearest edge of the square
+          const targetCol = Math.max(0, Math.min(N - 1, col + 2));
+          const targetRow = Math.max(0, Math.min(N - 1, row - 2));
+          const targetCx = sq.x + targetCol * step + step / 2;
+          const targetCy = sq.y + targetRow * step + step / 2;
+
+          const distFrac = dist / 5.2;
+          const pAppear = sq.appear + (1 - distFrac) * 0.1 + threshold * 0.08;
+          const pCoalesceStart = sq.coalesce + (1 - distFrac) * 0.08;
+          const pCoalesceEnd = Math.min(0.92, pCoalesceStart + 0.18 + distFrac * 0.06);
+
+          const rect = createSvgEl('rect', {
+            x: startCx - basePx / 2,
+            y: startCy - basePx / 2,
+            width: basePx,
+            height: basePx,
+            fill: sq.color,
+            opacity: 0,
+          });
+          sqGroup.appendChild(rect);
+
+          pixelEntries.push({
+            el: rect,
+            kind: 'scatter',
+            startCx,
+            startCy,
+            targetCx,
+            targetCy,
+            basePx,
+            appearStart: pAppear,
+            appearEnd: pAppear + 0.07,
+            coalesceStart: pCoalesceStart,
+            coalesceEnd: pCoalesceEnd,
+          });
+        }
+      }
     });
 
     /* ----------------------------------------------------------------------
@@ -548,6 +675,45 @@
         entry.el.style.opacity = `${(eased * entry.targetOpacity).toFixed(3)}`;
       } else {
         entry.el.style.strokeDashoffset = `${(entry.length * (1 - eased)).toFixed(2)}`;
+      }
+    }
+
+    // Animate dithered 10x10 pixel matrices & trailing scatter particles
+    for (let i = 0; i < pixelEntries.length; i++) {
+      const px = pixelEntries[i];
+
+      if (px.kind === 'core') {
+        const appT = Math.max(0, Math.min(1, (p - px.appearStart) / (px.appearEnd - px.appearStart)));
+        const fuseT = Math.max(0, Math.min(1, (p - px.fuseStart) / (px.fuseEnd - px.fuseStart)));
+        const fuseEased = fuseT * fuseT * (3 - 2 * fuseT);
+
+        // Grow gently from 0 -> basePx (crisp 10x10 grid) -> solidPx (gaps close into solid square)
+        const appearScale = 1 - Math.pow(1 - appT, 3);
+        const curSize = appT <= 0
+          ? 0
+          : (px.basePx + (px.solidPx - px.basePx) * fuseEased) * appearScale;
+
+        px.el.setAttribute('x', (px.cx - curSize / 2).toFixed(2));
+        px.el.setAttribute('y', (px.cy - curSize / 2).toFixed(2));
+        px.el.setAttribute('width', curSize.toFixed(2));
+        px.el.setAttribute('height', curSize.toFixed(2));
+        px.el.setAttribute('opacity', (appearScale * 0.96).toFixed(3));
+      } else {
+        // Trailing scatter pixel: appears crisp, then glides inward & absorbs into the square
+        const appT = Math.max(0, Math.min(1, (p - px.appearStart) / (px.appearEnd - px.appearStart)));
+        const coalT = Math.max(0, Math.min(1, (p - px.coalesceStart) / (px.coalesceEnd - px.coalesceStart)));
+        const coalEased = coalT * coalT * (3 - 2 * coalT);
+
+        const cx = px.startCx + (px.targetCx - px.startCx) * coalEased;
+        const cy = px.startCy + (px.targetCy - px.startCy) * coalEased;
+        const size = px.basePx * (1 - Math.pow(1 - appT, 2)) * (1 - coalEased * 0.55);
+        const opacity = appT * (1 - coalEased);
+
+        px.el.setAttribute('x', (cx - size / 2).toFixed(2));
+        px.el.setAttribute('y', (cy - size / 2).toFixed(2));
+        px.el.setAttribute('width', Math.max(0, size).toFixed(2));
+        px.el.setAttribute('height', Math.max(0, size).toFixed(2));
+        px.el.setAttribute('opacity', Math.max(0, opacity).toFixed(3));
       }
     }
   }
