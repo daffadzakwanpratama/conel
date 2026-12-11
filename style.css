@@ -102,7 +102,7 @@ body.is-ready .preloader-bar {
 }
 
 /* ==========================================================================
-   DOCKED TOP BAR & FIXED LOGO FLIGHT LAYER
+   DOCKED NAVBAR & FIXED LOGO FLIGHT LAYER
    ========================================================================== */
 
 .docked-topbar {
@@ -111,13 +111,50 @@ body.is-ready .preloader-bar {
   left: 0;
   right: 0;
   height: 64px;
+  padding: 0 28px;
   z-index: 20;
-  background: rgba(243, 242, 236, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(243, 242, 236, 0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--grid-line);
   opacity: 0;
+  transform: translateY(-100%);
   pointer-events: none;
-  will-change: opacity;
+  transition:
+    opacity 0.7s var(--ease-expo) 0.15s,
+    transform 0.75s var(--ease-expo) 0.1s;
+}
+
+body.is-docked .docked-topbar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--ink-primary);
+}
+
+.nav-link.nav-accent {
+  color: var(--accent-red);
 }
 
 .logo-flight-layer {
@@ -140,6 +177,16 @@ body.is-ready .preloader-bar {
   transform-origin: center center;
   will-change: transform;
   pointer-events: auto;
+  transition: transform 0.95s var(--ease-expo);
+}
+
+body.is-docked .logo-viewport {
+  cursor: pointer;
+}
+
+body.is-docked .logo-wireframe {
+  opacity: 0 !important;
+  transition: opacity 0.45s ease;
 }
 
 /* ==========================================================================
@@ -173,11 +220,16 @@ body.is-ready .preloader-bar {
   color: var(--ink-muted);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.6s var(--ease-expo) 0.45s;
+  transition: opacity 0.55s var(--ease-expo) 0.35s;
 }
 
 body.is-ready .scroll-cue {
   opacity: 1;
+}
+
+body.is-docked .scroll-cue {
+  opacity: 0 !important;
+  transition: opacity 0.25s ease;
 }
 
 .scroll-line {

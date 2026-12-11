@@ -9,9 +9,6 @@
   const preloaderLine = document.getElementById('preloaderLine');
   const preloaderPercent = document.getElementById('preloaderPercent');
   const logoViewport = document.getElementById('logoViewport');
-  const logoWireframe = document.getElementById('logoWireframe');
-  const dockedTopbar = document.getElementById('dockedTopbar');
-  const scrollCue = document.getElementById('scrollCue');
   const replayBtn = document.getElementById('replayBtn');
   const xrayBtn = document.getElementById('xrayBtn');
 
@@ -27,14 +24,10 @@
   const HOLD_AT_100_MS = 320;
 
   let rafId = null;
-  let scrollRafId = null;
   let finishTimer = null;
   let isWireframePinned = false;
-
-  // Smooth scroll-to-top-left docking state
-  let targetScrollT = 0;
-  let currentScrollT = 0;
-  const DOCK_SCROLL_DISTANCE = 360;
+  let isDocked = false;
+  let touchStartY = 0;
 
   const strokeEntries = [];
   const pixelEntries = [];
@@ -731,19 +724,20 @@
     if (rafId) cancelAnimationFrame(rafId);
     if (finishTimer) clearTimeout(finishTimer);
 
-    // Reset scroll back to top so intro always plays dead center
+    // Reset back to centered intro state
     window.scrollTo({ top: 0, behavior: 'instant' });
-    targetScrollT = 0;
-    currentScrollT = 0;
-    logoViewport.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
-    logoWireframe.style.opacity = '';
-    dockedTopbar.style.opacity = '0';
-
+    isDocked = false;
     isWireframePinned = false;
+
+    logoViewport.style.transition = 'none';
+    logoViewport.style.transform = 'translate3d(0px, 0px, 0px) scale(1)';
+    void logoViewport.offsetWidth; // force reflow before re-enabling transition
+    logoViewport.style.transition = '';
+
     xrayBtn.classList.remove('is-active');
     xrayBtn.setAttribute('aria-pressed', 'false');
 
-    body.classList.remove('is-ready', 'show-wireframe');
+    body.classList.remove('is-ready', 'is-docked', 'show-wireframe');
     body.classList.add('is-loading');
 
     renderProgress(0);
@@ -763,7 +757,6 @@
         finishTimer = setTimeout(() => {
           body.classList.remove('is-loading');
           body.classList.add('is-ready');
-          updateScrollTarget();
         }, HOLD_AT_100_MS);
       }
     }
@@ -772,120 +765,112 @@
   }
 
   /* ========================================================================
-     SMOOTH SCROLL-DRIVEN DOCK TO TOP-LEFT CORNER (60FPS LERP)
+     ONE-SHOT SCROLL TRIGGER -> SMOOTH DOCK INTO TOP-LEFT NAVBAR HOME
      ======================================================================== */
 
-  function updateScrollTarget() {
-    if (!body.classList.contains('is-ready')) {
-      targetScrollT = 0;
-      return;
-    }
-    targetScrollT = Math.max(0, Math.min(1, window.scrollY / DOCK_SCROLL_DISTANCE));
-    startScrollLoop();
-  }
-
-  function applyScrollTransform(t) {
-    // Smooth cubic ease-out feel on top of lerp damping
-    const eased = 1 - Math.pow(1 - t, 2.4);
-
-    // Base unscaled width of logoViewport (offsetWidth is unaffected by CSS transform)
+  function computeDockedTransform() {
     const baseWidth = logoViewport.offsetWidth || Math.min(1040, window.innerWidth * 0.92);
-    const targetViewportWidth = Math.min(168, Math.max(132, window.innerWidth * 0.13));
+    // Crisp navbar logo width (~122px visible CONEL width -> ~150px viewport width)
+    const targetViewportWidth = window.innerWidth < 640 ? 126 : 150;
     const targetScale = targetViewportWidth / baseWidth;
 
-    // Visual left edge of CONEL mark sits at x=104/1040 (10% inside viewport)
-    // Align visual left edge to 28px from left and vertical center to 32px inside 64px topbar
+    // Align visual left edge of CONEL (at x=104/1040 = 10% inside viewport) to navbar left margin
     const dockMarginLeft = window.innerWidth < 640 ? 16 : 28;
     const dockedCenterX = dockMarginLeft + baseWidth * targetScale * 0.40;
-    const dockedCenterY = 32;
+    const dockedCenterY = 32; // dead vertical center of 64px topbar
 
-    const restCenterX = window.innerWidth / 2;
-    const restCenterY = window.innerHeight / 2;
+    const dx = dockedCenterX - window.innerWidth / 2;
+    const dy = dockedCenterY - window.innerHeight / 2;
 
-    const dx = (dockedCenterX - restCenterX) * eased;
-    const dy = (dockedCenterY - restCenterY) * eased;
-    const scale = 1 + (targetScale - 1) * eased;
-
-    logoViewport.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-    logoViewport.style.cursor = eased > 0.7 ? 'pointer' : 'default';
-
-    // Fade topbar in cleanly as logo nears top-left dock
-    const topbarAlpha = Math.max(0, Math.min(1, (eased - 0.5) / 0.45));
-    dockedTopbar.style.opacity = topbarAlpha.toFixed(3);
-
-    // Fade scroll cue out as soon as scrolling begins
-    if (scrollCue) {
-      scrollCue.style.opacity = Math.max(0, 1 - t * 4).toFixed(3);
-    }
-
-    // Gently fade out subtle background wireframe as logo shrinks into header size
-    if (!isWireframePinned && !body.classList.contains('show-wireframe')) {
-      logoWireframe.style.opacity = (0.13 * (1 - eased)).toFixed(3);
-    } else {
-      logoWireframe.style.opacity = '';
-    }
+    return `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${targetScale.toFixed(4)})`;
   }
 
-  function startScrollLoop() {
-    if (scrollRafId) return;
+  function triggerDockToNavbar() {
+    if (!body.classList.contains('is-ready') || isDocked) return;
 
-    function step() {
-      const diff = targetScrollT - currentScrollT;
-      if (Math.abs(diff) < 0.0006) {
-        currentScrollT = targetScrollT;
-        applyScrollTransform(currentScrollT);
-        scrollRafId = null;
-        return;
-      }
+    isDocked = true;
+    isWireframePinned = false;
+    body.classList.remove('show-wireframe');
+    xrayBtn.classList.remove('is-active');
+    xrayBtn.setAttribute('aria-pressed', 'false');
 
-      currentScrollT += diff * 0.12;
-      applyScrollTransform(currentScrollT);
-      scrollRafId = requestAnimationFrame(step);
-    }
-
-    scrollRafId = requestAnimationFrame(step);
+    body.classList.add('is-docked');
+    logoViewport.style.transform = computeDockedTransform();
   }
 
-  window.addEventListener('scroll', updateScrollTarget, { passive: true });
+  // Trigger on the very first downward scroll intent (wheel, scroll, touch swipe, or keys)
+  window.addEventListener('wheel', (e) => {
+    if (e.deltaY > 4) triggerDockToNavbar();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 4) triggerDockToNavbar();
+  }, { passive: true });
+
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches.length) touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches.length && touchStartY - e.touches[0].clientY > 12) {
+      triggerDockToNavbar();
+    }
+  }, { passive: true });
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'PageDown', 'Space', ' '].includes(e.key)) {
+      triggerDockToNavbar();
+    }
+  });
+
+  // Keep docked navbar logo accurately positioned on window resize
   window.addEventListener('resize', () => {
-    if (body.classList.contains('is-ready')) {
-      applyScrollTransform(currentScrollT);
+    if (isDocked) {
+      logoViewport.style.transition = 'none';
+      logoViewport.style.transform = computeDockedTransform();
+      void logoViewport.offsetWidth;
+      logoViewport.style.transition = '';
     }
   });
 
   /* ========================================================================
-     INTERACTIVE CONTROLS (REPLAY + WIREFRAME INSPECTION + CLICK TO TOP)
+     INTERACTIVE CONTROLS (NAVBAR HOME CLICK + REPLAY + WIREFRAME)
      ======================================================================== */
 
   replayBtn.addEventListener('click', startIntro);
 
   xrayBtn.addEventListener('click', () => {
-    if (!body.classList.contains('is-ready')) return;
+    if (!body.classList.contains('is-ready') || isDocked) return;
     isWireframePinned = !isWireframePinned;
     body.classList.toggle('show-wireframe', isWireframePinned);
     xrayBtn.classList.toggle('is-active', isWireframePinned);
     xrayBtn.setAttribute('aria-pressed', String(isWireframePinned));
-    applyScrollTransform(currentScrollT);
   });
 
-  // Clicking logo when docked scrolls smoothly back to top; holding when centered peeks wireframe
-  logoViewport.addEventListener('pointerdown', () => {
+  // Navbar Home click behavior when docked; wireframe peek when still centered
+  function handleLogoActivate() {
     if (!body.classList.contains('is-ready')) return;
-    if (currentScrollT > 0.7) {
+    if (isDocked) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
     }
-    if (isWireframePinned) return;
+  }
+
+  logoViewport.addEventListener('click', handleLogoActivate);
+  logoViewport.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleLogoActivate();
+    }
+  });
+
+  logoViewport.addEventListener('pointerdown', () => {
+    if (!body.classList.contains('is-ready') || isDocked || isWireframePinned) return;
     body.classList.add('show-wireframe');
-    logoWireframe.style.opacity = '';
   });
 
   window.addEventListener('pointerup', () => {
     if (!isWireframePinned) {
       body.classList.remove('show-wireframe');
-      if (body.classList.contains('is-ready')) {
-        applyScrollTransform(currentScrollT);
-      }
     }
   });
 

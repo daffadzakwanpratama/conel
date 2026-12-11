@@ -17,8 +17,16 @@
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="drafting-grid" aria-hidden="true"></div>
 
-  <!-- Subtle architectural top bar backdrop (fades in as logo docks top-left) -->
-  <div class="docked-topbar" id="dockedTopbar" aria-hidden="true"></div>
+  <!-- Navbar bar (appears cleanly once logo docks top-left as Navbar Home) -->
+  <header class="docked-topbar" id="dockedTopbar" aria-label="Main Navigation">
+    <div class="topbar-spacer" aria-hidden="true"></div>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="#top" class="nav-link is-active" id="navHomeLink">HOME</a>
+      <a href="#work" class="nav-link">WORK</a>
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#contact" class="nav-link nav-accent">CONTACT</a>
+    </nav>
+  </header>
 
   <!-- Signature horizontal red scanline during loading -->
   <div class="preloader-bar" id="preloaderBar" aria-hidden="true">
@@ -26,9 +34,16 @@
     <div class="preloader-line" id="preloaderLine"></div>
   </div>
 
-  <!-- Fixed Logo Layer that flies smoothly from Center -> Top-Left on scroll -->
+  <!-- Fixed Logo Layer: centers during intro, then docks smoothly to Top-Left Navbar Home on first scroll -->
   <div class="logo-flight-layer" id="logoFlightLayer">
-    <div class="logo-viewport" id="logoViewport">
+    <div
+      class="logo-viewport"
+      id="logoViewport"
+      role="link"
+      tabindex="0"
+      aria-label="CONEL — Home"
+      title="CONEL — Home"
+    >
       <!-- LAYER 1: Final Solid CONEL Logo (Reveals smoothly at 100%) -->
       <svg
         class="logo-svg logo-shaded"
@@ -135,7 +150,7 @@
   </div>
 
   <!-- Scrollable Document Runway -->
-  <main class="scroll-canvas" id="scrollCanvas">
+  <main class="scroll-canvas" id="top">
     <!-- Section 1: Initial centered viewport -->
     <section class="hero-spacer" aria-label="Intro Stage">
       <div class="scroll-cue" id="scrollCue" aria-hidden="true">
@@ -144,8 +159,8 @@
       </div>
     </section>
 
-    <!-- Section 2: Clean architectural canvas below so user can experience docked state -->
-    <section class="below-fold" aria-label="Content Canvas">
+    <!-- Section 2: Clean architectural canvas below -->
+    <section class="below-fold" id="work" aria-label="Content Canvas">
       <div class="canvas-frame">
         <span class="frame-cross tl">+</span>
         <span class="frame-cross tr">+</span>
