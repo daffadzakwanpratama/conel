@@ -1,0 +1,225 @@
+/* ==========================================================================
+   CONEL — Pure Centered Complex Blueprint Logo Intro
+   ========================================================================== */
+
+:root {
+  --bg-paper: #f3f2ec;
+  --ink-primary: #171715;
+  --ink-secondary: #5c5b55;
+  --ink-muted: #8a8981;
+  --accent-red: #df4424;
+  --grid-line: rgba(23, 23, 21, 0.12);
+  --grid-line-subtle: rgba(23, 23, 21, 0.045);
+
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Architectural paper texture */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.36;
+  background-image: radial-gradient(rgba(23, 23, 21, 0.06) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+}
+
+/* Faint architectural graph paper */
+.drafting-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, var(--grid-line-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ==========================================================================
+   PRELOADER HORIZONTAL RED PROGRESS LINE
+   ========================================================================== */
+
+.preloader-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+}
+
+.preloader-percent {
+  position: absolute;
+  left: 18px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent-red);
+}
+
+.preloader-line {
+  width: 0%;
+  height: 1.5px;
+  background: var(--accent-red);
+  box-shadow: 0 0 12px rgba(223, 68, 36, 0.35);
+  will-change: width;
+}
+
+body.is-ready .preloader-bar {
+  opacity: 0;
+  transform: translateY(-50%) scaleX(1.02);
+}
+
+/* ==========================================================================
+   PURE CENTERED LOGO STAGE
+   ========================================================================== */
+
+.pure-stage {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.logo-viewport {
+  position: relative;
+  width: min(1040px, 92vw);
+  aspect-ratio: 1040 / 460;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Final solid CONEL logo — sweeps cleanly left-to-right at 100% */
+.logo-shaded {
+  z-index: 2;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition:
+    opacity 0.8s var(--ease-expo) 0.05s,
+    clip-path 1.15s var(--ease-expo) 0.05s;
+}
+
+body.is-ready .logo-shaded {
+  opacity: 1;
+  clip-path: inset(0 0% 0 0);
+}
+
+/* Ultra-dense CAD wireframe layer */
+.logo-wireframe {
+  z-index: 3;
+  opacity: 1;
+  transition: opacity 0.9s var(--ease-expo) 0.15s;
+}
+
+body.is-ready .logo-wireframe {
+  opacity: 0.13;
+}
+
+/* Wireframe inspection mode (toggle button or hold-click on logo) */
+body.is-ready.show-wireframe .logo-wireframe {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+body.is-ready.show-wireframe .logo-shaded {
+  opacity: 0.12;
+  transition: opacity 0.35s ease;
+}
+
+/* ==========================================================================
+   MINIMAL FLOATING CONTROLS
+   ========================================================================== */
+
+.minimal-controls {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 14px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease-expo) 0.35s, transform 0.65s var(--ease-expo) 0.35s;
+}
+
+body.is-ready .minimal-controls {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--grid-line);
+  background: rgba(243, 242, 236, 0.88);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.ctrl-btn:hover,
+.ctrl-btn.is-active {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+  background: #ffffff;
+}
+
+.ctrl-btn.is-active {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.ctrl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-red);
+}

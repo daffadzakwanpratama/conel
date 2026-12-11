@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONEL — Complex Blueprint Logo Intro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+  <!-- Subtle drafting paper texture & micro-grid -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="drafting-grid" aria-hidden="true"></div>
+
+  <!-- Signature horizontal red scanline during loading -->
+  <div class="preloader-bar" id="preloaderBar" aria-hidden="true">
+    <span class="preloader-percent" id="preloaderPercent">0%</span>
+    <div class="preloader-line" id="preloaderLine"></div>
+  </div>
+
+  <!-- Pure Centered Logo Stage -->
+  <main class="pure-stage" id="stage">
+    <div class="logo-viewport" id="logoViewport">
+      <!-- LAYER 1: Final Solid CONEL Logo (Reveals smoothly at 100%) -->
+      <svg
+        class="logo-svg logo-shaded"
+        id="logoShaded"
+        viewBox="0 0 1040 460"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="CONEL Logo"
+      >
+        <defs>
+          <linearGradient id="inkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E1E1B" />
+            <stop offset="100%" stop-color="#11110F" />
+          </linearGradient>
+          <linearGradient id="accentSqGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F25B2E" />
+            <stop offset="100%" stop-color="#DF4424" />
+          </linearGradient>
+          <filter id="softElevation" x="-5%" y="-10%" width="110%" height="125%">
+            <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#171715" flood-opacity="0.09" />
+          </filter>
+        </defs>
+
+        <g filter="url(#softElevation)">
+          <!-- Stepped 3-Square Mark -->
+          <rect x="104" y="248" width="54" height="54" fill="#65686E" />
+          <rect x="154" y="198" width="54" height="54" fill="#A6A9AF" />
+          <rect x="204" y="148" width="54" height="54" fill="url(#accentSqGrad)" />
+
+          <!-- Wordmark: C O N E L (Neo-Grotesque / Helvetica Medium exact proportions) -->
+          <!-- C (strictly flat horizontal cuts at y=206 and y=254) -->
+          <path
+            d="M 438 206 C 433 175 412 157 382 157 C 341 157 316 187 316 230.5 C 316 274 341 304 382 304 C 413 304 434 285 438 254 L 413 254 C 409 272 398 282 382 282 C 356 282 341.5 262 341.5 230.5 C 341.5 199 356 179 382 179 C 398 179 409 189 413 206 Z"
+            fill="url(#inkGrad)"
+          />
+          <!-- O -->
+          <path
+            fill-rule="evenodd"
+            d="M 518.2 157 C 477 157 453.5 186.5 453.5 230.5 C 453.5 274.5 477 304 518.2 304 C 559.5 304 583 274.5 583 230.5 C 583 186.5 559.5 157 518.2 157 Z M 518.2 179.5 C 545.5 179.5 557 200 557 230.5 C 557 261 545.5 281.5 518.2 281.5 C 491 281.5 479.5 261 479.5 230.5 C 479.5 200 491 179.5 518.2 179.5 Z"
+            fill="url(#inkGrad)"
+          />
+          <!-- N -->
+          <path
+            d="M 602 302 L 602 160 L 628 160 L 695 265 L 695 160 L 719 160 L 719 302 L 693 302 L 626 197 L 626 302 Z"
+            fill="url(#inkGrad)"
+          />
+          <!-- E -->
+          <path
+            d="M 740 302 L 740 160 L 832 160 L 832 180.5 L 764 180.5 L 764 219 L 828 219 L 828 239.5 L 764 239.5 L 764 281.5 L 832 281.5 L 832 302 Z"
+            fill="url(#inkGrad)"
+          />
+          <!-- L -->
+          <path
+            d="M 852 302 L 852 160 L 876 160 L 876 281.5 L 941 281.5 L 941 302 Z"
+            fill="url(#inkGrad)"
+          />
+        </g>
+      </svg>
+
+      <!-- LAYER 2: Procedural Ultra-Complex CAD Wireframe & Hatching SVG -->
+      <svg
+        class="logo-svg logo-wireframe"
+        id="logoWireframe"
+        viewBox="0 0 1040 460"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- Exact clipPaths for plotter-style diagonal hatching inside the logo -->
+          <clipPath id="clipSq1"><rect x="104" y="248" width="54" height="54" /></clipPath>
+          <clipPath id="clipSq2"><rect x="154" y="198" width="54" height="54" /></clipPath>
+          <clipPath id="clipSq3"><rect x="204" y="148" width="54" height="54" /></clipPath>
+          <clipPath id="clipC">
+            <path d="M 438 206 C 433 175 412 157 382 157 C 341 157 316 187 316 230.5 C 316 274 341 304 382 304 C 413 304 434 285 438 254 L 413 254 C 409 272 398 282 382 282 C 356 282 341.5 262 341.5 230.5 C 341.5 199 356 179 382 179 C 398 179 409 189 413 206 Z" />
+          </clipPath>
+          <clipPath id="clipO">
+            <path
+              clip-rule="evenodd"
+              d="M 518.2 157 C 477 157 453.5 186.5 453.5 230.5 C 453.5 274.5 477 304 518.2 304 C 559.5 304 583 274.5 583 230.5 C 583 186.5 559.5 157 518.2 157 Z M 518.2 179.5 C 545.5 179.5 557 200 557 230.5 C 557 261 545.5 281.5 518.2 281.5 C 491 281.5 479.5 261 479.5 230.5 C 479.5 200 491 179.5 518.2 179.5 Z"
+            />
+          </clipPath>
+          <clipPath id="clipN">
+            <path d="M 602 302 L 602 160 L 628 160 L 695 265 L 695 160 L 719 160 L 719 302 L 693 302 L 626 197 L 626 302 Z" />
+          </clipPath>
+          <clipPath id="clipE">
+            <path d="M 740 302 L 740 160 L 832 160 L 832 180.5 L 764 180.5 L 764 219 L 828 219 L 828 239.5 L 764 239.5 L 764 281.5 L 832 281.5 L 832 302 Z" />
+          </clipPath>
+          <clipPath id="clipL">
+            <path d="M 852 302 L 852 160 L 876 160 L 876 281.5 L 941 281.5 L 941 302 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Procedural CAD layers populated by app.js -->
+        <g id="cadDatum"></g>
+        <g id="cadConstruction"></g>
+        <g id="cadHatching"></g>
+        <g id="cadSkeleton"></g>
+        <g id="cadPrimary"></g>
+        <g id="cadAnnotations"></g>
+      </svg>
+    </div>
+  </main>
+
+  <!-- Minimal floating controls (visible after intro finishes) -->
+  <div class="minimal-controls" id="minimalControls">
+    <button class="ctrl-btn" id="replayBtn" type="button">
+      <span class="ctrl-dot"></span>
+      REPLAY
+    </button>
+    <button class="ctrl-btn" id="xrayBtn" type="button" aria-pressed="false">
+      WIREFRAME
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
