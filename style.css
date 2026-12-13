@@ -11,7 +11,7 @@
   --grid-line: rgba(23, 23, 21, 0.11);
   --grid-line-subtle: rgba(23, 23, 21, 0.04);
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -339,25 +339,26 @@ body.is-docked .docked-topbar {
   background: #ffffff;
   border: 1px solid rgba(23, 23, 21, 0.14);
   border-top: none;
-  display: flex;
+  display: none;
   flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, -6px, 0);
-  pointer-events: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.24s var(--ease-expo),
-    visibility 0.2s ease;
   z-index: 55;
 }
 
 .nav-cell-group:hover .nav-dropdown,
 .nav-cell-group:has(:focus-visible) .nav-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translate3d(0, 0, 0);
-  pointer-events: auto;
+  display: flex;
+  animation: navDropdownIn 0.2s var(--ease-expo) forwards;
+}
+
+@keyframes navDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* Hide hover dropdown when full editorial menu is open */
@@ -626,7 +627,7 @@ body.is-docked .scroll-cue {
   font-size: clamp(44px, 8.8vw, 146px);
   font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   color: #0e0e10;
   user-select: text;
 }
