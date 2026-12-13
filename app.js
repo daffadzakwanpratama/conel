@@ -733,7 +733,7 @@
 
     // Reset back to centered intro state
     closeMenu();
-    body.classList.remove('is-dark-section');
+    body.classList.remove('is-dark-section', 'is-nav-hidden');
     window.scrollTo({ top: 0, behavior: 'instant' });
     isDocked = false;
     isWireframePinned = false;
@@ -827,11 +827,31 @@
     }
   }, { passive: false });
 
+  let lastScrollY = 0;
+
   window.addEventListener('scroll', () => {
     if (body.classList.contains('is-loading') || body.classList.contains('is-awaiting-scroll')) {
       window.scrollTo(0, 0);
+      lastScrollY = 0;
       return;
     }
+
+    if (!isDocked || body.classList.contains('is-menu-open')) return;
+
+    const currentY = window.scrollY;
+    const delta = currentY - lastScrollY;
+
+    if (currentY <= 16) {
+      body.classList.remove('is-nav-hidden');
+    } else if (delta > 4) {
+      // Immediately & gently hide when scrolling down from Hero
+      body.classList.add('is-nav-hidden');
+    } else if (delta < -4) {
+      // Gently reappear when scrolling back up
+      body.classList.remove('is-nav-hidden');
+    }
+
+    lastScrollY = currentY;
   }, { passive: true });
 
   window.addEventListener('touchstart', (e) => {
@@ -1209,6 +1229,7 @@
       body.classList.remove('show-wireframe');
     }
   });
+
 
   // Build procedural CAD lines, pre-warm all site animations during preloader, and launch!
   buildComplexCadGeometry();

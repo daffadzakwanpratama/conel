@@ -217,6 +217,23 @@ body.is-docked .docked-topbar {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+  transition:
+    opacity 0.65s ease,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.55s ease,
+    border-color 0.55s ease;
+}
+
+body.is-docked.is-nav-hidden .docked-topbar {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+body.is-docked.is-nav-hidden .logo-flight-layer {
+  opacity: 0;
+  transform: translateY(-76px);
+  pointer-events: none;
 }
 
 .nav-brand-cell {
@@ -513,6 +530,7 @@ body.is-menu-open .trigger-close {
   place-items: center;
   padding: 24px;
   pointer-events: none;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
 }
 
 .logo-viewport {
@@ -662,6 +680,116 @@ body.is-docked .hm-word {
   transition:
     transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) calc(0.18s + var(--w) * 0.085s),
     opacity 0.65s ease calc(0.18s + var(--w) * 0.085s);
+}
+
+/* Konsep 1: Minimal Editorial Invitation & Pixel-Animated Architectural CTAs */
+.hero-invite {
+  margin-top: clamp(28px, 4.2vh, 44px);
+  max-width: 560px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.35vw, 18.5px);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: #63636c;
+  transform: translate3d(0, 20px, 0);
+  opacity: 0;
+  transition:
+    transform 0.45s ease 0s,
+    opacity 0.35s ease 0s;
+}
+
+.hero-invite strong {
+  font-weight: 600;
+  color: #0e0e10;
+}
+
+body.is-docked .hero-invite {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 0.9s var(--ease-expo) 0.56s,
+    opacity 0.7s ease 0.56s;
+}
+
+.hero-cta-group {
+  margin-top: clamp(26px, 3.8vh, 38px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transform: translate3d(0, 18px, 0);
+  opacity: 0;
+  transition:
+    transform 0.45s ease 0s,
+    opacity 0.35s ease 0s;
+}
+
+body.is-docked .hero-cta-group {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 0.9s var(--ease-expo) 0.7s,
+    opacity 0.7s ease 0.7s;
+}
+
+.hero-cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-cta-label,
+.hero-cta-arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-cta-arrow {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.hero-cta-primary {
+  color: #f04e23;
+  background: #ffffff;
+  border: 1px solid rgba(240, 78, 35, 0.45);
+}
+
+.hero-cta-primary:hover {
+  color: #ffffff;
+  border-color: #f04e23;
+}
+
+.hero-cta-primary:hover .hero-cta-arrow {
+  transform: translateX(3px);
+}
+
+.hero-cta-secondary {
+  color: #4f4e48;
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 21, 0.18);
+}
+
+.hero-cta-secondary:hover {
+  color: #ffffff;
+  border-color: #1a1a18;
 }
 
 @media (max-width: 640px) {
