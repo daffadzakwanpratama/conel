@@ -18,13 +18,8 @@
   const replayBtn = document.getElementById('replayBtn');
   const xrayBtn = document.getElementById('xrayBtn');
 
-  const menuToggleBtn = document.getElementById('menuToggleBtn');
-  const editorialMenu = document.getElementById('editorialMenu');
-  const menuBackdrop = document.getElementById('menuBackdrop');
-  const searchToggleBtn = document.getElementById('searchToggleBtn');
-  const searchBar = document.getElementById('searchBar');
-  const searchInput = document.getElementById('searchInput');
-  const searchCloseBtn = document.getElementById('searchCloseBtn');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNavDrawer = document.getElementById('mobileNavDrawer');
 
   const cadDatum = document.getElementById('cadDatum');
   const cadConstruction = document.getElementById('cadConstruction');
@@ -738,7 +733,7 @@
 
     // Reset back to centered intro state
     closeMenu();
-    closeSearch();
+    body.classList.remove('is-dark-section');
     window.scrollTo({ top: 0, behavior: 'instant' });
     isDocked = false;
     isWireframePinned = false;
@@ -794,9 +789,9 @@
     const targetScale = targetViewportWidth / baseWidth;
 
     // Align visual left edge of CONEL (at x=104/1040 = 10% inside viewport) to navbar left margin
-    const dockMarginLeft = window.innerWidth < 640 ? 16 : 28;
+    const dockMarginLeft = window.innerWidth < 640 ? 18 : 28;
     const dockedCenterX = dockMarginLeft + baseWidth * targetScale * 0.40;
-    const dockedCenterY = 32; // dead vertical center of 64px topbar
+    const dockedCenterY = 34; // dead vertical center of 68px architectural navbar
 
     const dx = dockedCenterX - window.innerWidth / 2;
     const dy = dockedCenterY - window.innerHeight / 2;
@@ -817,14 +812,6 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     body.classList.add('is-docked');
     logoViewport.style.transform = computeDockedTransform();
-
-    // Immediately trigger reveal animations for Section 1 (Vision) visible at y=0
-    const visionEl = document.getElementById('vision');
-    if (visionEl) {
-      visionEl.querySelectorAll('.reveal-fade, .reveal-up, .reveal-bar, .reveal-lines').forEach((el) => {
-        el.classList.add('is-in');
-      });
-    }
   }
 
   // Block all scroll attempts until intro finishes 100%; first downward gesture docks logo & reveals Vision at y=0
@@ -890,20 +877,19 @@
   });
 
   /* ========================================================================
-     SWISS EDITORIAL MENU & SEARCH DRAWER CONTROLS
+     MOBILE ARCHITECTURAL DRAWER CONTROLS
      ======================================================================== */
 
   function openMenu() {
-    closeSearch();
     body.classList.add('is-menu-open');
-    menuToggleBtn.setAttribute('aria-expanded', 'true');
-    editorialMenu.setAttribute('aria-hidden', 'false');
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    if (mobileNavDrawer) mobileNavDrawer.setAttribute('aria-hidden', 'false');
   }
 
   function closeMenu() {
     body.classList.remove('is-menu-open');
-    menuToggleBtn.setAttribute('aria-expanded', 'false');
-    editorialMenu.setAttribute('aria-hidden', 'true');
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    if (mobileNavDrawer) mobileNavDrawer.setAttribute('aria-hidden', 'true');
   }
 
   function toggleMenu() {
@@ -914,58 +900,242 @@
     }
   }
 
-  function openSearch() {
-    closeMenu();
-    body.classList.add('is-search-open');
-    searchToggleBtn.setAttribute('aria-expanded', 'true');
-    searchBar.setAttribute('aria-hidden', 'false');
-    setTimeout(() => searchInput.focus(), 180);
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMenu);
+
+  if (mobileNavDrawer) {
+    mobileNavDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
   }
 
-  function closeSearch() {
-    body.classList.remove('is-search-open');
-    searchToggleBtn.setAttribute('aria-expanded', 'false');
-    searchBar.setAttribute('aria-hidden', 'true');
-  }
-
-  menuToggleBtn.addEventListener('click', toggleMenu);
-  menuBackdrop.addEventListener('click', closeMenu);
-
-  searchToggleBtn.addEventListener('click', () => {
-    if (body.classList.contains('is-search-open')) {
-      closeSearch();
-    } else {
-      openSearch();
-    }
+  // Close mobile drawer on Escape
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
   });
-  searchCloseBtn.addEventListener('click', closeSearch);
 
-  // Close menu & smoothly scroll to real section when clicking menu links
-  editorialMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href') || '';
-      closeMenu();
-      if (href.startsWith('#')) {
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          setTimeout(() => {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 260);
+  /* ========================================================================
+     ARCHITECTURAL PIXEL-MATRIX NAVBAR HOVER & EMBER CURSOR SQUARE
+     (Pre-generated & GPU-warmed during initial intro preloader so hover is instant!)
+     ======================================================================== */
+
+  function initNavbarPixelMatrix() {
+    const TILE_SIZE = 11;
+    const STAGGER_MS = 270;
+    const TILE_FADE_MS = 145;
+
+    const cells = Array.from(document.querySelectorAll('[data-pixel-cell]'));
+    const instances = [];
+
+    function setupCell(el) {
+      const isAccent = el.dataset.pixelCell === 'accent';
+      const canvas = document.createElement('canvas');
+      canvas.className = 'pixel-hover-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      el.insertBefore(canvas, el.firstChild);
+
+      const ctx = canvas.getContext('2d', { alpha: true });
+      let cols = 0;
+      let rows = 0;
+      let w = 0;
+      let h = 0;
+      let tiles = [];
+      let hovering = false;
+      let animStart = 0;
+      let rafIdCell = null;
+
+      function prebuild() {
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 2 || rect.height < 2) return false;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const nextW = Math.ceil(rect.width);
+        const nextH = Math.ceil(rect.height);
+        const nextCols = Math.max(1, Math.ceil(nextW / TILE_SIZE));
+        const nextRows = Math.max(1, Math.ceil(nextH / TILE_SIZE));
+
+        if (nextW === w && nextH === h && nextCols === cols && nextRows === rows && tiles.length) {
+          return true;
+        }
+
+        w = nextW;
+        h = nextH;
+        cols = nextCols;
+        rows = nextRows;
+
+        canvas.width = Math.ceil(w * dpr);
+        canvas.height = Math.ceil(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const tileW = w / cols;
+        const tileH = h / rows;
+        const maxProg = Math.max(1, (cols - 1) * 0.68 + (rows - 1) * 1.15);
+
+        tiles = new Array(cols * rows);
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            const rawProg = (col * 0.68 + row * 1.15) / maxProg;
+            const jitter = row === 0 && col === 0 ? 0 : Math.random();
+            tiles[row * cols + col] = {
+              x: Math.floor(col * tileW),
+              y: Math.floor(row * tileH),
+              tw: Math.ceil(tileW) + 0.5,
+              th: Math.ceil(tileH) + 0.5,
+              inDelay: (rawProg * 0.78 + jitter * 0.22) * STAGGER_MS,
+              outDelay: ((1 - rawProg) * 0.78 + jitter * 0.22) * (STAGGER_MS * 0.75),
+              delay: 0,
+              value: hovering ? 1 : 0,
+              from: hovering ? 1 : 0,
+            };
+          }
+        }
+
+        // Pre-warm GPU texture backing during intro preloader
+        ctx.clearRect(0, 0, w, h);
+        return true;
+      }
+
+      function getPalette() {
+        if (isAccent) {
+          return { r: 240, g: 78, b: 35 }; // CONEL Ember #F04E23
+        }
+        const isDark = body.classList.contains('is-dark-section') && !body.classList.contains('is-menu-open');
+        return isDark
+          ? { r: 244, g: 244, b: 242 } // Crisp Paper White on dark sections
+          : { r: 26, g: 26, b: 24 };   // Deep Charcoal Ink on light sections
+      }
+
+      function renderAt(now) {
+        if (!tiles.length) {
+          rafIdCell = null;
+          return;
+        }
+
+        const elapsed = now - animStart;
+        const target = hovering ? 1 : 0;
+        const { r, g, b } = getPalette();
+
+        ctx.clearRect(0, 0, w, h);
+
+        let allDone = true;
+        for (let i = 0; i < tiles.length; i++) {
+          const tile = tiles[i];
+          const local = (elapsed - tile.delay) / TILE_FADE_MS;
+          let val;
+          if (local <= 0) {
+            val = tile.from;
+            allDone = false;
+          } else if (local >= 1) {
+            val = target;
+          } else {
+            // Immediate ignition on first step (no dead gap) + crisp 4-step pixel quantization
+            const stepped = hovering
+              ? Math.min(1, Math.ceil(local * 4) / 4)
+              : Math.max(0, Math.floor((1 - local) * 4) / 4);
+            val = hovering
+              ? tile.from + (1 - tile.from) * stepped
+              : tile.from * stepped;
+            allDone = false;
+          }
+          tile.value = val;
+
+          if (val > 0.01) {
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${val.toFixed(3)})`;
+            ctx.fillRect(tile.x, tile.y, tile.tw, tile.th);
+          }
+        }
+
+        if (!allDone) {
+          rafIdCell = requestAnimationFrame(renderAt);
         } else {
-          e.preventDefault();
+          rafIdCell = null;
         }
       }
-    });
-  });
 
-  // Escape key closes menu or search
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeMenu();
-      closeSearch();
+      function setHover(nextHover) {
+        if (hovering === nextHover) return;
+        hovering = nextHover;
+        if (!tiles.length && !prebuild()) return;
+
+        for (let i = 0; i < tiles.length; i++) {
+          const tile = tiles[i];
+          tile.from = tile.value;
+          tile.delay = nextHover ? tile.inDelay : tile.outDelay;
+        }
+
+        // Start 16ms ahead so top-left corner pixels ignite synchronously on frame 0!
+        const now = performance.now();
+        animStart = now - 16;
+        if (rafIdCell) cancelAnimationFrame(rafIdCell);
+        renderAt(now);
+      }
+
+      // For dropdown parent cells, track hover on the entire group so the cell stays filled while browsing its dropdown
+      const parentGroup = el.closest('.nav-cell-group');
+      const hoverTarget = parentGroup && el.classList.contains('nav-cell') ? parentGroup : el;
+      hoverTarget.addEventListener('pointerenter', () => setHover(true));
+      hoverTarget.addEventListener('pointerleave', () => setHover(false));
+
+      instances.push({ prebuild });
     }
-  });
+
+    cells.forEach(setupCell);
+
+    function prewarmAll() {
+      instances.forEach((inst) => inst.prebuild());
+    }
+
+    // Pre-build immediately during initial load/preloader, again once web fonts finish loading, and on resize
+    prewarmAll();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(prewarmAll);
+    }
+    window.addEventListener('resize', prewarmAll);
+
+    // Global Ember square cursor tracker across the entire page (desktop fine-pointer only)
+    const cursorSq = document.getElementById('navCursorSq');
+    if (cursorSq && window.matchMedia('(pointer: fine)').matches) {
+      let sqX = -100;
+      let sqY = -100;
+      let targetX = -100;
+      let targetY = -100;
+      let isInside = false;
+      let sqRaf = null;
+
+      function tickCursor() {
+        sqX += (targetX - sqX) * 0.42;
+        sqY += (targetY - sqY) * 0.42;
+        cursorSq.style.transform = `translate3d(${(sqX - 13).toFixed(1)}px, ${(sqY - 4).toFixed(1)}px, 0) scale(${isInside ? 1 : 0.4})`;
+        if (isInside || Math.hypot(targetX - sqX, targetY - sqY) > 0.4) {
+          sqRaf = requestAnimationFrame(tickCursor);
+        } else {
+          sqRaf = null;
+        }
+      }
+
+      function hideCursorSq() {
+        isInside = false;
+        cursorSq.classList.remove('is-visible');
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!isInside) {
+          sqX = targetX;
+          sqY = targetY;
+          isInside = true;
+          cursorSq.classList.add('is-visible');
+        }
+        if (!sqRaf) sqRaf = requestAnimationFrame(tickCursor);
+      }, { passive: true });
+
+      document.documentElement.addEventListener('pointerleave', hideCursorSq);
+      window.addEventListener('blur', hideCursorSq);
+    }
+
+    return { prewarmAll };
+  }
+
+  const navbarPixelEngine = initNavbarPixelMatrix();
 
   /* ========================================================================
      INTERACTIVE CONTROLS (NAVBAR HOME CLICK + REPLAY + WIREFRAME)
@@ -986,7 +1156,6 @@
     if (!body.classList.contains('is-ready')) return;
     if (isDocked) {
       closeMenu();
-      closeSearch();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
@@ -1010,138 +1179,8 @@
     }
   });
 
-  /* ========================================================================
-     PROGRESSIVE SCROLL-REVEAL, THEME MORPH & STICKY "SATU MESIN AI" DIAGRAM
-     ======================================================================== */
-
-  // 1. One-shot reveal observer for headings, bars, and staggered cards
-  const revealNodes = document.querySelectorAll('.reveal-fade, .reveal-up, .reveal-bar, .reveal-lines');
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
-  );
-  revealNodes.forEach((el) => revealObserver.observe(el));
-
-  // 2. Number count-up observer for Privacy metrics
-  const counterNodes = document.querySelectorAll('.count-up');
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = Number(el.dataset.target || 0);
-        const duration = 900;
-        const startTs = performance.now();
-
-        function stepCount(now) {
-          const t = Math.min(1, (now - startTs) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (t < 1) requestAnimationFrame(stepCount);
-        }
-
-        requestAnimationFrame(stepCount);
-        counterObserver.unobserve(el);
-      });
-    },
-    { threshold: 0.4 }
-  );
-  counterNodes.forEach((el) => counterObserver.observe(el));
-
-  // 3. Scroll-driven Light <-> Dark theme switcher & Sticky Circuit Scrollytelling
-  const themedSections = Array.from(document.querySelectorAll('[data-theme]'));
-  const engineRunway = document.getElementById('engine');
-  const diagCore = document.getElementById('diagCore');
-  const diagLaptop = document.getElementById('diagLaptop');
-  const diagDocs = document.getElementById('diagDocs');
-  const diagAnalytics = document.getElementById('diagAnalytics');
-  const diagAuto = document.getElementById('diagAuto');
-  const diagPartner = document.getElementById('diagPartner');
-  const stepPills = Array.from(document.querySelectorAll('.step-pill'));
-
-  const circuitConfigs = [
-    { el: document.getElementById('cTrunk'),   start: 0.10, end: 0.34 },
-    { el: document.getElementById('cLeft'),    start: 0.42, end: 0.66 },
-    { el: document.getElementById('cTop'),     start: 0.46, end: 0.68 },
-    { el: document.getElementById('cRight'),   start: 0.48, end: 0.72 },
-    { el: document.getElementById('cPartner'), start: 0.72, end: 0.92 },
-  ].map((cfg) => {
-    const len = cfg.el ? cfg.el.getTotalLength() : 0;
-    if (cfg.el && !cfg.el.classList.contains('circuit-accent')) {
-      cfg.el.style.strokeDasharray = `${len}`;
-      cfg.el.style.strokeDashoffset = `${len}`;
-    } else if (cfg.el) {
-      cfg.el.style.opacity = '0';
-    }
-    return { ...cfg, len };
-  });
-
-  function updateScrollStory() {
-    // A. Light <-> Dark Theme Morph based on section crossing viewport midpoint
-    const probeY = window.innerHeight * 0.45;
-    let activeTheme = 'light';
-    for (let i = 0; i < themedSections.length; i++) {
-      const rect = themedSections[i].getBoundingClientRect();
-      if (rect.top <= probeY && rect.bottom >= probeY) {
-        activeTheme = themedSections[i].dataset.theme || 'light';
-        break;
-      }
-    }
-    body.classList.toggle('is-dark-section', activeTheme === 'dark');
-
-    // B. Sticky "Satu Mesin AI" Progressive Diagram
-    if (!engineRunway) return;
-    const rect = engineRunway.getBoundingClientRect();
-    const scrollable = Math.max(1, rect.height - window.innerHeight);
-    const p = Math.max(0, Math.min(1, -rect.top / scrollable));
-
-    // Animate SVG circuit connectors
-    circuitConfigs.forEach(({ el, len, start, end }) => {
-      if (!el) return;
-      const local = Math.max(0, Math.min(1, (p - start) / (end - start)));
-      const eased = 1 - Math.pow(1 - local, 2.5);
-      if (el.classList.contains('circuit-accent')) {
-        el.style.opacity = eased.toFixed(3);
-      } else {
-        el.style.strokeDashoffset = (len * (1 - eased)).toFixed(2);
-      }
-    });
-
-    // Progressive layer reveals
-    if (diagCore)      diagCore.classList.toggle('is-shown', p >= 0.02);
-    if (diagLaptop)    diagLaptop.classList.toggle('is-shown', p >= 0.24);
-    if (diagDocs)      diagDocs.classList.toggle('is-shown', p >= 0.48);
-    if (diagAnalytics) diagAnalytics.classList.toggle('is-shown', p >= 0.54);
-    if (diagAuto)      diagAuto.classList.toggle('is-shown', p >= 0.60);
-    if (diagPartner)   diagPartner.classList.toggle('is-shown', p >= 0.76);
-
-    // Highlight active step pill
-    const activeStep = p >= 0.76 ? 3 : p >= 0.48 ? 2 : p >= 0.24 ? 1 : 0;
-    stepPills.forEach((pill, idx) => {
-      pill.classList.toggle('is-active', idx <= activeStep);
-    });
-  }
-
-  let storyTicking = false;
-  window.addEventListener('scroll', () => {
-    if (storyTicking) return;
-    storyTicking = true;
-    requestAnimationFrame(() => {
-      updateScrollStory();
-      storyTicking = false;
-    });
-  }, { passive: true });
-  window.addEventListener('resize', updateScrollStory);
-
-  // Build procedural CAD lines and launch!
+  // Build procedural CAD lines, pre-warm all site animations during preloader, and launch!
   buildComplexCadGeometry();
+  navbarPixelEngine.prewarmAll();
   startIntro();
-  updateScrollStory();
 })();
