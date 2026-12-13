@@ -336,9 +336,7 @@ body.is-docked .docked-topbar {
   top: 100%;
   left: 0;
   min-width: max(100%, 212px);
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #ffffff;
   border: 1px solid rgba(23, 23, 21, 0.14);
   border-top: none;
   display: flex;
@@ -348,14 +346,14 @@ body.is-docked .docked-topbar {
   transform: translate3d(0, -6px, 0);
   pointer-events: none;
   transition:
-    opacity 0.22s ease,
-    transform 0.28s var(--ease-expo),
-    visibility 0.22s ease;
+    opacity 0.2s ease,
+    transform 0.24s var(--ease-expo),
+    visibility 0.2s ease;
   z-index: 55;
 }
 
 .nav-cell-group:hover .nav-dropdown,
-.nav-cell-group:focus-within .nav-dropdown {
+.nav-cell-group:has(:focus-visible) .nav-dropdown {
   opacity: 1;
   visibility: visible;
   transform: translate3d(0, 0, 0);

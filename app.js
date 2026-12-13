@@ -1074,6 +1074,11 @@
       hoverTarget.addEventListener('pointerenter', () => setHover(true));
       hoverTarget.addEventListener('pointerleave', () => setHover(false));
 
+      // Release focus after mouse click so dropdown never stays stuck open
+      el.addEventListener('click', () => {
+        el.blur();
+      });
+
       instances.push({ prebuild });
     }
 
