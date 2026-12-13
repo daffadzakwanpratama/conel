@@ -1192,7 +1192,7 @@
      INTERACTIVE CONTROLS (NAVBAR HOME CLICK + REPLAY + WIREFRAME)
      ======================================================================== */
 
-  replayBtn.addEventListener('click', startIntro);
+  if (replayBtn) replayBtn.addEventListener('click', startIntro);
 
   xrayBtn.addEventListener('click', () => {
     if (!body.classList.contains('is-ready') || isDocked) return;
@@ -1230,6 +1230,91 @@
     }
   });
 
+
+  /* ========================================================================
+     SECTION 1: SCROLL-HIGHLIGHT COPY & ECOSYSTEM TICKER
+     ======================================================================== */
+
+  function initFeatureSplitSection() {
+    const splitBody = document.getElementById('featureSplitBody');
+    const statementEl = document.getElementById('fsScrollStatement');
+    const inkBleedRect = document.getElementById('inkBleedRect');
+    const ecoTrack = document.getElementById('ecoTrack');
+    const ecoPrevBtn = document.getElementById('ecoPrevBtn');
+    const ecoNextBtn = document.getElementById('ecoNextBtn');
+
+    if (!splitBody || !statementEl) return;
+
+    // 1. Wrap each word in <span class="sr-word"> during initial load
+    const rawWords = statementEl.textContent.trim().split(/\s+/);
+    statementEl.innerHTML = rawWords
+      .map((word) => `<span class="sr-word">${word}</span>`)
+      .join(' ');
+    const wordSpans = Array.from(statementEl.querySelectorAll('.sr-word'));
+
+    // 2. Scroll-scrubbed word illumination + organic ink-bleed top-to-bottom reveal
+    let fsTicking = false;
+
+    function updateFeatureSplit() {
+      const rect = splitBody.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const startY = vh * 0.88;
+      const travel = Math.max(1, rect.height * 0.78);
+      const rawP = (startY - rect.top) / travel;
+      const p = Math.max(0, Math.min(1, rawP));
+
+      const litCount = Math.round(p * wordSpans.length);
+      for (let i = 0; i < wordSpans.length; i++) {
+        wordSpans[i].classList.toggle('is-lit', i < litCount);
+      }
+
+      // Sweep organic ink-bleed mask smoothly top-to-bottom (0 -> 720px to clear displacement margin)
+      if (inkBleedRect) {
+        inkBleedRect.setAttribute('height', (p * 720).toFixed(1));
+      }
+    }
+
+    function onScrollFS() {
+      if (fsTicking) return;
+      fsTicking = true;
+      requestAnimationFrame(() => {
+        updateFeatureSplit();
+        fsTicking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onScrollFS, { passive: true });
+    window.addEventListener('resize', updateFeatureSplit);
+    updateFeatureSplit();
+
+    // 3. Ecosystem strip arrow stepping
+    if (ecoTrack && ecoPrevBtn && ecoNextBtn) {
+      let ecoIndex = 0;
+      const cards = ecoTrack.querySelectorAll('.fs-eco-card');
+
+      function applyEcoStep() {
+        const visibleCount = window.innerWidth <= 960 ? 2 : 3;
+        const maxIndex = Math.max(0, cards.length - visibleCount);
+        ecoIndex = Math.max(0, Math.min(maxIndex, ecoIndex));
+        const stepPct = (100 / visibleCount) * ecoIndex;
+        ecoTrack.style.transform = `translate3d(-${stepPct.toFixed(3)}%, 0, 0)`;
+      }
+
+      ecoPrevBtn.addEventListener('click', () => {
+        ecoIndex -= 1;
+        applyEcoStep();
+      });
+
+      ecoNextBtn.addEventListener('click', () => {
+        ecoIndex += 1;
+        applyEcoStep();
+      });
+
+      window.addEventListener('resize', applyEcoStep);
+    }
+  }
+
+  initFeatureSplitSection();
 
   // Build procedural CAD lines, pre-warm all site animations during preloader, and launch!
   buildComplexCadGeometry();
