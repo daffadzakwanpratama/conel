@@ -5,7 +5,13 @@
 (() => {
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
+  const html = document.documentElement;
   const body = document.body;
+
+  // Prevent browser from restoring old scroll position on page refresh during intro
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
   const preloaderLine = document.getElementById('preloaderLine');
   const preloaderPercent = document.getElementById('preloaderPercent');
   const logoViewport = document.getElementById('logoViewport');
@@ -52,11 +58,11 @@
     return el;
   }
 
-  function addAnimatedShape(parent, tag, attrs, start, end, opts = {}) {
+  function addAnimatedShape(parent, tag, attrs, start, end) {
     const el = createSvgEl(tag, attrs);
     parent.appendChild(el);
 
-    const isDashed = Boolean(attrs['stroke-dasharray']) || opts.fadeOnly;
+    const isDashed = Boolean(attrs['stroke-dasharray']);
     let length = 0;
 
     if (!isDashed && typeof el.getTotalLength === 'function') {
@@ -69,7 +75,7 @@
 
     const targetOpacity = attrs['stroke-opacity'] !== undefined
       ? parseFloat(attrs['stroke-opacity'])
-      : (attrs.opacity !== undefined ? parseFloat(attrs.opacity) : 1);
+      : 1;
 
     strokeEntries.push({
       el,
@@ -79,12 +85,10 @@
       start: Math.max(0, Math.min(0.98, start)),
       end: Math.max(0.02, Math.min(1, end)),
     });
-
-    return el;
   }
 
   function addLine(parent, x1, y1, x2, y2, attrs, start, end) {
-    return addAnimatedShape(parent, 'line', { x1, y1, x2, y2, ...attrs }, start, end);
+    addAnimatedShape(parent, 'line', { x1, y1, x2, y2, ...attrs }, start, end);
   }
 
   function addCrosshair(parent, cx, cy, size, color, start, end) {
@@ -747,7 +751,9 @@
     xrayBtn.classList.remove('is-active');
     xrayBtn.setAttribute('aria-pressed', 'false');
 
-    body.classList.remove('is-ready', 'is-docked', 'show-wireframe');
+    html.classList.add('is-loading');
+    html.classList.remove('is-awaiting-scroll');
+    body.classList.remove('is-ready', 'is-docked', 'is-dark-section', 'is-awaiting-scroll', 'show-wireframe');
     body.classList.add('is-loading');
 
     renderProgress(0);
@@ -765,8 +771,11 @@
       } else {
         renderProgress(1);
         finishTimer = setTimeout(() => {
+          html.classList.remove('is-loading');
           body.classList.remove('is-loading');
-          body.classList.add('is-ready');
+          // Keep page pinned at y=0 until first scroll gesture triggers logo dock + Vision reveal
+          html.classList.add('is-awaiting-scroll');
+          body.classList.add('is-ready', 'is-awaiting-scroll');
         }, HOLD_AT_100_MS);
       }
     }
@@ -800,21 +809,42 @@
 
     isDocked = true;
     isWireframePinned = false;
-    body.classList.remove('show-wireframe');
+    html.classList.remove('is-awaiting-scroll');
+    body.classList.remove('show-wireframe', 'is-awaiting-scroll');
     xrayBtn.classList.remove('is-active');
     xrayBtn.setAttribute('aria-pressed', 'false');
 
+    window.scrollTo({ top: 0, behavior: 'instant' });
     body.classList.add('is-docked');
     logoViewport.style.transform = computeDockedTransform();
+
+    // Immediately trigger reveal animations for Section 1 (Vision) visible at y=0
+    const visionEl = document.getElementById('vision');
+    if (visionEl) {
+      visionEl.querySelectorAll('.reveal-fade, .reveal-up, .reveal-bar, .reveal-lines').forEach((el) => {
+        el.classList.add('is-in');
+      });
+    }
   }
 
-  // Trigger on the very first downward scroll intent (wheel, scroll, touch swipe, or keys)
+  // Block all scroll attempts until intro finishes 100%; first downward gesture docks logo & reveals Vision at y=0
   window.addEventListener('wheel', (e) => {
-    if (e.deltaY > 4) triggerDockToNavbar();
-  }, { passive: true });
+    if (body.classList.contains('is-loading')) {
+      e.preventDefault();
+      return;
+    }
+    if (body.classList.contains('is-awaiting-scroll')) {
+      e.preventDefault();
+      if (e.deltaY > 4) triggerDockToNavbar();
+      return;
+    }
+  }, { passive: false });
 
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 4) triggerDockToNavbar();
+    if (body.classList.contains('is-loading') || body.classList.contains('is-awaiting-scroll')) {
+      window.scrollTo(0, 0);
+      return;
+    }
   }, { passive: true });
 
   window.addEventListener('touchstart', (e) => {
@@ -822,14 +852,30 @@
   }, { passive: true });
 
   window.addEventListener('touchmove', (e) => {
-    if (e.touches.length && touchStartY - e.touches[0].clientY > 12) {
-      triggerDockToNavbar();
+    if (body.classList.contains('is-loading')) {
+      e.preventDefault();
+      return;
     }
-  }, { passive: true });
+    if (body.classList.contains('is-awaiting-scroll')) {
+      e.preventDefault();
+      if (e.touches.length && touchStartY - e.touches[0].clientY > 12) {
+        triggerDockToNavbar();
+      }
+      return;
+    }
+  }, { passive: false });
 
   window.addEventListener('keydown', (e) => {
-    if (['ArrowDown', 'PageDown', 'Space', ' '].includes(e.key)) {
-      triggerDockToNavbar();
+    const isScrollKey = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key);
+    if (body.classList.contains('is-loading') && isScrollKey) {
+      e.preventDefault();
+      return;
+    }
+    if (body.classList.contains('is-awaiting-scroll') && isScrollKey) {
+      e.preventDefault();
+      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
+        triggerDockToNavbar();
+      }
     }
   });
 
@@ -894,11 +940,22 @@
   });
   searchCloseBtn.addEventListener('click', closeSearch);
 
-  // Close menu when clicking any menu link (dummy navigation)
+  // Close menu & smoothly scroll to real section when clicking menu links
   editorialMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
+      const href = link.getAttribute('href') || '';
       closeMenu();
+      if (href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          setTimeout(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 260);
+        } else {
+          e.preventDefault();
+        }
+      }
     });
   });
 
@@ -953,7 +1010,138 @@
     }
   });
 
+  /* ========================================================================
+     PROGRESSIVE SCROLL-REVEAL, THEME MORPH & STICKY "SATU MESIN AI" DIAGRAM
+     ======================================================================== */
+
+  // 1. One-shot reveal observer for headings, bars, and staggered cards
+  const revealNodes = document.querySelectorAll('.reveal-fade, .reveal-up, .reveal-bar, .reveal-lines');
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
+  );
+  revealNodes.forEach((el) => revealObserver.observe(el));
+
+  // 2. Number count-up observer for Privacy metrics
+  const counterNodes = document.querySelectorAll('.count-up');
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.target || 0);
+        const duration = 900;
+        const startTs = performance.now();
+
+        function stepCount(now) {
+          const t = Math.min(1, (now - startTs) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (t < 1) requestAnimationFrame(stepCount);
+        }
+
+        requestAnimationFrame(stepCount);
+        counterObserver.unobserve(el);
+      });
+    },
+    { threshold: 0.4 }
+  );
+  counterNodes.forEach((el) => counterObserver.observe(el));
+
+  // 3. Scroll-driven Light <-> Dark theme switcher & Sticky Circuit Scrollytelling
+  const themedSections = Array.from(document.querySelectorAll('[data-theme]'));
+  const engineRunway = document.getElementById('engine');
+  const diagCore = document.getElementById('diagCore');
+  const diagLaptop = document.getElementById('diagLaptop');
+  const diagDocs = document.getElementById('diagDocs');
+  const diagAnalytics = document.getElementById('diagAnalytics');
+  const diagAuto = document.getElementById('diagAuto');
+  const diagPartner = document.getElementById('diagPartner');
+  const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+
+  const circuitConfigs = [
+    { el: document.getElementById('cTrunk'),   start: 0.10, end: 0.34 },
+    { el: document.getElementById('cLeft'),    start: 0.42, end: 0.66 },
+    { el: document.getElementById('cTop'),     start: 0.46, end: 0.68 },
+    { el: document.getElementById('cRight'),   start: 0.48, end: 0.72 },
+    { el: document.getElementById('cPartner'), start: 0.72, end: 0.92 },
+  ].map((cfg) => {
+    const len = cfg.el ? cfg.el.getTotalLength() : 0;
+    if (cfg.el && !cfg.el.classList.contains('circuit-accent')) {
+      cfg.el.style.strokeDasharray = `${len}`;
+      cfg.el.style.strokeDashoffset = `${len}`;
+    } else if (cfg.el) {
+      cfg.el.style.opacity = '0';
+    }
+    return { ...cfg, len };
+  });
+
+  function updateScrollStory() {
+    // A. Light <-> Dark Theme Morph based on section crossing viewport midpoint
+    const probeY = window.innerHeight * 0.45;
+    let activeTheme = 'light';
+    for (let i = 0; i < themedSections.length; i++) {
+      const rect = themedSections[i].getBoundingClientRect();
+      if (rect.top <= probeY && rect.bottom >= probeY) {
+        activeTheme = themedSections[i].dataset.theme || 'light';
+        break;
+      }
+    }
+    body.classList.toggle('is-dark-section', activeTheme === 'dark');
+
+    // B. Sticky "Satu Mesin AI" Progressive Diagram
+    if (!engineRunway) return;
+    const rect = engineRunway.getBoundingClientRect();
+    const scrollable = Math.max(1, rect.height - window.innerHeight);
+    const p = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+    // Animate SVG circuit connectors
+    circuitConfigs.forEach(({ el, len, start, end }) => {
+      if (!el) return;
+      const local = Math.max(0, Math.min(1, (p - start) / (end - start)));
+      const eased = 1 - Math.pow(1 - local, 2.5);
+      if (el.classList.contains('circuit-accent')) {
+        el.style.opacity = eased.toFixed(3);
+      } else {
+        el.style.strokeDashoffset = (len * (1 - eased)).toFixed(2);
+      }
+    });
+
+    // Progressive layer reveals
+    if (diagCore)      diagCore.classList.toggle('is-shown', p >= 0.02);
+    if (diagLaptop)    diagLaptop.classList.toggle('is-shown', p >= 0.24);
+    if (diagDocs)      diagDocs.classList.toggle('is-shown', p >= 0.48);
+    if (diagAnalytics) diagAnalytics.classList.toggle('is-shown', p >= 0.54);
+    if (diagAuto)      diagAuto.classList.toggle('is-shown', p >= 0.60);
+    if (diagPartner)   diagPartner.classList.toggle('is-shown', p >= 0.76);
+
+    // Highlight active step pill
+    const activeStep = p >= 0.76 ? 3 : p >= 0.48 ? 2 : p >= 0.24 ? 1 : 0;
+    stepPills.forEach((pill, idx) => {
+      pill.classList.toggle('is-active', idx <= activeStep);
+    });
+  }
+
+  let storyTicking = false;
+  window.addEventListener('scroll', () => {
+    if (storyTicking) return;
+    storyTicking = true;
+    requestAnimationFrame(() => {
+      updateScrollStory();
+      storyTicking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollStory);
+
   // Build procedural CAD lines and launch!
   buildComplexCadGeometry();
   startIntro();
+  updateScrollStory();
 })();
