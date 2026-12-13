@@ -5,129 +5,102 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CONEL · Continue Evolution</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='0' y='62' width='38' height='38' fill='%23A1A1AA'/%3E%3Crect x='31' y='31' width='38' height='38' fill='%2363636C'/%3E%3Crect x='62' y='0' width='38' height='38' fill='%23F04E23'/%3E%3C/svg%3E"
-  />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='0' y='62' width='38' height='38' fill='%23A1A1AA'/%3E%3Crect x='31' y='31' width='38' height='38' fill='%2363636C'/%3E%3Crect x='62' y='0' width='38' height='38' fill='%23F04E23'/%3E%3C/svg%3E" />
   <link rel="alternate icon" type="image/svg+xml" href="./assets/brand/logo/conel-mark-light.svg?v=2" />
   <link rel="apple-touch-icon" href="./assets/brand/social/conel-wa-profile-1080.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css?v=4" />
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 
 <body class="is-loading">
+  <!-- Global Ember square cursor follower -->
+  <div class="nav-cursor-sq" id="navCursorSq" aria-hidden="true"></div>
+
   <!-- Subtle drafting paper texture & micro-grid -->
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="drafting-grid" aria-hidden="true"></div>
 
-  <!-- 3-Column Swiss Navbar (appears cleanly once logo docks top-left as Navbar Home) -->
-  <header class="docked-topbar" aria-label="Main Navigation">
-    <div aria-hidden="true"></div>
+  <!-- Architectural Grid Navbar (appears cleanly once logo docks top-left) -->
+  <header class="docked-topbar" id="dockedTopbar" aria-label="Main Navigation">
+    <div class="nav-brand-cell" aria-hidden="true"></div>
 
-    <div class="topbar-center">
-      <button
-        class="nav-trigger"
-        id="menuToggleBtn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="editorialMenu"
-      >
-        <span class="trigger-label trigger-open">MENU</span>
-        <span class="trigger-label trigger-close">CLOSE</span>
-      </button>
-    </div>
-
-    <div class="topbar-right">
-      <button
-        class="nav-trigger"
-        id="searchToggleBtn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="searchBar"
-      >
-        SEARCH
-      </button>
-    </div>
-  </header>
-
-  <!-- Dimmed backdrop peeking at the bottom when menu is open -->
-  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
-
-  <!-- Full-Width Swiss Editorial Curtain Menu Drawer -->
-  <aside class="editorial-menu" id="editorialMenu" aria-hidden="true" aria-label="Site Menu">
-    <div class="menu-inner">
-      <!-- Left half intentionally open (matching reference layout starting under center CLOSE) -->
-      <div class="menu-void" aria-hidden="true"></div>
-
-      <!-- Right half: 2-Column Editorial Grid -->
-      <div class="menu-grid">
-        <!-- Column 1: Primary Pages -->
-        <div>
-          <div class="menu-section-head">
-            <span class="head-mask"><span class="head-text">Pages</span></span>
-            <span class="menu-divider" aria-hidden="true"></span>
-          </div>
-          <ul class="menu-primary-list">
-            <li><span class="link-mask"><a href="#vision" class="menu-primary-link">Vision</a></span></li>
-            <li><span class="link-mask"><a href="#products" class="menu-primary-link">Products</a></span></li>
-            <li><span class="link-mask"><a href="#engine" class="menu-primary-link">AI Engine</a></span></li>
-            <li><span class="link-mask"><a href="#privacy" class="menu-primary-link">Privacy</a></span></li>
-            <li><span class="link-mask"><a href="#partners" class="menu-primary-link">Partners</a></span></li>
-            <li><span class="link-mask"><a href="#contact" class="menu-primary-link">Contact</a></span></li>
-          </ul>
-        </div>
-
-        <!-- Column 2: Explore + Socials -->
-        <div class="menu-col-secondary">
-          <div class="menu-sub-explore">
-            <div class="menu-section-head">
-              <span class="head-mask"><span class="head-text">Explore</span></span>
-              <span class="menu-divider" aria-hidden="true"></span>
-            </div>
-            <ul class="menu-secondary-list">
-              <li><span class="link-mask"><a href="#news" class="menu-secondary-link">News</a></span></li>
-              <li><span class="link-mask"><a href="#people" class="menu-secondary-link">People</a></span></li>
-              <li><span class="link-mask"><a href="#partners" class="menu-secondary-link">Partners</a></span></li>
-              <li><span class="link-mask"><a href="#privacy" class="menu-secondary-link">Privacy Policy</a></span></li>
-              <li><span class="link-mask"><a href="#terms" class="menu-secondary-link">Terms &amp; Conditions</a></span></li>
-            </ul>
-          </div>
-
-          <div class="menu-sub-socials">
-            <div class="menu-section-head">
-              <span class="head-mask"><span class="head-text">Socials</span></span>
-              <span class="menu-divider" aria-hidden="true"></span>
-            </div>
-            <ul class="menu-secondary-list">
-              <li><span class="link-mask"><a href="#instagram" class="menu-secondary-link">Instagram</a></span></li>
-              <li><span class="link-mask"><a href="#linkedin" class="menu-secondary-link">LinkedIn</a></span></li>
-              <li><span class="link-mask"><a href="#youtube" class="menu-secondary-link">YouTube</a></span></li>
-            </ul>
-          </div>
+    <nav class="nav-cells" aria-label="Primary">
+      <div class="nav-cell-group">
+        <a href="#products" class="nav-cell nav-cell-has-corner" data-pixel-cell>
+          <span class="nav-cell-label">PRODUCTS</span>
+          <span class="nav-corner-tick" aria-hidden="true"></span>
+        </a>
+        <div class="nav-dropdown" role="menu" aria-label="Products submenu">
+          <a href="#products" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONEL WORKSPACE</span>
+          </a>
+          <a href="#products" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONEL LEARN</span>
+          </a>
+          <a href="#products" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONEL FLOW</span>
+          </a>
         </div>
       </div>
-    </div>
-  </aside>
 
-  <!-- Minimal Slide-Down Search Strip -->
-  <div class="search-drawer" id="searchBar" aria-hidden="true">
-    <div class="search-inner">
-      <input
-        type="text"
-        class="search-input"
-        id="searchInput"
-        placeholder="Search projects, capabilities, technology..."
-        autocomplete="off"
-      />
-      <button type="button" class="search-close-btn" id="searchCloseBtn">ESC</button>
-    </div>
-  </div>
+      <a href="#engine" class="nav-cell" data-pixel-cell>
+        <span class="nav-cell-label">AI ENGINE</span>
+      </a>
+
+      <a href="#partners" class="nav-cell" data-pixel-cell>
+        <span class="nav-cell-label">PARTNERS</span>
+      </a>
+
+      <div class="nav-cell-group">
+        <a href="#vision" class="nav-cell nav-cell-has-corner" data-pixel-cell>
+          <span class="nav-cell-label">EXPLORE</span>
+          <span class="nav-corner-tick" aria-hidden="true"></span>
+        </a>
+        <div class="nav-dropdown" role="menu" aria-label="Explore submenu">
+          <a href="#vision" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">VISION</span>
+          </a>
+          <a href="#partners" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">PARTNERS</span>
+          </a>
+          <a href="#contact" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONTACT</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#contact" class="nav-cell nav-cell-accent" data-pixel-cell="accent">
+        <span class="nav-cell-label">CONTACT US</span>
+        <span class="nav-cell-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <button class="nav-cell nav-cell-btn nav-mobile-trigger" id="mobileMenuBtn" type="button" aria-expanded="false"
+      aria-controls="mobileNavDrawer" data-pixel-cell>
+      <span class="nav-cell-label">
+        <span class="trigger-label trigger-open">MENU</span>
+        <span class="trigger-label trigger-close">CLOSE</span>
+      </span>
+      <span class="nav-corner-tick" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Compact Architectural Mobile Navigation Drawer (<= 900px) -->
+  <nav class="nav-mobile-drawer" id="mobileNavDrawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <a href="#vision" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">VISION</span></a>
+    <a href="#products" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">PRODUCTS</span></a>
+    <a href="#engine" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">AI ENGINE</span></a>
+    <a href="#privacy" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">PRIVACY</span></a>
+    <a href="#partners" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">PARTNERS</span></a>
+    <a href="#contact" class="nav-dropdown-item nav-dropdown-accent" data-pixel-cell="accent">
+      <span class="nav-dropdown-label">CONTACT US →</span>
+    </a>
+  </nav>
 
   <!-- Signature horizontal red scanline during loading -->
   <div class="preloader-bar" aria-hidden="true">
@@ -137,17 +110,11 @@
 
   <!-- Fixed Logo Layer: centers during intro, then docks smoothly to Top-Left Navbar Home on first scroll -->
   <div class="logo-flight-layer">
-    <div
-      class="logo-viewport"
-      id="logoViewport"
-      role="link"
-      tabindex="0"
-      aria-label="CONEL — Home"
-      title="CONEL — Home"
-    >
+    <div class="logo-viewport" id="logoViewport" role="link" tabindex="0" aria-label="CONEL — Home"
+      title="CONEL — Home">
       <!-- LAYER 1: Final Solid CONEL Logo (Reveals smoothly at 100%) -->
-      <svg class="logo-svg logo-shaded" viewBox="0 0 1040 460" fill="none"
-        xmlns="http://www.w3.org/2000/svg" aria-label="CONEL Logo">
+      <svg class="logo-svg logo-shaded" viewBox="0 0 1040 460" fill="none" xmlns="http://www.w3.org/2000/svg"
+        aria-label="CONEL Logo">
         <defs>
           <linearGradient id="inkGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#1E1E1B" />
@@ -186,13 +153,14 @@
             d="M 740 302 L 740 160 L 832 160 L 832 180.5 L 764 180.5 L 764 219 L 828 219 L 828 239.5 L 764 239.5 L 764 281.5 L 832 281.5 L 832 302 Z"
             fill="url(#inkGrad)" />
           <!-- L -->
-          <path class="wordmark-path" d="M 852 302 L 852 160 L 876 160 L 876 281.5 L 941 281.5 L 941 302 Z" fill="url(#inkGrad)" />
+          <path class="wordmark-path" d="M 852 302 L 852 160 L 876 160 L 876 281.5 L 941 281.5 L 941 302 Z"
+            fill="url(#inkGrad)" />
         </g>
       </svg>
 
       <!-- LAYER 2: Procedural Ultra-Complex CAD Wireframe & Hatching SVG -->
-      <svg class="logo-svg logo-wireframe" viewBox="0 0 1040 460" fill="none"
-        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="logo-svg logo-wireframe" viewBox="0 0 1040 460" fill="none" xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
         <defs>
           <!-- Exact clipPaths for plotter-style diagonal hatching inside the logo -->
           <clipPath id="clipSq1">
@@ -245,350 +213,22 @@
 
   <!-- Scrollable Document Content (appears smoothly at y=0 as logo docks top-left) -->
   <main class="scroll-canvas" id="top">
-    <!-- ====================================================================
-         SECTION 1: VISION (Light #FFFFFF — Masked Reveal + Device Mockup)
-         ==================================================================== -->
-    <section class="story-section section-vision" id="vision" data-theme="light">
-      <div class="section-wrap vision-grid">
-        <div class="vision-copy">
-          <div class="section-eyebrow reveal-fade">01 / VISION — INDONESIA</div>
-
-          <h1 class="display-title reveal-lines">
-            <span class="r-mask"><span class="r-line">Berawal dari</span></span>
-            <span class="r-mask"><span class="r-line">satu visi.</span></span>
-          </h1>
-
-          <div class="accent-bar reveal-bar" aria-hidden="true"></div>
-
-          <p class="lead-copy reveal-up">
-            CONEL adalah perusahaan teknologi Indonesia yang membangun produk digital dan
-            kecerdasan buatan di atas model bahasa yang kami jalankan sendiri di server Indonesia.
-          </p>
-
-          <p class="sub-copy reveal-up" style="--d: 0.12s;">
-            One AI engine, many apps — dibangun untuk pekerjaan di mana privasi data menjadi prioritas utama.
-          </p>
-
-          <div class="cta-row reveal-up" style="--d: 0.2s;">
-            <a href="#products" class="btn-primary">Lihat Produk</a>
-            <a href="#partners" class="btn-ghost">Gabung sebagai Partner →</a>
-          </div>
-        </div>
-
-        <!-- Architectural Device Mockup (Laptop + Mobile from Slide 1) -->
-        <div class="vision-visual reveal-up" style="--d: 0.15s;" aria-hidden="true">
-          <div class="mockup-stage">
-            <div class="mockup-laptop">
-              <div class="mockup-topbar">
-                <span></span><span></span><span></span>
-                <div class="mockup-badge">CONEL WORKSPACE</div>
-              </div>
-              <div class="mockup-body">
-                <div class="mockup-sidebar">
-                  <div class="sk-line w-70"></div>
-                  <div class="sk-line w-50"></div>
-                  <div class="sk-line w-80"></div>
-                  <div class="sk-line w-45"></div>
-                </div>
-                <div class="mockup-main">
-                  <div class="mockup-hero-card">
-                    <div class="sk-line w-60"></div>
-                    <div class="sk-line w-90"></div>
-                  </div>
-                  <div class="mockup-mini-grid">
-                    <div class="mockup-mini-card"><div class="sk-line w-50"></div><div class="sk-line w-80"></div></div>
-                    <div class="mockup-mini-card"><div class="sk-line w-60"></div><div class="sk-line w-70"></div></div>
-                    <div class="mockup-mini-card"><div class="sk-line w-45"></div><div class="sk-line w-80"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="mockup-base"></div>
-
-            <div class="mockup-phone">
-              <div class="phone-notch"></div>
-              <div class="phone-row"><span class="phone-sq"></span><span class="sk-line w-70"></span></div>
-              <div class="phone-row"><span class="phone-sq"></span><span class="sk-line w-60"></span></div>
-              <div class="phone-row"><span class="phone-sq"></span><span class="sk-line w-80"></span></div>
-              <span class="phone-dot"></span>
-            </div>
-          </div>
-          <div class="visual-caption">Teknologi yang terus berkembang.</div>
-        </div>
-      </div>
+    <section class="hero-editorial" id="vision" aria-label="CONEL Hero">
+      <h1 class="hero-monumental">
+        <span class="hm-line-mask">
+          <span class="hm-line hm-line-1">
+            <span class="hm-word" style="--w: 0">One</span>
+            <span class="hm-word" style="--w: 1">Engine.</span>
+          </span>
+        </span>
+        <span class="hm-line-mask">
+          <span class="hm-line hm-line-2">
+            <span class="hm-word" style="--w: 2">Endless</span>
+            <span class="hm-word" style="--w: 3">Applications.</span>
+          </span>
+        </span>
+      </h1>
     </section>
-
-    <!-- ====================================================================
-         SECTION 2: PRODUCTS (Dark #0D0D0D — Light-to-Dark Morph + Stagger Cards)
-         ==================================================================== -->
-    <section class="story-section section-products" id="products" data-theme="dark">
-      <div class="section-wrap">
-        <div class="section-eyebrow reveal-fade">02 / PRODUCTS</div>
-
-        <h2 class="display-title reveal-lines">
-          <span class="r-mask"><span class="r-line">Kami membangun</span></span>
-          <span class="r-mask"><span class="r-line">produk.</span></span>
-        </h2>
-
-        <p class="lead-copy lead-dark reveal-up">
-          Mengembangkan aplikasi untuk membantu banyak orang belajar, bekerja, dan berkembang —
-          semuanya ditenagai langsung oleh infrastruktur AI lokal CONEL.
-        </p>
-
-        <div class="cards-grid cards-3">
-          <article class="dark-card reveal-up" style="--d: 0.05s;">
-            <div class="card-num">01 / WORK</div>
-            <h3 class="card-title">CONEL Workspace</h3>
-            <p class="card-desc">
-              Asisten kerja berbasis AI privat untuk analisis dokumen, penulisan, dan kolaborasi tim
-              tanpa mengirim data perusahaan ke pihak ketiga.
-            </p>
-            <div class="card-meta">SELF-HOSTED LLM · ENTERPRISE READY</div>
-          </article>
-
-          <article class="dark-card reveal-up" style="--d: 0.16s;">
-            <div class="card-num">02 / LEARN</div>
-            <h3 class="card-title">CONEL Learn</h3>
-            <p class="card-desc">
-              Pengalaman belajar adaptif dengan tutor AI berbahasa Indonesia yang cepat, kontekstual,
-              dan dirancang untuk mempercepat pemahaman materi.
-            </p>
-            <div class="card-meta">ADAPTIVE TUTOR · LOW LATENCY ID</div>
-          </article>
-
-          <article class="dark-card reveal-up" style="--d: 0.27s;">
-            <div class="card-num">03 / AUTOMATE</div>
-            <h3 class="card-title">CONEL Flow</h3>
-            <p class="card-desc">
-              Otomasi alur kerja, ringkasan operasional, dan analitik internal yang langsung terhubung
-              ke sistem kerja tim secara aman.
-            </p>
-            <div class="card-meta">PRIVATE PIPELINE · ZERO DATA LEAK</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 3: STICKY SCROLLYTELLING — "Satu mesin AI. Banyak kemungkinan."
-         Unfolds progressively layer-by-layer as user scrolls!
-         ==================================================================== -->
-    <section class="engine-runway" id="engine" data-theme="dark">
-      <div class="engine-sticky">
-        <div class="section-wrap engine-layout">
-          <div class="engine-head">
-            <div class="section-eyebrow">03 / AI INFRASTRUCTURE</div>
-            <h2 class="display-title title-compact">
-              Satu mesin AI.<br />Banyak kemungkinan.
-            </h2>
-
-            <!-- Live scroll step pills -->
-            <div class="engine-steps" id="engineSteps">
-              <div class="step-pill is-active" data-step="0"><span>01</span> CONEL CORE</div>
-              <div class="step-pill" data-step="1"><span>02</span> AI WORKSPACE</div>
-              <div class="step-pill" data-step="2"><span>03</span> MULTI-APP ECOSYSTEM</div>
-              <div class="step-pill" data-step="3"><span>04</span> + PARTNER STARTUP</div>
-            </div>
-          </div>
-
-          <!-- Progressive Circuit & Multi-App Diagram (Slide 3 brought to life!) -->
-          <div class="engine-diagram" id="engineDiagram">
-            <!-- SVG Circuit Connectors animated by scroll progress -->
-            <svg class="circuit-svg" viewBox="0 0 840 420" fill="none" aria-hidden="true">
-              <!-- Vertical trunk from CONEL Core up to Laptop -->
-              <path class="circuit-path" id="cTrunk" d="M 420 356 L 420 278" />
-              <!-- Left branch to Docs App -->
-              <path class="circuit-path" id="cLeft" d="M 420 326 L 175 326 Q 155 326 155 306 L 155 204" />
-              <!-- Center-top branch to Analytics App -->
-              <path class="circuit-path" id="cTop" d="M 420 144 L 420 96" />
-              <!-- Right branch to Automation App -->
-              <path class="circuit-path" id="cRight" d="M 420 326 L 665 326 Q 685 326 685 306 L 685 204" />
-              <!-- Partner Startup orange branch -->
-              <path class="circuit-path circuit-accent" id="cPartner" d="M 456 382 L 620 382" />
-            </svg>
-
-            <!-- Layer 3: Three Connected App Windows (Slide 3) -->
-            <div class="diag-window win-docs" id="diagDocs">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <div class="win-label">DOCS AI</div>
-              <div class="win-bars">
-                <div class="w-bar w-80"></div>
-                <div class="w-bar w-60"></div>
-                <div class="w-bar w-90"></div>
-              </div>
-            </div>
-
-            <div class="diag-window win-analytics" id="diagAnalytics">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <div class="win-label">ANALYTICS</div>
-              <svg class="mini-chart" viewBox="0 0 120 36" fill="none">
-                <path d="M4 30 L32 22 L60 25 L88 12 L116 6" stroke="#171715" stroke-width="1.8" />
-                <circle cx="116" cy="6" r="3" fill="#EE5024" />
-              </svg>
-            </div>
-
-            <div class="diag-window win-auto" id="diagAuto">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <div class="win-label">AUTOMATION</div>
-              <div class="win-toggles">
-                <span class="tog on"></span>
-                <span class="tog on"></span>
-                <span class="tog"></span>
-              </div>
-            </div>
-
-            <!-- Layer 2: Central CONEL AI Laptop -->
-            <div class="diag-laptop" id="diagLaptop">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <div class="laptop-inner">
-                <div class="laptop-title">CONEL AI</div>
-                <div class="chat-bubble user"></div>
-                <div class="chat-bubble ai">
-                  <span class="mini-mark"></span>
-                  <div class="chat-lines">
-                    <span></span><span></span>
-                  </div>
-                </div>
-                <div class="laptop-input">
-                  <span>Running on CONEL Server · Indonesia</span>
-                  <span class="send-dot"></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Layer 1: CONEL AI Core Node (Bottom Center) -->
-            <div class="diag-core" id="diagCore">
-              <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
-                <rect x="3" y="21" width="11" height="11" fill="#65686E" />
-                <rect x="12.5" y="12" width="11" height="11" fill="#A6A9AF" />
-                <rect x="22" y="3" width="11" height="11" fill="#EE5024" />
-              </svg>
-              <span class="core-tag">HOSTED IN ID</span>
-            </div>
-
-            <!-- Layer 4: Partner Startup Plug-In Node -->
-            <a href="#partners" class="diag-partner" id="diagPartner">
-              <span class="partner-plus">+</span>
-              <div>
-                <div class="partner-node-title">YOUR STARTUP</div>
-                <div class="partner-node-sub">Connect to CONEL AI →</div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 4: PRIVACY & SELF-HOSTED IN INDONESIA (Light #FFFFFF)
-         ==================================================================== -->
-    <section class="story-section section-privacy" id="privacy" data-theme="light">
-      <div class="section-wrap">
-        <div class="section-eyebrow reveal-fade">04 / PRIVACY &amp; SOVEREIGNTY</div>
-
-        <h2 class="display-title reveal-lines">
-          <span class="r-mask"><span class="r-line">AI di server sendiri.</span></span>
-          <span class="r-mask"><span class="r-line">Privasi tanpa kompromi.</span></span>
-        </h2>
-
-        <p class="lead-copy reveal-up">
-          Kami menjalankan model bahasa langsung di server CONEL di Indonesia — menjaga data
-          sensitif tim dan klien tetap berada di bawah kendali penuh.
-        </p>
-
-        <div class="metrics-grid">
-          <div class="metric-card reveal-up" style="--d: 0.05s;">
-            <div class="metric-val"><span class="count-up" data-target="100">0</span>%</div>
-            <div class="metric-label">Hosted in Indonesia</div>
-            <p class="metric-desc">Infrastruktur &amp; inferensi AI berjalan lokal di server CONEL untuk latensi rendah dan kepatuhan data.</p>
-          </div>
-
-          <div class="metric-card reveal-up" style="--d: 0.16s;">
-            <div class="metric-val"><span class="count-up" data-target="0">0</span></div>
-            <div class="metric-label">Third-Party API Leak</div>
-            <p class="metric-desc">Prompt, dokumen internal, dan alur kerja sensitif tidak dikirim keluar ke penyedia model publik asing.</p>
-          </div>
-
-          <div class="metric-card reveal-up" style="--d: 0.27s;">
-            <div class="metric-val"><span class="count-up" data-target="1">0</span></div>
-            <div class="metric-label">Unified AI Engine</div>
-            <p class="metric-desc">Satu fondasi mesin AI yang konsisten, mudah diskalakan, dan langsung siap menopang banyak aplikasi.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 5: STARTUP PARTNER ECOSYSTEM (Light #FFFFFF)
-         ==================================================================== -->
-    <section class="story-section section-partners" id="partners" data-theme="light">
-      <div class="section-wrap">
-        <div class="section-eyebrow reveal-fade">05 / STARTUP PARTNER ECOSYSTEM</div>
-
-        <h2 class="display-title reveal-lines">
-          <span class="r-mask"><span class="r-line">Punya startup?</span></span>
-          <span class="r-mask"><span class="r-line">Bangun bersama CONEL.</span></span>
-        </h2>
-
-        <p class="lead-copy reveal-up">
-          Fokus membangun produk dan pengguna kamu — biarkan mesin AI lokal kami menopang
-          kecerdasan, kecepatan, dan privasinya.
-        </p>
-
-        <div class="cards-grid cards-3">
-          <article class="light-card reveal-up" style="--d: 0.05s;">
-            <div class="card-num">SCHEME 01</div>
-            <h3 class="card-title">AI Engine Integration</h3>
-            <p class="card-desc">
-              Sambungkan aplikasi startup kamu langsung ke CONEL AI Engine di server Indonesia tanpa
-              perlu bangun infrastruktur GPU dari nol.
-            </p>
-          </article>
-
-          <article class="light-card reveal-up" style="--d: 0.16s;">
-            <div class="card-num">SCHEME 02</div>
-            <h3 class="card-title">Co-Building Product</h3>
-            <p class="card-desc">
-              Kolaborasi tim CONEL × Startup Partner untuk merancang, menguji, dan meluncurkan produk
-              AI baru bersama ke pasar Indonesia.
-            </p>
-          </article>
-
-          <article class="light-card card-highlight reveal-up" style="--d: 0.27s;">
-            <div class="card-num">SCHEME 03</div>
-            <h3 class="card-title">Ecosystem Partner</h3>
-            <p class="card-desc">
-              Integrasikan produkmu ke dalam ekosistem CONEL agar saling melengkapi dan membuka akses
-              ke klien korporat yang membutuhkan privasi tinggi.
-            </p>
-          </article>
-        </div>
-
-        <!-- Quick Founder Contact Banner -->
-        <div class="partner-banner reveal-up" id="contact" style="--d: 0.2s;">
-          <div class="banner-copy">
-            <div class="section-eyebrow">START A CONVERSATION</div>
-            <h3 class="banner-title">Siap menghubungkan startup kamu ke mesin AI CONEL?</h3>
-          </div>
-          <a href="mailto:hello@conel.id?subject=Startup%20Partnership%20with%20CONEL" class="btn-primary">
-            Ajukan Kemitraan →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Minimal Footer -->
-    <footer class="site-footer">
-      <div class="section-wrap footer-row">
-        <span>© 2026 CONEL — Self-Hosted AI Infrastructure, Indonesia.</span>
-        <div class="footer-links">
-          <a href="#vision">Vision</a>
-          <a href="#products">Products</a>
-          <a href="#engine">AI Engine</a>
-          <a href="#partners">Partners</a>
-        </div>
-      </div>
-    </footer>
   </main>
 
   <!-- Minimal floating controls (visible after intro finishes) -->
@@ -602,7 +242,7 @@
     </button>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=13"></script>
 </body>
 
 </html>
