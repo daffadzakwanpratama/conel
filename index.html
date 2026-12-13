@@ -14,7 +14,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=27" />
 </head>
 
 <body class="is-loading">
@@ -249,20 +249,184 @@
         </a>
       </div>
     </section>
+
+    <!-- ====================================================================
+         SECTION 1: ARCHITECTURAL SPLIT FEATURE + SCROLL-HIGHLIGHT COPY
+         ==================================================================== -->
+    <section class="feature-split" id="products" aria-label="CONEL Sovereign AI Engine">
+      <!-- Top Architectural Header Strip -->
+      <div class="fs-header">
+        <div class="fs-header-left">
+          <h2 class="fs-headline">
+            A SOVEREIGN AI ENGINE<br />BUILT FOR YOUR PRODUCTS
+          </h2>
+        </div>
+
+        <div class="fs-header-right">
+          <div class="fs-header-meta">
+            <p class="fs-header-desc">
+              CONEL runs a unified language model on Indonesian servers — powering custom apps,
+              internal tools, and startup products with full data sovereignty.
+            </p>
+            <a href="#engine" class="fs-discover-link">
+              <span>DISCOVER MORE</span>
+              <span class="fs-discover-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Running Architectural Marquee Strip -->
+          <div class="fs-marquee" aria-hidden="true">
+            <div class="fs-marquee-track">
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>ZERO DATA LEAK</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>INDONESIA HOSTED</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>ONE UNIFIED ENGINE</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>FASTER ITERATIONS</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>ENDLESS APPLICATIONS</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>ZERO DATA LEAK</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>INDONESIA HOSTED</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>ONE UNIFIED ENGINE</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>FASTER ITERATIONS</span>
+              <span class="fs-mq-item"><span class="fs-mq-sq"></span>ENDLESS APPLICATIONS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Split Body -->
+      <div class="fs-body" id="featureSplitBody">
+        <!-- Left Column: Organic Ink-Bleed Scroll-Generated Human × AI Illustration -->
+        <div class="fs-visual-col">
+          <div class="fs-visual-sticky">
+            <svg
+              class="nc-ink-svg"
+              viewBox="0 0 1024 560"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="CONEL Human and AI Core"
+            >
+              <defs>
+                <!-- Organic ragged ink-bleed displacement filter -->
+                <filter id="inkBleedFilter" x="-10%" y="-15%" width="120%" height="130%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.024 0.042"
+                    numOctaves="4"
+                    seed="7"
+                    result="noise"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="76"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  />
+                </filter>
+
+                <!-- Scroll-scrubbed top-to-bottom organic generation mask -->
+                <mask id="inkBleedMask">
+                  <rect x="0" y="0" width="1024" height="560" fill="#000000" />
+                  <rect
+                    id="inkBleedRect"
+                    x="-60"
+                    y="-80"
+                    width="1144"
+                    height="0"
+                    fill="#FFFFFF"
+                    filter="url(#inkBleedFilter)"
+                  />
+                </mask>
+              </defs>
+
+              <!-- Pure black-and-white ink illustration generated gradually via scroll -->
+              <image
+                href="./assets/illustrations/conel-human-ai-core.png"
+                x="0"
+                y="0"
+                width="1024"
+                height="560"
+                mask="url(#inkBleedMask)"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Column: Scroll-Highlighted Statement + CTA + Ecosystem Ticker -->
+        <div class="fs-content-col">
+          <div class="fs-copy-block">
+            <p class="fs-scroll-statement" id="fsScrollStatement">
+              BUILDING PRIVATE AI SHOULDN'T REQUIRE STARTING FROM ZERO. CONEL POWERS YOUR APPS ON
+              SOVEREIGN SERVERS SO YOU CAN STAY FOCUSED ON THE PRODUCT, NOT THE INFRASTRUCTURE.
+            </p>
+
+            <a
+              href="mailto:hello@conel.id?subject=Learn%20More%20About%20CONEL"
+              class="fs-split-btn"
+              data-pixel-cell
+            >
+              <span class="fs-split-btn-text">LEARN MORE</span>
+              <span class="fs-split-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Bottom Ecosystem / Capabilities Ticker (matching Clients strip in reference) -->
+          <div class="fs-ecosystem">
+            <div class="fs-eco-bar">
+              <span class="fs-eco-label">ECOSYSTEM</span>
+              <div class="fs-eco-controls">
+                <button type="button" class="fs-eco-btn" id="ecoPrevBtn" aria-label="Previous item">←</button>
+                <button type="button" class="fs-eco-btn" id="ecoNextBtn" aria-label="Next item">→</button>
+              </div>
+            </div>
+
+            <div class="fs-eco-viewport">
+              <div class="fs-eco-track" id="ecoTrack">
+                <div class="fs-eco-card">
+                  <span class="fs-eco-mark">01</span>
+                  <span class="fs-eco-name">CONEL WORKSPACE</span>
+                  <span class="fs-eco-tag">PRIVATE AI SUITE</span>
+                </div>
+                <div class="fs-eco-card">
+                  <span class="fs-eco-mark">02</span>
+                  <span class="fs-eco-name">CONEL LEARN</span>
+                  <span class="fs-eco-tag">ADAPTIVE TUTOR</span>
+                </div>
+                <div class="fs-eco-card">
+                  <span class="fs-eco-mark">03</span>
+                  <span class="fs-eco-name">CONEL FLOW</span>
+                  <span class="fs-eco-tag">AUTOMATION</span>
+                </div>
+                <div class="fs-eco-card">
+                  <span class="fs-eco-mark">04</span>
+                  <span class="fs-eco-name">SOVEREIGN API</span>
+                  <span class="fs-eco-tag">SELF-HOSTED ID</span>
+                </div>
+                <div class="fs-eco-card">
+                  <span class="fs-eco-mark">05</span>
+                  <span class="fs-eco-name">PARTNER APPS</span>
+                  <span class="fs-eco-tag">CO-BUILDING</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fs-eco-foot">
+              RUNS NATIVELY ON SOVEREIGN INFRASTRUCTURE IN INDONESIA — BUILT FOR PRIVACY-FIRST TEAMS.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Minimal floating controls (visible after intro finishes) -->
+  <!-- Minimal floating controls (visible during centered intro only) -->
   <div class="minimal-controls">
-    <button class="ctrl-btn" id="replayBtn" type="button">
-      <span class="ctrl-dot"></span>
-      REPLAY
-    </button>
     <button class="ctrl-btn" id="xrayBtn" type="button" aria-pressed="false">
       WIREFRAME
     </button>
   </div>
 
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=28"></script>
 </body>
 
 </html>
