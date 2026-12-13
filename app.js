@@ -988,9 +988,17 @@
           }
         }
 
-        // Pre-warm GPU texture backing during intro preloader
-        ctx.clearRect(0, 0, w, h);
+        // Pre-warm GPU texture backing during intro preloader, then hide until hovered
+        clearCanvasFull();
+        if (!hovering) canvas.style.visibility = 'hidden';
         return true;
+      }
+
+      function clearCanvasFull() {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
       }
 
       function getPalette() {
@@ -1013,7 +1021,7 @@
         const target = hovering ? 1 : 0;
         const { r, g, b } = getPalette();
 
-        ctx.clearRect(0, 0, w, h);
+        clearCanvasFull();
 
         let allDone = true;
         for (let i = 0; i < tiles.length; i++) {
@@ -1047,6 +1055,10 @@
           rafIdCell = requestAnimationFrame(renderAt);
         } else {
           rafIdCell = null;
+          if (!hovering) {
+            clearCanvasFull();
+            canvas.style.visibility = 'hidden';
+          }
         }
       }
 
@@ -1054,6 +1066,8 @@
         if (hovering === nextHover) return;
         hovering = nextHover;
         if (!tiles.length && !prebuild()) return;
+
+        canvas.style.visibility = 'visible';
 
         for (let i = 0; i < tiles.length; i++) {
           const tile = tiles[i];
@@ -1071,7 +1085,19 @@
       // For dropdown parent cells, track hover on the entire group so the cell stays filled while browsing its dropdown
       const parentGroup = el.closest('.nav-cell-group');
       const hoverTarget = parentGroup && el.classList.contains('nav-cell') ? parentGroup : el;
-      hoverTarget.addEventListener('pointerenter', () => setHover(true));
+      hoverTarget.addEventListener('pointerenter', () => {
+        setHover(true);
+        // Pre-warm child dropdown item canvases the instant the dropdown opens (display: flex)
+        if (parentGroup && el.classList.contains('nav-cell')) {
+          requestAnimationFrame(() => {
+            instances.forEach((inst) => {
+              if (inst.el.closest('.nav-cell-group') === parentGroup && inst.el !== el) {
+                inst.prebuild();
+              }
+            });
+          });
+        }
+      });
       hoverTarget.addEventListener('pointerleave', () => setHover(false));
 
       // Release focus after mouse click so dropdown never stays stuck open
@@ -1079,7 +1105,7 @@
         el.blur();
       });
 
-      instances.push({ prebuild });
+      instances.push({ el, prebuild });
     }
 
     cells.forEach(setupCell);
