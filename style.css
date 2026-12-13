@@ -628,6 +628,7 @@ body.is-docked .scroll-cue {
    ========================================================================== */
 
 .hero-editorial {
+  position: relative;
   min-height: 100vh;
   width: 100%;
   padding: clamp(116px, 17vh, 188px) clamp(20px, 4vw, 56px) 72px;
@@ -635,6 +636,24 @@ body.is-docked .scroll-cue {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+  overflow: hidden;
+}
+
+.hero-grid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-monumental,
+.hero-invite,
+.hero-cta-group {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-monumental {

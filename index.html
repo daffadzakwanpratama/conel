@@ -14,7 +14,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=30" />
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 
 <body class="is-loading">
@@ -214,6 +214,9 @@
   <!-- Scrollable Document Content (appears smoothly at y=0 as logo docks top-left) -->
   <main class="scroll-canvas" id="top">
     <section class="hero-editorial" id="vision" aria-label="CONEL Hero">
+      <!-- Interactive 40x40px architectural cursor grid trail -->
+      <canvas class="hero-grid-canvas" id="heroGridCanvas" aria-hidden="true"></canvas>
+
       <h1 class="hero-monumental">
         <span class="hm-line-mask">
           <span class="hm-line hm-line-1">
@@ -440,7 +443,7 @@
     </button>
   </div>
 
-  <script src="app.js?v=29"></script>
+  <script src="app.js?v=30"></script>
 </body>
 
 </html>
