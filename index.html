@@ -14,7 +14,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=29" />
+  <link rel="stylesheet" href="style.css?v=30" />
 </head>
 
 <body class="is-loading">
@@ -294,61 +294,75 @@
 
       <!-- Main 2-Column Split Body -->
       <div class="fs-body" id="featureSplitBody">
-        <!-- Left Column: Organic Ink-Bleed Scroll-Generated Human × AI Illustration -->
+        <!-- Left Column: After-Effects Style Animated Private Conel AI Chat Demo -->
         <div class="fs-visual-col">
           <div class="fs-visual-sticky">
-            <svg
-              class="nc-ink-svg"
-              viewBox="0 0 1024 560"
-              xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="CONEL Human and AI Core"
-            >
-              <defs>
-                <!-- Organic ragged ink-bleed displacement filter -->
-                <filter id="inkBleedFilter" x="-10%" y="-15%" width="120%" height="130%">
-                  <feTurbulence
-                    type="fractalNoise"
-                    baseFrequency="0.024 0.042"
-                    numOctaves="4"
-                    seed="7"
-                    result="noise"
-                  />
-                  <feDisplacementMap
-                    in="SourceGraphic"
-                    in2="noise"
-                    scale="76"
-                    xChannelSelector="R"
-                    yChannelSelector="G"
-                  />
-                </filter>
+            <div class="conel-chat-stage" id="conelChatStage" aria-label="Private Conel AI Chat live preview">
+              <!-- Subtle dithered pixel-matrix backdrop (matching reference) -->
+              <div class="cc-pixel-backdrop" id="ccPixelBackdrop" aria-hidden="true"></div>
 
-                <!-- Scroll-scrubbed top-to-bottom organic generation mask -->
-                <mask id="inkBleedMask">
-                  <rect x="0" y="0" width="1024" height="560" fill="#000000" />
-                  <rect
-                    id="inkBleedRect"
-                    x="-60"
-                    y="-80"
-                    width="1144"
-                    height="0"
-                    fill="#FFFFFF"
-                    filter="url(#inkBleedFilter)"
-                  />
-                </mask>
-              </defs>
+              <!-- Top Floating Status Pill -->
+              <div class="cc-status-pill" id="ccStatusPill">
+                <span class="cc-status-dot" id="ccStatusDot"></span>
+                <span class="cc-status-text" id="ccStatusText">Ready to answer · Private Conel</span>
+              </div>
 
-              <!-- Pure black-and-white ink illustration generated gradually via scroll -->
-              <image
-                href="./assets/illustrations/conel-human-ai-core.png"
-                x="0"
-                y="0"
-                width="1024"
-                height="560"
-                mask="url(#inkBleedMask)"
-                preserveAspectRatio="xMidYMid meet"
-              />
-            </svg>
+              <!-- Animated Conversation Feed (User Bubble + Streaming AI Response) -->
+              <div class="cc-thread" id="ccThread" aria-live="off">
+                <!-- User Message Bubble -->
+                <div class="cc-msg cc-msg-user" id="ccUserMsg">
+                  <div class="cc-user-bubble" id="ccUserBubble"></div>
+                </div>
+
+                <!-- AI Response Card -->
+                <div class="cc-msg cc-msg-ai" id="ccAiMsg">
+                  <div class="cc-ai-head">
+                    <span class="cc-ai-mark" aria-hidden="true">
+                      <svg viewBox="0 0 18 18" width="14" height="14" fill="none">
+                        <rect x="1" y="11" width="5.5" height="5.5" fill="#A1A1AA" />
+                        <rect x="6.25" y="6" width="5.5" height="5.5" fill="#63636C" />
+                        <rect x="11.5" y="1" width="5.5" height="5.5" fill="#F04E23" />
+                      </svg>
+                    </span>
+                    <span class="cc-ai-name">Private Conel</span>
+                    <span class="cc-ai-badge" id="ccAiBadge">NODE ID-01</span>
+                  </div>
+
+                  <!-- Thinking state shimmer -->
+                  <div class="cc-thinking" id="ccThinking">
+                    <span class="cc-think-dots"><i></i><i></i><i></i></span>
+                    <span class="cc-think-label" id="ccThinkLabel">Processing locally on Indonesia server...</span>
+                  </div>
+
+                  <!-- Streamed AI answer text -->
+                  <div class="cc-ai-body" id="ccAiBody"></div>
+
+                  <!-- Structured metadata chips revealed after stream -->
+                  <div class="cc-ai-chips" id="ccAiChips"></div>
+                </div>
+              </div>
+
+              <!-- Composer Card (faithful to reference screenshot) -->
+              <div class="cc-composer" id="ccComposer">
+                <div class="cc-input-area">
+                  <span class="cc-placeholder" id="ccPlaceholder">Ask anything...</span>
+                  <span class="cc-typed-text" id="ccTypedText"></span><span class="cc-caret" id="ccCaret"></span>
+                </div>
+
+                <div class="cc-composer-foot">
+                  <button type="button" class="cc-example-btn" id="ccNextPromptBtn">
+                    Example prompts
+                  </button>
+
+                  <div class="cc-composer-right">
+                    <span class="cc-brand-tag">Private Conel</span>
+                    <div class="cc-send-btn" id="ccSendBtn" aria-hidden="true">
+                      <span>↑</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -426,7 +440,7 @@
     </button>
   </div>
 
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
 </body>
 
 </html>
