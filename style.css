@@ -792,6 +792,385 @@ body.is-docked .hero-cta-group {
   border-color: #1a1a18;
 }
 
+/* ==========================================================================
+   SECTION 1: ARCHITECTURAL SPLIT FEATURE + SCROLL-HIGHLIGHT COPY
+   ========================================================================== */
+
+.feature-split {
+  position: relative;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid rgba(14, 14, 16, 0.14);
+  border-bottom: 1px solid rgba(14, 14, 16, 0.14);
+  font-family: var(--font-sans);
+}
+
+/* Top 2-Column Architectural Banner */
+.fs-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  border-bottom: 1px solid rgba(14, 14, 16, 0.14);
+}
+
+.fs-header-left {
+  padding: clamp(22px, 2.8vw, 34px) clamp(20px, 2.6vw, 34px);
+  border-right: 1px solid rgba(14, 14, 16, 0.14);
+  display: flex;
+  align-items: center;
+}
+
+.fs-headline {
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 3.6vw, 54px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #0e0e10;
+}
+
+.fs-header-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.fs-header-meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  padding: 18px 22px;
+  flex: 1;
+}
+
+.fs-header-desc {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5c5b55;
+  max-width: 340px;
+}
+
+.fs-discover-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #f04e23;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.fs-discover-link:hover {
+  opacity: 0.72;
+}
+
+.fs-discover-arrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.25s var(--ease-expo);
+}
+
+.fs-discover-link:hover .fs-discover-arrow {
+  transform: translateX(3px);
+}
+
+/* Infinite Architectural Marquee Strip */
+.fs-marquee {
+  height: 36px;
+  border-top: 1px solid rgba(14, 14, 16, 0.14);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.fs-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: fsMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.fs-mq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 26px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #4f4e48;
+  white-space: nowrap;
+}
+
+.fs-mq-sq {
+  width: 5px;
+  height: 5px;
+  background: #f04e23;
+  flex-shrink: 0;
+}
+
+@keyframes fsMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Main 2-Column Split Body */
+.fs-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(560px, 76vh, 720px);
+}
+
+.fs-visual-col {
+  position: relative;
+  border-right: 1px solid rgba(14, 14, 16, 0.14);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fs-visual-sticky {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nc-ink-svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Right Column: Scroll-Highlighted Statement + Split CTA + Ecosystem */
+.fs-content-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.fs-copy-block {
+  padding: clamp(36px, 5.2vh, 58px) clamp(28px, 4.2vw, 60px) clamp(28px, 4vh, 44px);
+}
+
+.fs-scroll-statement {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 2.65vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #a8a8ae;
+  margin-bottom: 36px;
+}
+
+.fs-scroll-statement .sr-word {
+  color: #b4b4ba;
+  transition: color 0.32s ease;
+}
+
+.fs-scroll-statement .sr-word.is-lit {
+  color: #0e0e10;
+}
+
+/* Split Architectural Button (LEARN MORE | ->) */
+.fs-split-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid rgba(14, 14, 16, 0.22);
+  background: #ffffff;
+  color: #0e0e10;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.fs-split-btn:hover {
+  color: #ffffff;
+  border-color: #1a1a18;
+}
+
+.fs-split-btn-text,
+.fs-split-btn-arrow {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.fs-split-btn-text {
+  padding: 0 22px;
+}
+
+.fs-split-btn-arrow {
+  width: 40px;
+  border-left: 1px solid rgba(14, 14, 16, 0.18);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition: border-color 0.2s ease, transform 0.25s var(--ease-expo);
+}
+
+.fs-split-btn:hover .fs-split-btn-arrow {
+  border-left-color: rgba(255, 255, 255, 0.25);
+  transform: translateX(2px);
+}
+
+/* Bottom Ecosystem Strip (matching Clients strip in reference) */
+.fs-ecosystem {
+  border-top: 1px solid rgba(14, 14, 16, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.fs-eco-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding-left: 18px;
+  border-bottom: 1px solid rgba(14, 14, 16, 0.14);
+}
+
+.fs-eco-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #63636c;
+}
+
+.fs-eco-controls {
+  display: flex;
+  height: 100%;
+}
+
+.fs-eco-btn {
+  width: 40px;
+  height: 100%;
+  border: none;
+  border-left: 1px solid rgba(14, 14, 16, 0.14);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #4f4e48;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fs-eco-btn:hover {
+  background: #0e0e10;
+  color: #ffffff;
+}
+
+.fs-eco-viewport {
+  overflow: hidden;
+  border-bottom: 1px solid rgba(14, 14, 16, 0.14);
+}
+
+.fs-eco-track {
+  display: flex;
+  transition: transform 0.55s var(--ease-expo);
+  will-change: transform;
+}
+
+.fs-eco-card {
+  flex: 0 0 33.3333%;
+  min-width: 170px;
+  padding: 24px 18px;
+  border-right: 1px solid rgba(14, 14, 16, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.fs-eco-card:hover {
+  background: rgba(14, 14, 16, 0.03);
+}
+
+.fs-eco-mark {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: #f04e23;
+}
+
+.fs-eco-name {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #0e0e10;
+}
+
+.fs-eco-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #8a8a93;
+}
+
+.fs-eco-foot {
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: #63636c;
+}
+
+@media (max-width: 960px) {
+  .fs-header,
+  .fs-body {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-header-left,
+  .fs-visual-col {
+    border-right: none;
+    border-bottom: 1px solid rgba(14, 14, 16, 0.14);
+  }
+
+  .fs-body {
+    min-height: auto;
+  }
+
+  .fs-visual-sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding: 12px 0;
+  }
+
+  .fs-eco-card {
+    flex: 0 0 50%;
+  }
+}
+
 @media (max-width: 640px) {
   .hero-editorial {
     padding-top: clamp(118px, 22vh, 172px);
