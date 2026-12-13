@@ -838,39 +838,54 @@ body.is-docked .hero-cta-group {
 .fs-header-meta {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 16px;
-  padding: 12px 20px;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
   flex: 1;
 }
 
 .fs-header-desc {
+  padding: 12px 20px;
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.44;
   color: #5c5b55;
-  max-width: 340px;
+  max-width: 380px;
 }
 
 .fs-discover-link {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
+  min-width: 148px;
+  padding: 12px 14px;
+  border-left: 1px solid rgba(14, 14, 16, 0.14);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: #f04e23;
   text-decoration: none;
   white-space: nowrap;
-  transition: opacity 0.2s ease;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.fs-discover-label,
+.fs-discover-arrow {
+  position: relative;
+  z-index: 2;
 }
 
 .fs-discover-link:hover {
-  opacity: 0.72;
+  color: #ffffff;
 }
 
 .fs-discover-arrow {
+  align-self: flex-end;
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1;
