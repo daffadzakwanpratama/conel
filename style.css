@@ -2602,3 +2602,92 @@ body.is-docked .hero-cta-group {
     border-bottom: none;
   }
 }
+
+/* ==========================================================================
+   SECTION 3: STICKY SCROLL-SCRUBBED STATEMENT & CONEL BLUEPRINT
+   ========================================================================== */
+
+.arch-runway {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: -100vh;
+  height: 440vh;
+  background: transparent;
+}
+
+.arch-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.arch-cross {
+  position: absolute;
+  z-index: 4;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: rgba(14, 14, 16, 0.35);
+  pointer-events: none;
+}
+
+.arch-cross-tl { top: 20px; left: 22px; }
+.arch-cross-tr { top: 20px; right: 22px; }
+.arch-cross-bl { bottom: 20px; left: 22px; }
+.arch-cross-br { bottom: 20px; right: 22px; }
+
+.arch-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(14, 14, 16, 0.06);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.arch-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #f04e23;
+  will-change: width;
+}
+
+/* Pinned Center Statements */
+.arch-statements {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 clamp(20px, 5vw, 64px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.arch-stmt {
+  position: absolute;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 4.6vw, 64px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #141413;
+  text-transform: uppercase;
+  opacity: 0;
+  will-change: opacity, transform, filter;
+}
+
+@media (max-width: 768px) {
+  .arch-runway {
+    height: 360vh;
+  }
+}
