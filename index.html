@@ -14,7 +14,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=31" />
+  <link rel="stylesheet" href="style.css?v=41" />
 </head>
 
 <body class="is-loading">
@@ -102,17 +102,24 @@
     </a>
   </nav>
 
-  <!-- Signature horizontal red scanline during loading -->
-  <div class="preloader-bar" aria-hidden="true">
-    <span class="preloader-percent" id="preloaderPercent">0%</span>
-    <div class="preloader-line" id="preloaderLine"></div>
+  <!-- Optical Blur-to-Focus Greeting Overlay (~1.35s) -->
+  <div class="greeting-curtain" id="greetingCurtain" aria-hidden="true">
+    <div class="greeting-inner">
+      <div class="greeting-headline">
+        <span class="greeting-word" style="--gw: 0">Hello</span><span class="greeting-ember-sq" aria-hidden="true"></span>
+      </div>
+      <div class="greeting-sub">
+        <span class="greeting-sub-word" style="--gsw: 0">Welcome</span>
+        <span class="greeting-sub-word" style="--gsw: 1">to</span>
+        <span class="greeting-sub-word greeting-sub-brand" style="--gsw: 2">CONEL</span>
+      </div>
+    </div>
   </div>
 
-  <!-- Fixed Logo Layer: centers during intro, then docks smoothly to Top-Left Navbar Home on first scroll -->
+  <!-- Fixed Logo Layer: docked cleanly to Top-Left Navbar Home -->
   <div class="logo-flight-layer">
     <div class="logo-viewport" id="logoViewport" role="link" tabindex="0" aria-label="CONEL — Home"
       title="CONEL — Home">
-      <!-- LAYER 1: Final Solid CONEL Logo (Reveals smoothly at 100%) -->
       <svg class="logo-svg logo-shaded" viewBox="0 0 1040 460" fill="none" xmlns="http://www.w3.org/2000/svg"
         aria-label="CONEL Logo">
         <defs>
@@ -158,60 +165,10 @@
         </g>
       </svg>
 
-      <!-- LAYER 2: Procedural Ultra-Complex CAD Wireframe & Hatching SVG -->
-      <svg class="logo-svg logo-wireframe" viewBox="0 0 1040 460" fill="none" xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true">
-        <defs>
-          <!-- Exact clipPaths for plotter-style diagonal hatching inside the logo -->
-          <clipPath id="clipSq1">
-            <rect x="104" y="248" width="54" height="54" />
-          </clipPath>
-          <clipPath id="clipSq2">
-            <rect x="154" y="198" width="54" height="54" />
-          </clipPath>
-          <clipPath id="clipSq3">
-            <rect x="204" y="148" width="54" height="54" />
-          </clipPath>
-          <clipPath id="clipC">
-            <path
-              d="M 438 206 C 433 175 412 157 382 157 C 341 157 316 187 316 230.5 C 316 274 341 304 382 304 C 413 304 434 285 438 254 L 413 254 C 409 272 398 282 382 282 C 356 282 341.5 262 341.5 230.5 C 341.5 199 356 179 382 179 C 398 179 409 189 413 206 Z" />
-          </clipPath>
-          <clipPath id="clipO">
-            <path clip-rule="evenodd"
-              d="M 518.2 157 C 477 157 453.5 186.5 453.5 230.5 C 453.5 274.5 477 304 518.2 304 C 559.5 304 583 274.5 583 230.5 C 583 186.5 559.5 157 518.2 157 Z M 518.2 179.5 C 545.5 179.5 557 200 557 230.5 C 557 261 545.5 281.5 518.2 281.5 C 491 281.5 479.5 261 479.5 230.5 C 479.5 200 491 179.5 518.2 179.5 Z" />
-          </clipPath>
-          <clipPath id="clipN">
-            <path
-              d="M 602 302 L 602 160 L 628 160 L 695 265 L 695 160 L 719 160 L 719 302 L 693 302 L 626 197 L 626 302 Z" />
-          </clipPath>
-          <clipPath id="clipE">
-            <path
-              d="M 740 302 L 740 160 L 832 160 L 832 180.5 L 764 180.5 L 764 219 L 828 219 L 828 239.5 L 764 239.5 L 764 281.5 L 832 281.5 L 832 302 Z" />
-          </clipPath>
-          <clipPath id="clipL">
-            <path d="M 852 302 L 852 160 L 876 160 L 876 281.5 L 941 281.5 L 941 302 Z" />
-          </clipPath>
-        </defs>
-
-        <!-- Procedural CAD layers populated by app.js -->
-        <g id="cadDatum"></g>
-        <g id="cadConstruction"></g>
-        <g id="cadPixels"></g>
-        <g id="cadHatching"></g>
-        <g id="cadSkeleton"></g>
-        <g id="cadPrimary"></g>
-        <g id="cadAnnotations"></g>
-      </svg>
     </div>
   </div>
 
-  <!-- Scroll cue (visible after intro finishes, hides once docked) -->
-  <div class="scroll-cue" aria-hidden="true">
-    <span>SCROLL</span>
-    <span class="scroll-line"></span>
-  </div>
-
-  <!-- Scrollable Document Content (appears smoothly at y=0 as logo docks top-left) -->
+  <!-- Scrollable Document Content -->
   <main class="scroll-canvas" id="top">
     <section class="hero-editorial" id="vision" aria-label="CONEL Hero">
       <!-- Interactive 40x40px architectural cursor grid trail -->
@@ -434,16 +391,10 @@
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- Minimal floating controls (visible during centered intro only) -->
-  <div class="minimal-controls">
-    <button class="ctrl-btn" id="xrayBtn" type="button" aria-pressed="false">
-      WIREFRAME
-    </button>
-  </div>
-
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=37"></script>
 </body>
 
 </html>
