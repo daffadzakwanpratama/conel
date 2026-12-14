@@ -118,6 +118,46 @@
     }
   });
 
+  const dockedTopbar = document.getElementById('dockedTopbar');
+  const heroHeadline = document.querySelector('.hero-monumental');
+  const section2El = document.getElementById('products');
+  let navAutoHideTimer = null;
+  let isPointerOverNav = false;
+
+  function clearNavAutoHide() {
+    if (navAutoHideTimer) {
+      clearTimeout(navAutoHideTimer);
+      navAutoHideTimer = null;
+    }
+  }
+
+  function scheduleNavAutoHide(delayMs = 2500) {
+    clearNavAutoHide();
+    navAutoHideTimer = setTimeout(() => {
+      const stillInSec2 = section2El ? section2El.getBoundingClientRect().top <= 160 : false;
+      if (stillInSec2 && !isPointerOverNav && !body.classList.contains('is-menu-open')) {
+        body.classList.add('is-nav-hidden');
+      }
+      navAutoHideTimer = null;
+    }, delayMs);
+  }
+
+  // Keep navbar open while user is hovering over it or the logo, then auto-hide after leaving
+  [dockedTopbar, logoViewport].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('pointerenter', () => {
+      isPointerOverNav = true;
+      clearNavAutoHide();
+    });
+    el.addEventListener('pointerleave', () => {
+      isPointerOverNav = false;
+      const inSec2 = section2El ? section2El.getBoundingClientRect().top <= 160 : false;
+      if (inSec2 && !body.classList.contains('is-nav-hidden')) {
+        scheduleNavAutoHide(1800);
+      }
+    });
+  });
+
   window.addEventListener('scroll', () => {
     if (body.classList.contains('is-loading')) {
       window.scrollTo(0, 0);
@@ -130,12 +170,31 @@
     const currentY = window.scrollY;
     const delta = currentY - lastScrollY;
 
-    if (currentY <= 16) {
-      body.classList.remove('is-nav-hidden');
-    } else if (delta > 4) {
-      body.classList.add('is-nav-hidden');
-    } else if (delta < -4) {
-      body.classList.remove('is-nav-hidden');
+    const inSection2OrBelow = section2El
+      ? section2El.getBoundingClientRect().top <= 160
+      : false;
+
+    const passedHeroHeadline = heroHeadline
+      ? heroHeadline.getBoundingClientRect().bottom <= 84
+      : currentY > 260;
+
+    if (inSection2OrBelow) {
+      if (delta > 4) {
+        clearNavAutoHide();
+        body.classList.add('is-nav-hidden');
+      } else if (delta < -4) {
+        body.classList.remove('is-nav-hidden');
+        scheduleNavAutoHide(2500);
+      }
+    } else {
+      clearNavAutoHide();
+      if (!passedHeroHeadline || currentY <= 16) {
+        body.classList.remove('is-nav-hidden');
+      } else if (delta > 4) {
+        body.classList.add('is-nav-hidden');
+      } else if (delta < -4) {
+        body.classList.remove('is-nav-hidden');
+      }
     }
 
     lastScrollY = currentY;
