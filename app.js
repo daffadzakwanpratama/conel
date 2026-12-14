@@ -950,37 +950,73 @@
   initProblemsSection();
 
   /* ========================================================================
-     SECTION 3: STICKY SCROLL-SCRUBBED STATEMENT TRANSITION
+     SECTION 3+4 UNIFIED: PINNED STATEMENT SWAP -> IN-PLACE AI AGENT ASSEMBLY
      ======================================================================== */
 
-  function initArchitectureScroll() {
+  function initUnifiedAgentShowcase() {
     const runway = document.getElementById('architecture');
     const stmt1 = document.getElementById('archStmt1');
     const stmt2 = document.getElementById('archStmt2');
     const progressBar = document.getElementById('archProgressBar');
-    if (!runway) return;
+
+    const stageWrap = document.getElementById('amStageWrap');
+    const wireframe = document.getElementById('amWireframe');
+    const stack = document.getElementById('amStack');
+    const monoEl = document.getElementById('amMockupMono');
+    const colorBeam = document.getElementById('amColorBeam');
+    const beamTag = document.getElementById('amBeamTag');
+    const footNote = document.getElementById('amFootNote');
+    const footPct = document.getElementById('amFootPct');
+    const stepPills = Array.from(document.querySelectorAll('[data-am-step]'));
+    if (!runway || !stack || !monoEl) return;
+
+    // Clone the exact mockup once as the full-color top layer revealed by clip-path
+    const colorEl = monoEl.cloneNode(true);
+    colorEl.id = 'amMockupColor';
+    colorEl.classList.remove('am-mockup-mono');
+    colorEl.classList.add('am-mockup-color');
+    colorEl.setAttribute('aria-hidden', 'true');
+    stack.insertBefore(colorEl, colorBeam);
 
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
     const range01 = (p, a, b) => clamp01((p - a) / (b - a));
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-    let rafArch = null;
 
-    function renderArchitecture() {
-      rafArch = null;
+    const l2Pairs = Array.from(monoEl.querySelectorAll('.am-l2')).map((mEl, i) => ({
+      mono: mEl,
+      color: colorEl.querySelectorAll('.am-l2')[i],
+      idx: parseInt(mEl.dataset.l2 || String(i), 10),
+    }));
+
+    const l3Pairs = Array.from(monoEl.querySelectorAll('.am-l3')).map((mEl, i) => ({
+      mono: mEl,
+      color: colorEl.querySelectorAll('.am-l3')[i],
+      idx: parseInt(mEl.dataset.l3 || String(i), 10),
+    }));
+
+    const stageLabels = [
+      'LAYER 01 / 04 — ARCHITECTURAL WIREFRAME',
+      'LAYER 02 / 04 — INTERFACE COMPONENTS',
+      'LAYER 03 / 04 — AGENT INTELLIGENCE & TOOLS',
+      'LAYER 04 / 04 — LIVE COLORIZATION & PRODUCTION UI',
+    ];
+
+    let rafUnified = null;
+
+    function renderUnifiedStage() {
+      rafUnified = null;
       const rect = runway.getBoundingClientRect();
       const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
       const p = clamp01(-rect.top / maxScroll);
 
       if (progressBar) {
-        // Show top progress hairline once Section 2 finishes peeling away
-        const barP = range01(p, 0.28, 1.0);
+        const barP = range01(p, 0.14, 1.0);
         progressBar.style.width = `${(barP * 100).toFixed(2)}%`;
       }
 
-      // Statement 1: already sitting sharp underneath Section 2 (0.00 -> 0.52),
-      // uncovered as Section 2 scrolls upward, then fades cleanly (0.52 -> 0.62)
+      // PHASE A (0.00 -> 0.25): Statement 1 sits behind Section 2, uncovered on scroll, then fades (0.20 -> 0.26)
       if (stmt1) {
-        const s1Out = range01(p, 0.52, 0.62);
+        const s1Out = range01(p, 0.20, 0.26);
         const op1 = Math.max(0, 1 - s1Out);
         const y1 = -s1Out * 10;
         const blur1 = s1Out * 8;
@@ -989,29 +1025,110 @@
         stmt1.style.filter = `blur(${blur1.toFixed(1)}px)`;
       }
 
-      // Brief clean white pause (0.62 -> 0.67), then Statement 2 fades in (0.67 -> 0.78)
-      // and holds steady & crisp through the end (0.78 -> 1.00)
+      // PHASE B (0.29 -> 0.48): Statement 2 fades in sharply (0.29 -> 0.35), holds, then recedes behind mockup (0.40 -> 0.48)
       if (stmt2) {
-        const s2In = easeOut(range01(p, 0.67, 0.78));
-        const op2 = Math.max(0, s2In);
-        const y2 = (1 - s2In) * 14;
-        const blur2 = (1 - s2In) * 9;
+        const s2In = easeOut(range01(p, 0.29, 0.35));
+        const s2Out = range01(p, 0.40, 0.48);
+        const op2 = Math.max(0, s2In * (1 - s2Out));
+        const scale2 = 1 - s2Out * 0.06;
+        const blur2 = (1 - s2In) * 9 + s2Out * 10;
         stmt2.style.opacity = op2.toFixed(3);
-        stmt2.style.transform = `translate3d(0, ${y2.toFixed(1)}px, 0)`;
+        stmt2.style.transform = `translate3d(0, 0, 0) scale(${scale2.toFixed(3)})`;
         stmt2.style.filter = `blur(${blur2.toFixed(1)}px)`;
       }
+
+      // PHASE C (0.44 -> 1.00): Mockup emerges IN-PLACE dead-center! Map p [0.44..1.00] -> m [0..1]
+      const m = range01(p, 0.44, 1.0);
+
+      if (stageWrap) {
+        const wrapIn = easeOut(range01(m, 0.0, 0.10));
+        stageWrap.style.opacity = wrapIn.toFixed(3);
+        stageWrap.style.transform = `scale(${(0.965 + wrapIn * 0.035).toFixed(4)})`;
+        stageWrap.style.pointerEvents = wrapIn > 0.5 ? 'auto' : 'none';
+      }
+
+      // LAYER 1: Wireframe crisp (m: 0.00 -> 0.28), fades cleanly as solid UI locks in (0.28 -> 0.48)
+      if (wireframe) {
+        const wfIn = easeOut(range01(m, 0.0, 0.08));
+        const wfOut = range01(m, 0.28, 0.48);
+        wireframe.style.opacity = Math.max(0, wfIn * (1 - wfOut)).toFixed(3);
+      }
+
+      // Base mockup shell fades in over wireframe (m: 0.18 -> 0.34)
+      const shellT = easeOut(range01(m, 0.18, 0.34));
+      monoEl.style.opacity = shellT.toFixed(3);
+      colorEl.style.opacity = shellT.toFixed(3);
+
+      // LAYER 2: Structural panels assemble sequentially (m: 0.22 -> 0.48)
+      l2Pairs.forEach((pair) => {
+        const start = 0.22 + pair.idx * 0.055;
+        const t = easeOut(range01(m, start, start + 0.14));
+        const y = (1 - t) * 18;
+        const styleOp = t.toFixed(3);
+        const styleTf = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        pair.mono.style.opacity = styleOp;
+        pair.mono.style.transform = styleTf;
+        if (pair.color) {
+          pair.color.style.opacity = styleOp;
+          pair.color.style.transform = styleTf;
+        }
+      });
+
+      // LAYER 3: Agent intelligence & live content cascades in (m: 0.46 -> 0.72)
+      l3Pairs.forEach((pair) => {
+        const start = 0.46 + pair.idx * 0.06;
+        const t = easeOut(range01(m, start, start + 0.13));
+        const y = (1 - t) * 14;
+        const blur = (1 - t) * 5;
+        const styleOp = t.toFixed(3);
+        const styleTf = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        const styleFl = `blur(${blur.toFixed(1)}px)`;
+        pair.mono.style.opacity = styleOp;
+        pair.mono.style.transform = styleTf;
+        pair.mono.style.filter = styleFl;
+        if (pair.color) {
+          pair.color.style.opacity = styleOp;
+          pair.color.style.transform = styleTf;
+          pair.color.style.filter = styleFl;
+        }
+      });
+
+      // LAYER 4: Scroll-Scrubbed Colorization Sweep (m: 0.70 -> 0.96)
+      const colorT = range01(m, 0.70, 0.96);
+      const sweepPct = colorT * 100;
+      colorEl.style.clipPath = `inset(0 0 ${(100 - sweepPct).toFixed(2)}% 0)`;
+
+      if (colorBeam) {
+        const beamVisible = colorT > 0.01 && colorT < 0.99;
+        colorBeam.style.opacity = beamVisible ? '1' : '0';
+        colorBeam.style.top = `${sweepPct.toFixed(2)}%`;
+        if (beamTag) beamTag.textContent = `COLORIZING · ${Math.round(sweepPct)}%`;
+      }
+
+      stack.style.boxShadow = colorT > 0.05
+        ? `0 ${(14 * colorT).toFixed(1)}px ${(38 * colorT).toFixed(1)}px rgba(14, 14, 16, ${(0.09 * colorT).toFixed(3)})`
+        : 'none';
+
+      // Update step pills & footer readout
+      const activeIdx = m < 0.22 ? 0 : m < 0.46 ? 1 : m < 0.70 ? 2 : 3;
+      stepPills.forEach((pill, idx) => {
+        pill.classList.toggle('is-active', idx === activeIdx);
+        pill.classList.toggle('is-done', idx < activeIdx);
+      });
+      if (footNote) footNote.textContent = stageLabels[activeIdx];
+      if (footPct) footPct.textContent = `${Math.round(m * 100)}%`;
     }
 
-    function onArchScroll() {
-      if (!rafArch) rafArch = requestAnimationFrame(renderArchitecture);
+    function onUnifiedScroll() {
+      if (!rafUnified) rafUnified = requestAnimationFrame(renderUnifiedStage);
     }
 
-    window.addEventListener('scroll', onArchScroll, { passive: true });
-    window.addEventListener('resize', onArchScroll);
-    renderArchitecture();
+    window.addEventListener('scroll', onUnifiedScroll, { passive: true });
+    window.addEventListener('resize', onUnifiedScroll);
+    renderUnifiedStage();
   }
 
-  initArchitectureScroll();
+  initUnifiedAgentShowcase();
 
   // Pre-warm navbar pixel cells and launch Editorial Greeting Curtain
   navbarPixelEngine.prewarmAll();
