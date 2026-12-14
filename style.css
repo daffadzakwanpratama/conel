@@ -2612,7 +2612,7 @@ body.is-docked .hero-cta-group {
   z-index: 2;
   width: 100%;
   margin-top: -100vh;
-  height: 440vh;
+  height: 760vh;
   background: transparent;
 }
 
@@ -2688,6 +2688,475 @@ body.is-docked .hero-cta-group {
 
 @media (max-width: 768px) {
   .arch-runway {
-    height: 360vh;
+    height: 620vh;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED CENTER STAGE: CONEL AI AGENT LAYER-BY-LAYER MOCKUP + COLORIZATION
+   ========================================================================== */
+
+.am-stage-wrap {
+  position: relative;
+  z-index: 4;
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  opacity: 0;
+  transform: scale(0.965);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.am-stage-bar {
+  width: min(940px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.am-stage-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #63636c;
+}
+
+.am-stage-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.am-step-pill {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border: 1px solid rgba(14, 14, 16, 0.12);
+  color: #8a8981;
+  background: rgba(255, 255, 255, 0.85);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.am-step-pill.is-done {
+  color: #141413;
+  border-color: rgba(14, 14, 16, 0.28);
+}
+
+.am-step-pill.is-active {
+  color: #ffffff;
+  background: #141413;
+  border-color: #141413;
+}
+
+.am-step-pill.is-active[data-am-step="3"] {
+  background: #f04e23;
+  border-color: #f04e23;
+}
+
+/* Mockup Viewport (Proportioned cleanly for ConelChat · Private Conel UI) */
+.am-viewport {
+  position: relative;
+  width: min(760px, 100%);
+  height: min(510px, 70vh);
+}
+
+/* LAYER 1: Architectural Wireframe Blueprint matching ConelChat UI */
+.am-wireframe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px dashed rgba(14, 14, 16, 0.34);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 20px 24px;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.am-wf-cross {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: rgba(14, 14, 16, 0.45);
+}
+.am-wf-tl { top: -8px; left: -5px; }
+.am-wf-tr { top: -8px; right: -5px; }
+.am-wf-bl { bottom: -8px; left: -5px; }
+.am-wf-br { bottom: -8px; right: -5px; }
+
+.am-wf-dim {
+  position: absolute;
+  right: 24px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+.am-wf-dim-top { top: 8px; }
+.am-wf-dim-bot { bottom: 6px; }
+
+.am-wf-conel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.am-wf-pill {
+  width: 210px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px dashed rgba(14, 14, 16, 0.28);
+}
+
+.am-wf-card {
+  flex: 1;
+  border-radius: 16px;
+  border: 1px dashed rgba(14, 14, 16, 0.28);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.am-wf-prompt {
+  align-self: flex-end;
+  width: 68%;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px dashed rgba(14, 14, 16, 0.24);
+}
+
+.am-wf-label {
+  width: 160px;
+  height: 12px;
+  border: 1px dashed rgba(14, 14, 16, 0.2);
+}
+
+.am-wf-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.am-wf-line {
+  height: 12px;
+  border: 1px dashed rgba(14, 14, 16, 0.18);
+}
+.am-wfl-1 { width: 58%; }
+.am-wfl-2 { width: 74%; }
+.am-wfl-3 { width: 70%; }
+.am-wfl-4 { width: 66%; }
+.am-wfl-5 { width: 62%; }
+
+.am-wf-notice {
+  margin-top: auto;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px dashed rgba(14, 14, 16, 0.24);
+}
+
+.am-wf-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.am-wf-privacy {
+  width: 240px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px dashed rgba(14, 14, 16, 0.24);
+}
+
+.am-wf-cta {
+  width: 146px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px dashed rgba(14, 14, 16, 0.3);
+}
+
+/* LAYERS 2–4: Real ConelChat · Private Conel UI Stack */
+.am-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 18px;
+  transition: box-shadow 0.45s ease;
+}
+
+.am-mockup {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 18px;
+  background: #f9f9fb;
+  border: 1px solid rgba(14, 14, 16, 0.11);
+  border-radius: 18px;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.am-mockup-mono {
+  z-index: 1;
+  filter: grayscale(1) contrast(0.92);
+}
+
+.am-mockup-color {
+  z-index: 2;
+  pointer-events: none;
+  border-color: rgba(14, 14, 16, 0.14);
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
+}
+
+/* Scroll-Scrubbed Ember Colorization Scanline */
+.am-color-beam {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 0%;
+  height: 2px;
+  z-index: 5;
+  background: #f04e23;
+  box-shadow: 0 0 14px rgba(240, 78, 35, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  will-change: top, opacity;
+}
+
+.am-beam-tag {
+  position: absolute;
+  right: 12px;
+  top: -20px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  background: #f04e23;
+  color: #ffffff;
+}
+
+/* Subtle Dithered Pixel Backdrop matching User Reference */
+.cc-pixel-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 76px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(rgba(14, 14, 16, 0.11) 2.5px, transparent 2.5px),
+    radial-gradient(rgba(14, 14, 16, 0.06) 2.5px, transparent 2.5px);
+  background-size: 16px 16px, 24px 24px;
+  background-position: 0 0, 8px 8px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+}
+
+.cc-pixel-top {
+  top: 0;
+}
+
+.cc-pixel-bot {
+  bottom: 0;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+
+/* Top-left floating status pill */
+.cc-status-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.cc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 14, 16, 0.08);
+  box-shadow: 0 2px 8px rgba(14, 14, 16, 0.04);
+  font-size: 12px;
+  font-weight: 500;
+  color: #3f3f46;
+}
+
+.cc-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
+
+/* Main White Rounded Chat Card */
+.cc-card {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid rgba(14, 14, 16, 0.08);
+  border-radius: 16px;
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 18px rgba(14, 14, 16, 0.035);
+}
+
+.cc-user-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cc-user-bubble {
+  max-width: 78%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #f0f0f2;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #18181b;
+}
+
+.cc-ai-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-ai-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #71717a;
+}
+
+.cc-ai-intro {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #18181b;
+}
+
+.cc-ai-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #27272a;
+}
+
+.cc-limit-box {
+  margin-top: auto;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  border: 1px dashed #d4d4d8;
+  font-size: 12.5px;
+  color: #71717a;
+}
+
+/* Bottom External Footer Bar */
+.cc-footer-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cc-privacy-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(14, 14, 16, 0.07);
+  box-shadow: 0 2px 6px rgba(14, 14, 16, 0.03);
+  font-size: 11.5px;
+  color: #52525b;
+}
+
+.cc-cta-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #0e0e10;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 12px rgba(14, 14, 16, 0.16);
+}
+
+/* Bottom Progress Readout */
+.am-footer-bar {
+  width: min(760px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: #63636c;
+}
+
+.am-foot-pct {
+  color: #f04e23;
+  font-weight: 500;
+}
+
+.am-stage-bar {
+  width: min(760px, 100%);
+}
+
+@media (max-width: 640px) {
+  .am-viewport {
+    height: min(490px, 72vh);
+  }
+
+  .am-mockup {
+    padding: 14px;
+  }
+
+  .cc-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .cc-user-bubble {
+    max-width: 92%;
+    font-size: 12px;
+  }
+
+  .cc-ai-intro,
+  .cc-ai-list {
+    font-size: 11.5px;
+  }
+
+  .cc-footer-row {
+    flex-wrap: wrap;
   }
 }
