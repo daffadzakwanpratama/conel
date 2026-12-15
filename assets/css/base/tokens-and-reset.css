@@ -1,0 +1,148 @@
+/* ==========================================================================
+   CONEL — Pure Centered Complex Blueprint Logo Intro
+   ========================================================================== */
+
+:root {
+  --bg-paper: #ffffff;
+  --ink-primary: #171715;
+  --ink-secondary: #5c5b55;
+  --ink-muted: #8a8981;
+  --accent-red: #df4424;
+  --grid-line: rgba(23, 23, 21, 0.11);
+  --grid-line-subtle: rgba(23, 23, 21, 0.04);
+  --frame-inset: 12px;
+  --frame-border: rgba(23, 23, 21, 0.14);
+
+  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  scroll-behavior: smooth;
+  transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.55s ease;
+}
+
+/* Scroll-driven Dark Mode Morph (Products & AI Engine sections) */
+body.is-dark-section {
+  background-color: #0d0d0d;
+  color: #f4f4f2;
+}
+
+body.is-dark-section .drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+body.is-dark-section:not(.is-menu-open) .docked-topbar {
+  background: rgba(13, 13, 13, 0.92);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+body.is-dark-section:not(.is-menu-open) .nav-cell {
+  border-left-color: rgba(255, 255, 255, 0.13);
+  color: #b8b8b2;
+}
+
+body.is-dark-section:not(.is-menu-open) .nav-cell:hover,
+body.is-dark-section:not(.is-menu-open) .nav-cell-group:hover > .nav-cell {
+  color: #111110;
+}
+
+body.is-dark-section:not(.is-menu-open) .nav-corner-tick {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+body.is-dark-section:not(.is-menu-open) .nav-cell:hover .nav-corner-tick,
+body.is-dark-section:not(.is-menu-open) .nav-cell-group:hover > .nav-cell .nav-corner-tick {
+  border-color: #111110;
+}
+
+body.is-dark-section .nav-dropdown,
+body.is-dark-section .nav-mobile-drawer {
+  background: rgba(15, 15, 14, 0.97);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body.is-dark-section .nav-dropdown-item {
+  color: #c8c8c2;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+body.is-dark-section .nav-dropdown-item:hover {
+  color: #111110;
+}
+
+body.is-dark-section .nav-dropdown-accent {
+  color: #f04e23;
+}
+
+body.is-dark-section .nav-dropdown-accent:hover {
+  color: #ffffff;
+}
+
+body.is-dark-section:not(.is-menu-open) .nav-cell-accent {
+  color: #f04e23;
+}
+
+body.is-dark-section:not(.is-menu-open) .nav-cell-accent:hover {
+  color: #ffffff;
+}
+
+body.is-dark-section:not(.is-menu-open) .wordmark-path {
+  fill: #ffffff;
+}
+
+.wordmark-path {
+  transition: fill 0.45s ease;
+}
+
+html.is-loading,
+body.is-loading,
+html.is-awaiting-scroll,
+body.is-awaiting-scroll {
+  overflow: hidden !important;
+  height: 100vh;
+  touch-action: none;
+}
+
+/* Architectural paper texture */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.16;
+  background-image: radial-gradient(rgba(23, 23, 21, 0.05) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+}
+
+/* Faint architectural graph paper */
+.drafting-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, var(--grid-line-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

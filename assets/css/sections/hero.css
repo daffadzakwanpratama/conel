@@ -1,0 +1,256 @@
+/* ==========================================================================
+   SCROLLABLE RUNWAY & MINIMAL ARCHITECTURAL CANVAS
+   ========================================================================== */
+
+.scroll-canvas {
+  position: relative;
+  z-index: 5;
+  width: calc(100% - var(--frame-inset) * 2);
+  margin: var(--frame-inset) auto;
+  border: 1px solid var(--frame-border);
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  pointer-events: none;
+  transition:
+    opacity 0.85s var(--ease-expo) 0.18s,
+    transform 0.95s var(--ease-expo) 0.18s;
+}
+
+body.is-docked .scroll-canvas {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.section-vision {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 96px;
+}
+
+.scroll-cue {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease-expo) 0.35s;
+}
+
+body.is-ready .scroll-cue {
+  opacity: 1;
+}
+
+body.is-docked .scroll-cue {
+  opacity: 0 !important;
+  transition: opacity 0.25s ease;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, var(--accent-red), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(0.55); transform-origin: top; opacity: 0.45; }
+  50%      { transform: scaleY(1);    transform-origin: top; opacity: 1; }
+}
+
+/* ==========================================================================
+   MONUMENTAL EDITORIAL HERO TYPOGRAPHY ("One Engine. Endless Applications.")
+   ========================================================================== */
+
+.hero-editorial {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: clamp(116px, 17vh, 188px) clamp(20px, 4vw, 56px) 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.hero-grid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-monumental,
+.hero-invite,
+.hero-cta-group {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-monumental {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(42px, 8vw, 132px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: #0e0e10;
+  user-select: text;
+}
+
+.hm-line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.03em 0.09em;
+  margin: -0.04em -0.03em -0.05em;
+}
+
+.hm-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.22em;
+}
+
+.hm-word {
+  display: inline-block;
+  transform: translate3d(0, 118%, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+    opacity 0.3s ease 0s;
+}
+
+body.is-docked .hm-word {
+  transform: translate3d(0, 0%, 0);
+  opacity: 1;
+  transition:
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) calc(0.18s + var(--w) * 0.085s),
+    opacity 0.65s ease calc(0.18s + var(--w) * 0.085s);
+}
+
+/* Konsep 1: Minimal Editorial Invitation & Pixel-Animated Architectural CTAs */
+.hero-invite {
+  margin-top: clamp(28px, 4.2vh, 44px);
+  max-width: 560px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.35vw, 18.5px);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: #63636c;
+  transform: translate3d(0, 20px, 0);
+  opacity: 0;
+  transition:
+    transform 0.45s ease 0s,
+    opacity 0.35s ease 0s;
+}
+
+.hero-invite strong {
+  font-weight: 600;
+  color: #0e0e10;
+}
+
+body.is-docked .hero-invite {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 0.9s var(--ease-expo) 0.56s,
+    opacity 0.7s ease 0.56s;
+}
+
+.hero-cta-group {
+  margin-top: clamp(26px, 3.8vh, 38px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transform: translate3d(0, 18px, 0);
+  opacity: 0;
+  transition:
+    transform 0.45s ease 0s,
+    opacity 0.35s ease 0s;
+}
+
+body.is-docked .hero-cta-group {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 0.9s var(--ease-expo) 0.7s,
+    opacity 0.7s ease 0.7s;
+}
+
+.hero-cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-cta-label,
+.hero-cta-arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-cta-arrow {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.hero-cta-primary {
+  color: #f04e23;
+  background: #ffffff;
+  border: 1px solid rgba(240, 78, 35, 0.45);
+}
+
+.hero-cta-primary:hover {
+  color: #ffffff;
+  border-color: #f04e23;
+}
+
+.hero-cta-primary:hover .hero-cta-arrow {
+  transform: translateX(3px);
+}
+
+.hero-cta-secondary {
+  color: #4f4e48;
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 21, 0.18);
+}
+
+.hero-cta-secondary:hover {
+  color: #ffffff;
+  border-color: #1a1a18;
+}

@@ -1,0 +1,6 @@
+# Local progress notes (never push to GitHub)
+progress-notes/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db

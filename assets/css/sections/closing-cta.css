@@ -1,0 +1,136 @@
+/* ==========================================================================
+   SECTION 5: CLOSING CTA — ARCHITECTURAL CALL TO ACTION
+   ========================================================================== */
+
+.closing-cta {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: clamp(72px, 11vh, 128px) clamp(20px, 4vw, 48px) clamp(48px, 7vh, 80px);
+  background: #ffffff;
+  background-image:
+    linear-gradient(to right, var(--grid-line-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-top: 1px solid var(--frame-border);
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+.cta-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 1px dashed rgba(14, 14, 16, 0.13);
+  pointer-events: none;
+}
+
+.cta-guide-l { left: 24%; }
+.cta-guide-r { right: 24%; }
+
+.cta-coord {
+  position: absolute;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #8a8981;
+  pointer-events: none;
+}
+
+.cta-coord-1 { top: 28px; }
+.cta-coord-2 { top: 52%; }
+
+.closing-cta-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.closing-cta-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(30px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #141413;
+  text-transform: uppercase;
+}
+
+.closing-cta-sub {
+  margin: 16px 0 0;
+  max-width: 480px;
+  font-size: clamp(13.5px, 1.15vw, 15.5px);
+  line-height: 1.55;
+  color: #5c5b55;
+}
+
+.closing-cta-btn {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: stretch;
+  background: #f04e23;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  border: 1px solid #f04e23;
+  box-shadow: 0 10px 26px rgba(240, 78, 35, 0.22);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.35s var(--ease-expo),
+    box-shadow 0.35s var(--ease-expo);
+}
+
+.closing-btn-text {
+  padding: 13px 20px;
+}
+
+.closing-btn-div {
+  width: 1px;
+  border-left: 1px dashed rgba(255, 255, 255, 0.45);
+}
+
+.closing-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.closing-cta-btn:hover {
+  background: #141413;
+  border-color: #141413;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(14, 14, 16, 0.18);
+}
+
+.closing-cta-btn:hover .closing-btn-arrow {
+  transform: translateX(3px);
+}
+
+.closing-monument {
+  margin-top: clamp(36px, 5vh, 56px);
+  width: min(420px, 92%);
+  display: flex;
+  justify-content: center;
+}
+
+.closing-monument-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}

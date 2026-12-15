@@ -1,0 +1,387 @@
+/* ==========================================================================
+   ARCHITECTURAL GRID NAVBAR & FIXED LOGO FLIGHT LAYER
+   ========================================================================== */
+
+.docked-topbar {
+  position: fixed;
+  top: var(--frame-inset);
+  left: var(--frame-inset);
+  right: var(--frame-inset);
+  height: 68px;
+  padding: 0;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--frame-border);
+  opacity: 0;
+  transform: translateY(calc(-100% - var(--frame-inset) - 4px));
+  pointer-events: none;
+  transition:
+    opacity 0.7s var(--ease-expo) 0.15s,
+    transform 0.75s var(--ease-expo) 0.1s,
+    background-color 0.55s ease,
+    border-color 0.55s ease;
+}
+
+/* Crisp white top margin mask above framed navbar so scrolling content stays neatly clipped */
+.docked-topbar::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--frame-inset) - 1px);
+  right: calc(-1 * var(--frame-inset) - 1px);
+  bottom: calc(100% + 1px);
+  height: calc(var(--frame-inset) + 2px);
+  background: var(--bg-paper);
+  pointer-events: none;
+  transition: background-color 0.55s ease;
+}
+
+body.is-dark-section:not(.is-menu-open) .docked-topbar::before {
+  background: #0d0d0d;
+}
+
+body.is-docked .docked-topbar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.65s ease,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.55s ease,
+    border-color 0.55s ease;
+}
+
+body.is-docked.is-nav-hidden .docked-topbar {
+  opacity: 0;
+  transform: translateY(calc(-100% - var(--frame-inset) - 4px));
+  pointer-events: none;
+}
+
+body.is-docked.is-nav-hidden .logo-flight-layer {
+  opacity: 0;
+  transform: translateY(calc(-76px - var(--frame-inset)));
+  pointer-events: none;
+}
+
+.nav-brand-cell {
+  flex: 1 1 auto;
+  min-width: 180px;
+}
+
+.nav-cells {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.nav-cell-group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+/* Global Ember square cursor follower */
+.nav-cursor-sq {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #f04e23;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) scale(0.4);
+  transition: opacity 0.14s ease;
+  will-change: transform, opacity;
+}
+
+.nav-cursor-sq.is-visible {
+  opacity: 1;
+}
+
+/* Pixel-matrix canvas layer inside every interactive nav cell & dropdown item */
+.pixel-hover-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-cell {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: clamp(118px, 11.2vw, 168px);
+  height: 100%;
+  padding: 13px 14px;
+  border: none;
+  border-left: 1px solid rgba(23, 23, 21, 0.13);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: #4f4e48;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color 0.2s ease,
+    border-color 0.55s ease;
+}
+
+.nav-cell:hover,
+.nav-cell-group:hover > .nav-cell {
+  color: #ffffff;
+}
+
+.nav-cell-label {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  overflow: hidden;
+  height: 14px;
+}
+
+/* Architectural L-corner tick: bottom-right (⌟) at rest -> flips to top-right (⌝) on hover */
+.nav-corner-tick {
+  position: absolute;
+  z-index: 2;
+  right: 7px;
+  bottom: 7px;
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid rgba(23, 23, 21, 0.45);
+  border-bottom: 1px solid rgba(23, 23, 21, 0.45);
+  transition:
+    transform 0.28s var(--ease-expo),
+    bottom 0.28s var(--ease-expo),
+    border-color 0.2s ease;
+}
+
+.nav-cell:hover .nav-corner-tick,
+.nav-cell-group:hover > .nav-cell .nav-corner-tick {
+  bottom: calc(100% - 12px);
+  transform: scaleY(-1);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Architectural Sub-menu Dropdown Panel anchored directly below cell */
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: max(100%, 212px);
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 21, 0.14);
+  border-top: none;
+  display: none;
+  flex-direction: column;
+  z-index: 55;
+}
+
+.nav-cell-group:hover .nav-dropdown,
+.nav-cell-group:has(:focus-visible) .nav-dropdown {
+  display: flex;
+  animation: navDropdownIn 0.2s var(--ease-expo) forwards;
+}
+
+@keyframes navDropdownIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Hide hover dropdown when full editorial menu is open */
+body.is-menu-open .nav-dropdown {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.nav-dropdown-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 15px 14px;
+  border: none;
+  border-bottom: 1px solid rgba(23, 23, 21, 0.1);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #4f4e48;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.18s ease;
+}
+
+.nav-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown-item:hover {
+  color: #ffffff;
+}
+
+.nav-dropdown-label {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ember accent cell (CONTACT US ->) */
+.nav-cell-accent {
+  width: clamp(134px, 12.6vw, 184px);
+  color: #f04e23;
+}
+
+.nav-cell-accent:hover {
+  color: #ffffff;
+}
+
+.nav-cell-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 9px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1;
+  color: currentColor;
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.nav-cell-accent:hover .nav-cell-arrow {
+  transform: translateX(3px);
+}
+
+.nav-mobile-trigger {
+  display: none;
+}
+
+/* Smooth vertical flip between EXPLORE/MENU and CLOSE */
+.trigger-label {
+  display: block;
+  transition: transform 0.45s var(--ease-expo), opacity 0.35s ease;
+}
+
+.trigger-close {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  transform: translateY(115%);
+  opacity: 0;
+}
+
+body.is-menu-open .trigger-open {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+body.is-menu-open .trigger-close {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Compact Architectural Mobile Drawer (<= 900px) */
+.nav-mobile-drawer {
+  position: fixed;
+  top: calc(68px + var(--frame-inset));
+  left: var(--frame-inset);
+  right: var(--frame-inset);
+  z-index: 48;
+  display: none;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--frame-border);
+  border-top: none;
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.3s var(--ease-expo);
+}
+
+.nav-dropdown-accent {
+  color: #f04e23;
+}
+
+.nav-dropdown-accent:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .nav-cells {
+    display: none;
+  }
+
+  .nav-mobile-trigger {
+    display: flex;
+    width: 112px;
+  }
+
+  .nav-mobile-drawer {
+    display: flex;
+  }
+
+  body.is-menu-open .nav-mobile-drawer {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+}
+
+.logo-flight-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.logo-viewport {
+  position: relative;
+  width: min(1040px, 92vw);
+  aspect-ratio: 1040 / 460;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: auto;
+  transition: transform 0.95s var(--ease-expo);
+}
+
+body.is-docked .logo-viewport {
+  cursor: pointer;
+}
+
+body.is-docked .logo-wireframe {
+  opacity: 0 !important;
+  transition: opacity 0.45s ease;
+}
