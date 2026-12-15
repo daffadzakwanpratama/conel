@@ -10,7 +10,7 @@
   position: relative;
   min-height: 100vh;
   width: 100%;
-  padding: clamp(116px, 17vh, 188px) clamp(20px, 4vw, 56px) 72px;
+  padding: clamp(144px, 22vh, 232px) clamp(20px, 4vw, 56px) 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
