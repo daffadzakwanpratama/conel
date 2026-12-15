@@ -3,7 +3,6 @@
    ========================================================================== */
 
 export function initNavbar({ withLogoDock = true, withAutoHide = true } = {}) {
-  const html = document.documentElement;
   const body = document.body;
   const dockedTopbar = document.getElementById('dockedTopbar');
   const logoViewport = document.getElementById('logoViewport');
@@ -69,8 +68,7 @@ export function initNavbar({ withLogoDock = true, withAutoHide = true } = {}) {
 
   if (withLogoDock && logoViewport) {
     dockLogoInstantly();
-    html.classList.remove('is-loading');
-    body.classList.remove('is-loading', 'is-nav-hidden');
+    body.classList.remove('is-nav-hidden');
     requestAnimationFrame(() => {
       body.classList.add('is-ready', 'is-docked');
     });
@@ -131,7 +129,10 @@ export function initNavbar({ withLogoDock = true, withAutoHide = true } = {}) {
     });
   });
 
-  window.addEventListener('scroll', () => {
+  let scrollRaf = null;
+
+  function onNavScroll() {
+    scrollRaf = null;
     if (!isDocked || body.classList.contains('is-menu-open')) return;
 
     const currentY = window.scrollY;
@@ -159,5 +160,11 @@ export function initNavbar({ withLogoDock = true, withAutoHide = true } = {}) {
     }
 
     lastScrollY = currentY;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollRaf) {
+      scrollRaf = requestAnimationFrame(onNavScroll);
+    }
   }, { passive: true });
 }

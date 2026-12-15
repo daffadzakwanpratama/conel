@@ -3,7 +3,6 @@
    ========================================================================== */
 
 export function initPixelMatrix() {
-  const body = document.body;
   const TILE_SIZE = 11;
   const STAGGER_MS = 270;
   const TILE_FADE_MS = 145;
@@ -89,10 +88,7 @@ export function initPixelMatrix() {
       if (isAccent) {
         return { r: 240, g: 78, b: 35 }; // CONEL Ember #F04E23
       }
-      const isDark = body.classList.contains('is-dark-section') && !body.classList.contains('is-menu-open');
-      return isDark
-        ? { r: 244, g: 244, b: 242 }
-        : { r: 26, g: 26, b: 24 };
+      return { r: 26, g: 26, b: 24 };
     }
 
     function renderAt(now) {

@@ -80,9 +80,21 @@ export function initFeatureSplitSection() {
       }
       pixelBackdrop.appendChild(frag);
 
+      // Track visibility so ambient shimmer pauses when scrolled off-screen
+      let isChatStageVisible = true;
+      if ('IntersectionObserver' in window) {
+        const stageObserver = new IntersectionObserver(
+          (entries) => {
+            isChatStageVisible = entries[0]?.isIntersecting ?? true;
+          },
+          { rootMargin: '120px 0px' }
+        );
+        stageObserver.observe(chatStage);
+      }
+
       // Gentle ambient pixel shimmer (intensifies with Ember pulses when AI is thinking)
       setInterval(() => {
-        if (document.hidden) return;
+        if (document.hidden || !isChatStageVisible) return;
         const isThinking = chatStage.classList.contains('is-thinking');
         const count = isThinking ? 8 : 3;
         for (let k = 0; k < count; k++) {
