@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing · CONEL — Continue Evolution</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='0' y='62' width='38' height='38' fill='%23A1A1AA'/%3E%3Crect x='31' y='31' width='38' height='38' fill='%2363636C'/%3E%3Crect x='62' y='0' width='38' height='38' fill='%23F04E23'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/main.css?v=1" />
+  <link rel="stylesheet" href="./assets/css/pages/pricing.css?v=1" />
+</head>
+
+<body class="is-ready is-docked page-pricing">
+  <!-- Global Ember square cursor follower -->
+  <div class="nav-cursor-sq" id="navCursorSq" aria-hidden="true"></div>
+
+  <!-- Subtle drafting paper texture & 40x40 micro-grid -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="drafting-grid" aria-hidden="true"></div>
+
+  <!-- Architectural Grid Navbar -->
+  <header class="docked-topbar" id="dockedTopbar" aria-label="Main Navigation">
+    <div class="nav-brand-cell">
+      <a href="index.html" class="pricing-nav-brand" aria-label="CONEL — Back to Home">
+        <span class="pricing-nav-mark" aria-hidden="true">
+          <i class="pm-1"></i><i class="pm-2"></i><i class="pm-3"></i>
+        </span>
+        <span class="pricing-nav-wordmark">CONEL</span>
+      </a>
+    </div>
+
+    <nav class="nav-cells" aria-label="Primary">
+      <div class="nav-cell-group">
+        <a href="index.html#products" class="nav-cell nav-cell-has-corner" data-pixel-cell>
+          <span class="nav-cell-label">PRODUCTS</span>
+          <span class="nav-corner-tick" aria-hidden="true"></span>
+        </a>
+        <div class="nav-dropdown" role="menu" aria-label="Products submenu">
+          <a href="index.html#products" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONEL WORKSPACE</span>
+          </a>
+          <a href="index.html#products" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONEL LEARN</span>
+          </a>
+          <a href="index.html#products" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONEL FLOW</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="pricing.html" class="nav-cell is-current-page" aria-current="page" data-pixel-cell>
+        <span class="nav-cell-label">PRICING</span>
+      </a>
+
+      <a href="index.html#architecture" class="nav-cell" data-pixel-cell>
+        <span class="nav-cell-label">PARTNERS</span>
+      </a>
+
+      <div class="nav-cell-group">
+        <a href="index.html#vision" class="nav-cell nav-cell-has-corner" data-pixel-cell>
+          <span class="nav-cell-label">EXPLORE</span>
+          <span class="nav-corner-tick" aria-hidden="true"></span>
+        </a>
+        <div class="nav-dropdown" role="menu" aria-label="Explore submenu">
+          <a href="index.html#vision" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">VISION</span>
+          </a>
+          <a href="index.html#architecture" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CLIENT WORKS</span>
+          </a>
+          <a href="index.html#contact" class="nav-dropdown-item" role="menuitem" data-pixel-cell>
+            <span class="nav-dropdown-label">CONTACT</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="index.html#contact" class="nav-cell nav-cell-accent" data-pixel-cell="accent">
+        <span class="nav-cell-label">CONTACT US</span>
+        <span class="nav-cell-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <button class="nav-cell nav-cell-btn nav-mobile-trigger" id="mobileMenuBtn" type="button" aria-expanded="false"
+      aria-controls="mobileNavDrawer" data-pixel-cell>
+      <span class="nav-cell-label">
+        <span class="trigger-label trigger-open">MENU</span>
+        <span class="trigger-label trigger-close">CLOSE</span>
+      </span>
+      <span class="nav-corner-tick" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="nav-mobile-drawer" id="mobileNavDrawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <a href="index.html" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">HOME</span></a>
+    <a href="index.html#products" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">PRODUCTS</span></a>
+    <a href="pricing.html" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">PRICING</span></a>
+    <a href="index.html#architecture" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">PARTNERS</span></a>
+    <a href="index.html#contact" class="nav-dropdown-item nav-dropdown-accent" data-pixel-cell="accent">
+      <span class="nav-dropdown-label">CONTACT US →</span>
+    </a>
+  </nav>
+
+  <main class="scroll-canvas" id="top">
+    <!-- Pricing Hero -->
+    <section class="pricing-hero" aria-label="CONEL Pricing Plans">
+      <div class="pricing-hero-top">
+        <div>
+          <div class="pricing-eyebrow">
+            <span>PRICING</span>
+            <span class="works-dummy-badge">SAMPLE / DUMMY PRICING</span>
+          </div>
+          <h1 class="pricing-title">SIMPLE PLANS FOR<br />SOVEREIGN AI</h1>
+          <p class="pricing-sub">
+            Start with private team AI on our Indonesian servers, or partner with CONEL to build dedicated AI apps under
+            your own brand.
+          </p>
+        </div>
+
+        <div class="pricing-controls" aria-label="Billing and currency controls">
+          <div class="pr-toggle-group" role="group" aria-label="Billing Cycle">
+            <button type="button" class="pr-toggle-btn is-active" data-billing="monthly">MONTHLY</button>
+            <button type="button" class="pr-toggle-btn" data-billing="annual">
+              ANNUAL <span class="pr-save-tag">-20%</span>
+            </button>
+          </div>
+          <div class="pr-toggle-group" role="group" aria-label="Currency">
+            <button type="button" class="pr-toggle-btn is-active" data-currency="IDR">IDR</button>
+            <button type="button" class="pr-toggle-btn" data-currency="USD">USD</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Dummy Data Bar -->
+    <div class="pricing-dummy-bar" role="note">
+      <span class="works-disc-sq" aria-hidden="true"></span>
+      <span>NOTE: PLANS AND PRICING FIGURES BELOW ARE DUMMY PLACEHOLDER EXAMPLES FOR CONCEPT PREVIEW ONLY.</span>
+    </div>
+
+    <!-- 3-Column Pricing Tiers -->
+    <section class="pricing-grid" aria-label="Pricing Tiers">
+      <!-- [01] STARTER -->
+      <article class="pr-card">
+        <div class="pr-card-meta">
+          <span>[01] · STARTER</span>
+          <span>PRIVATE TEAM</span>
+        </div>
+        <h2 class="pr-name">Starter</h2>
+        <p class="pr-desc">For growing teams adopting private AI chat and internal document search with zero data leak.</p>
+        <div class="pr-price-row">
+          <span class="pr-amount" data-price="starter">Rp 4.9M</span>
+          <span class="pr-period">/ month</span>
+        </div>
+        <div class="pr-billing-note" data-bill-note>Billed monthly · Cancel anytime</div>
+        <a href="mailto:hello@conel.id?subject=CONEL%20Starter%20Plan" class="pr-cta" data-pixel-cell>
+          <span class="pr-cta-label">GET STARTED</span>
+          <span class="pr-cta-arrow" aria-hidden="true">→</span>
+        </a>
+        <div class="pr-feat-title">INCLUDES</div>
+        <ul class="pr-features">
+          <li>Up to 25 team seats</li>
+          <li>Private Conel Chat hosted in Indonesia (Node ID-01)</li>
+          <li>Up to 500 internal SOP &amp; PDF documents indexed</li>
+          <li>Automatic PII data masking before processing</li>
+          <li>Email &amp; WhatsApp onboarding support</li>
+        </ul>
+      </article>
+
+      <!-- [02] GROWTH (Recommended) -->
+      <article class="pr-card is-featured">
+        <div class="pr-card-meta">
+          <span>[02] · GROWTH</span>
+          <span class="pr-rec-badge">RECOMMENDED</span>
+        </div>
+        <h2 class="pr-name">Growth</h2>
+        <p class="pr-desc">For companies building custom AI workflows, internal hubs, and branded AI apps on CONEL.</p>
+        <div class="pr-price-row">
+          <span class="pr-amount" data-price="growth">Rp 14.9M</span>
+          <span class="pr-period">/ month</span>
+        </div>
+        <div class="pr-billing-note" data-bill-note>Billed monthly · Cancel anytime</div>
+        <a href="mailto:hello@conel.id?subject=CONEL%20Growth%20Plan" class="pr-cta is-ember" data-pixel-cell="accent">
+          <span class="pr-cta-label">BOOK A CALL</span>
+          <span class="pr-cta-arrow" aria-hidden="true">→</span>
+        </a>
+        <div class="pr-feat-title">EVERYTHING IN STARTER, PLUS</div>
+        <ul class="pr-features">
+          <li>Up to 150 team seats &amp; role-based permissions</li>
+          <li>2 custom workflow automations (ERP / email sync)</li>
+          <li>Branded white-label domain (ai.yourcompany.id)</li>
+          <li>Private Sovereign API access for custom apps</li>
+          <li>Priority SLA &amp; dedicated solutions engineer</li>
+        </ul>
+      </article>
+
+      <!-- [03] ENTERPRISE -->
+      <article class="pr-card">
+        <div class="pr-card-meta">
+          <span>[03] · ENTERPRISE</span>
+          <span>SOVEREIGN CORE</span>
+        </div>
+        <h2 class="pr-name">Enterprise</h2>
+        <p class="pr-desc">For large organizations requiring dedicated Indonesian GPU clusters, on-premise, &amp; co-building.</p>
+        <div class="pr-price-row">
+          <span class="pr-amount">Custom</span>
+          <span class="pr-period">/ deployment</span>
+        </div>
+        <div class="pr-billing-note">Tailored SLA &amp; custom security review</div>
+        <a href="mailto:hello@conel.id?subject=CONEL%20Enterprise%20Inquiry" class="pr-cta" data-pixel-cell>
+          <span class="pr-cta-label">CONTACT SALES</span>
+          <span class="pr-cta-arrow" aria-hidden="true">→</span>
+        </a>
+        <div class="pr-feat-title">EVERYTHING IN GROWTH, PLUS</div>
+        <ul class="pr-features">
+          <li>Unlimited seats &amp; unlimited custom AI products</li>
+          <li>Dedicated single-tenant Indonesia server or on-premise</li>
+          <li>Custom model fine-tuning on proprietary company data</li>
+          <li>SSO, audit logs, &amp; full enterprise governance</li>
+          <li>24/7 dedicated engineering &amp; co-building team</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Feature Comparison Matrix -->
+    <section class="pricing-compare" aria-label="Feature Comparison">
+      <div class="pr-sec-head">
+        <div class="pr-sec-eyebrow">SPECIFICATIONS</div>
+        <h2 class="pr-sec-title">COMPARE PLANS</h2>
+      </div>
+
+      <div class="pr-table-wrap">
+        <table class="pr-table">
+          <thead>
+            <tr>
+              <th>CAPABILITY</th>
+              <th>STARTER</th>
+              <th class="pr-col-hi">GROWTH</th>
+              <th>ENTERPRISE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Data Hosting Location</td>
+              <td>Indonesia (Shared ID-01)</td>
+              <td>Indonesia (Isolated ID-01)</td>
+              <td>Dedicated ID Cluster / On-Prem</td>
+            </tr>
+            <tr>
+              <td>Zero External Data Leak</td>
+              <td>Included</td>
+              <td>Included + PII Masking</td>
+              <td>Included + Custom Audit</td>
+            </tr>
+            <tr>
+              <td>Team Seats</td>
+              <td>Up to 25</td>
+              <td>Up to 150</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td>Custom AI Workflows</td>
+              <td>—</td>
+              <td>2 Active Pipelines</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <td>White-Label Branded App</td>
+              <td>—</td>
+              <td>Included</td>
+              <td>Multi-App Suite</td>
+            </tr>
+            <tr>
+              <td>Support &amp; SLA</td>
+              <td>Business Hours</td>
+              <td>Priority + Solutions Eng</td>
+              <td>24/7 Dedicated Team</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="pricing-faq" aria-label="Frequently Asked Questions">
+      <div class="pr-sec-head">
+        <div class="pr-sec-eyebrow">FAQ</div>
+        <h2 class="pr-sec-title">COMMON QUESTIONS</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-q" aria-expanded="true">
+            <span>Where is our company data stored and processed?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>All prompts, documents, and model inference run strictly on CONEL's sovereign infrastructure hosted inside Indonesia — never sent to public third-party AI APIs or used to train external models.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Can CONEL build a custom AI app under our own brand?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Yes. Starting from the Growth plan, we co-build dedicated internal or customer-facing AI apps on your own domain, powered underneath by CONEL's unified engine so you launch in weeks instead of months.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Are these final prices?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>The figures shown here are sample placeholder tiers for preview purposes. Contact our team for a tailored quote matched to your team size, integrations, and security requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Profile Footer -->
+    <footer class="site-footer" aria-label="CONEL Company Footer">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-logo">
+            <span class="footer-mark" aria-hidden="true">
+              <i class="fm-1"></i><i class="fm-2"></i><i class="fm-3"></i>
+            </span>
+            <span class="footer-wordmark">CONEL</span>
+          </div>
+          <div class="footer-tagline">CONTINUE EVOLUTION</div>
+          <p class="footer-about">
+            Sovereign AI engine and custom product studio hosted in Indonesia — helping businesses build private AI
+            applications with zero external data leak.
+          </p>
+          <div class="footer-node-pill">
+            <span class="wp-led" aria-hidden="true"></span>
+            <span>NODE ID-01 · JAKARTA, INDONESIA</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">PRODUCTS</div>
+          <ul class="footer-links">
+            <li><a href="index.html#products">Private Conel Chat</a></li>
+            <li><a href="index.html#engine">CONEL Workspace</a></li>
+            <li><a href="index.html#engine">CONEL Learn</a></li>
+            <li><a href="index.html#engine">CONEL Flow</a></li>
+            <li><a href="index.html#engine">Custom AI Apps</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">COMPANY</div>
+          <ul class="footer-links">
+            <li><a href="index.html#vision">Vision</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="index.html#engine">What We Build</a></li>
+            <li><a href="index.html#architecture">Client Works</a></li>
+            <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">GET IN TOUCH</div>
+          <ul class="footer-contact-list">
+            <li>
+              <span class="fc-label">EMAIL</span>
+              <a href="mailto:hello@conel.id">hello@conel.id</a>
+            </li>
+            <li>
+              <span class="fc-label">LOCATION</span>
+              <span>Jakarta, Indonesia</span>
+            </li>
+            <li>
+              <span class="fc-label">HOURS</span>
+              <span>Mon – Fri · 09:00–18:00 WIB</span>
+            </li>
+          </ul>
+
+          <div class="footer-socials" aria-label="CONEL Social Media">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+              aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+              aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+              aria-label="X (Twitter)" title="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="https://github.com/daffadzakwanpratama/conel" target="_blank" rel="noopener noreferrer"
+              class="footer-social-btn" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M9 19c-4.5 1.4-4.5-2.5-6.3-3m12.6 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.1 2.8 5 3.1 5 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 3.6 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
+              </svg>
+            </a>
+            <a href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+              aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.031 2C6.504 2 2 6.494 2 12.012c0 1.768.463 3.495 1.342 5.013L2 22l5.107-1.337a10.02 10.02 0 0 0 4.924 1.292h.004c5.523 0 10.015-4.494 10.015-10.012C22.05 6.494 17.558 2 12.031 2zm5.814 14.178c-.246.692-1.434 1.32-1.976 1.404-.503.075-1.142.106-1.843-.116-.426-.135-.973-.318-1.671-.621-2.94-1.269-4.86-4.234-5.007-4.43-.146-.195-1.195-1.59-1.195-3.034 0-1.444.756-2.153 1.024-2.447.269-.293.586-.367.781-.367.195 0 .391.002.562.01.18.009.422-.068.66.504.245.587.832 2.029.905 2.176.074.147.122.318.025.513-.098.195-.147.318-.293.489-.147.171-.308.382-.44.513-.146.146-.299.305-.129.598.171.293.758 1.25 1.628 2.025 1.119.997 2.062 1.307 2.355 1.454.293.146.464.122.635-.074.171-.195.733-.855.928-1.148.196-.294.391-.245.66-.147.268.098 1.711.807 2.004.953.294.147.489.22.562.342.073.122.073.708-.173 1.4z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 CONEL · ALL RIGHTS RESERVED</span>
+        <div class="footer-bottom-right">
+          <span class="footer-loc">SOVEREIGN AI INFRASTRUCTURE · INDONESIA</span>
+          <a href="#top" class="footer-top-btn">TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./assets/js/pages/pricing.js?v=1"></script>
+</body>
+
+</html>
