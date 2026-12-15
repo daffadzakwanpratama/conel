@@ -56,15 +56,29 @@ body.is-docked.is-nav-hidden .docked-topbar {
   pointer-events: none;
 }
 
-body.is-docked.is-nav-hidden .logo-flight-layer {
-  opacity: 0;
-  transform: translateY(calc(-76px - var(--frame-inset)));
-  pointer-events: none;
-}
-
 .nav-brand-cell {
   flex: 1 1 auto;
-  min-width: 180px;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-brand-link {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 22px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-brand-logo {
+  display: block;
+  height: 26px;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .nav-cells {
@@ -349,30 +363,12 @@ body.is-menu-open .trigger-close {
   }
 }
 
-.logo-flight-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 55;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  pointer-events: none;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-}
+@media (max-width: 640px) {
+  .nav-brand-link {
+    padding: 0 14px;
+  }
 
-.logo-viewport {
-  position: relative;
-  width: min(1040px, 92vw);
-  aspect-ratio: 1040 / 460;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-origin: center center;
-  will-change: transform;
-  pointer-events: auto;
-  transition: transform 0.95s var(--ease-expo);
-}
-
-body.is-docked .logo-viewport {
-  cursor: pointer;
+  .nav-brand-logo {
+    height: 22px;
+  }
 }

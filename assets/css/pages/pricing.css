@@ -14,43 +14,6 @@ body.page-pricing .scroll-canvas {
   pointer-events: auto;
 }
 
-.pricing-nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 22px;
-  text-decoration: none;
-  color: #0e0e10;
-  height: 100%;
-}
-
-.pricing-nav-mark {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.pricing-nav-mark i {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  display: block;
-}
-
-.pricing-nav-mark .pm-1 { left: 0; bottom: 0; background: #a1a1aa; }
-.pricing-nav-mark .pm-2 { left: 7px; bottom: 7px; background: #63636c; }
-.pricing-nav-mark .pm-3 { right: 0; top: 0; background: #f04e23; }
-
-.pricing-nav-wordmark {
-  font-family: var(--font-sans);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #0e0e10;
-}
-
 .nav-cell.is-current-page {
   color: #0e0e10;
   background: rgba(14, 14, 16, 0.035);

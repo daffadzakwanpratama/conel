@@ -1,17 +1,16 @@
 /* ==========================================================================
-   CONEL — Architectural Navbar, Mobile Drawer, Docked Logo & Smart Auto-Hide
+   CONEL — Architectural Navbar, Mobile Drawer & Smart Auto-Hide
    ========================================================================== */
 
-export function initNavbar({ withLogoDock = true, withAutoHide = true } = {}) {
+export function initNavbar({ withAutoHide = true } = {}) {
   const body = document.body;
   const dockedTopbar = document.getElementById('dockedTopbar');
-  const logoViewport = document.getElementById('logoViewport');
+  const navBrandHome = document.getElementById('navBrandHome');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileNavDrawer = document.getElementById('mobileNavDrawer');
   const heroHeadline = document.querySelector('.hero-monumental');
   const section2El = document.getElementById('products');
 
-  let isDocked = !withLogoDock;
   let lastScrollY = window.scrollY;
   let navAutoHideTimer = null;
   let isPointerOverNav = false;
@@ -43,54 +42,18 @@ export function initNavbar({ withLogoDock = true, withAutoHide = true } = {}) {
     if (e.key === 'Escape') closeMenu();
   });
 
-  function computeDockedTransform() {
-    if (!logoViewport) return '';
-    const baseWidth = logoViewport.offsetWidth || Math.min(1040, window.innerWidth * 0.92);
-    const targetViewportWidth = window.innerWidth < 640 ? 126 : 150;
-    const targetScale = targetViewportWidth / baseWidth;
-    const frameInset = window.innerWidth <= 640 ? 6 : 12;
-    const dockMarginLeft = frameInset + (window.innerWidth < 640 ? 14 : 20);
-    const dockedCenterX = dockMarginLeft + baseWidth * targetScale * 0.40;
-    const dockedCenterY = frameInset + 34;
-    const dx = dockedCenterX - window.innerWidth / 2;
-    const dy = dockedCenterY - window.innerHeight / 2;
-    return `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${targetScale.toFixed(4)})`;
-  }
-
-  function dockLogoInstantly() {
-    if (!logoViewport) return;
-    isDocked = true;
-    logoViewport.style.transition = 'none';
-    logoViewport.style.transform = computeDockedTransform();
-    void logoViewport.offsetWidth;
-    logoViewport.style.transition = '';
-  }
-
-  if (withLogoDock && logoViewport) {
-    dockLogoInstantly();
-    body.classList.remove('is-nav-hidden');
+  body.classList.remove('is-nav-hidden');
+  if (!body.classList.contains('is-docked')) {
     requestAnimationFrame(() => {
       body.classList.add('is-ready', 'is-docked');
     });
+  }
 
-    const handleLogoActivate = () => {
-      if (!body.classList.contains('is-ready')) return;
-      if (isDocked) {
-        closeMenu();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
-
-    logoViewport.addEventListener('click', handleLogoActivate);
-    logoViewport.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        handleLogoActivate();
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (isDocked) dockLogoInstantly();
+  if (navBrandHome) {
+    navBrandHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
@@ -114,26 +77,25 @@ export function initNavbar({ withLogoDock = true, withAutoHide = true } = {}) {
     }, delayMs);
   }
 
-  [dockedTopbar, logoViewport].forEach((el) => {
-    if (!el) return;
-    el.addEventListener('pointerenter', () => {
+  if (dockedTopbar) {
+    dockedTopbar.addEventListener('pointerenter', () => {
       isPointerOverNav = true;
       clearNavAutoHide();
     });
-    el.addEventListener('pointerleave', () => {
+    dockedTopbar.addEventListener('pointerleave', () => {
       isPointerOverNav = false;
       const inSec2 = section2El ? section2El.getBoundingClientRect().top <= 160 : false;
       if (inSec2 && !body.classList.contains('is-nav-hidden')) {
         scheduleNavAutoHide(1800);
       }
     });
-  });
+  }
 
   let scrollRaf = null;
 
   function onNavScroll() {
     scrollRaf = null;
-    if (!isDocked || body.classList.contains('is-menu-open')) return;
+    if (body.classList.contains('is-menu-open')) return;
 
     const currentY = window.scrollY;
     const delta = currentY - lastScrollY;

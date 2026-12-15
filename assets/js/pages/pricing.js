@@ -6,7 +6,7 @@ import { initNavbar } from '../modules/navbar.js';
 import { initPixelMatrix } from '../modules/pixel-matrix.js';
 import { initEmberCursor } from '../modules/cursor.js';
 
-initNavbar({ withLogoDock: false, withAutoHide: false });
+initNavbar({ withAutoHide: false });
 const pixelEngine = initPixelMatrix();
 initEmberCursor();
 pixelEngine.prewarmAll();

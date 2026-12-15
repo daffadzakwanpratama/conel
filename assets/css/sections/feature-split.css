@@ -808,17 +808,3 @@
     letter-spacing: -0.045em;
   }
 }
-
-
-.logo-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.logo-shaded {
-  z-index: 2;
-  opacity: 1;
-}

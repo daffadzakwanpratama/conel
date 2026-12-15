@@ -10,7 +10,7 @@ import { initFeatureSplitSection } from '../modules/feature-split.js';
 import { initWhatWeBuildSection } from '../modules/what-we-build.js';
 import { initClientWorksStage } from '../modules/client-works.js';
 
-initNavbar({ withLogoDock: true, withAutoHide: true });
+initNavbar({ withAutoHide: true });
 const pixelEngine = initPixelMatrix();
 initEmberCursor();
 initHeroCursorGrid();
