@@ -29,7 +29,7 @@
   <header class="docked-topbar" id="dockedTopbar" aria-label="Main Navigation">
     <div class="nav-brand-cell">
       <a href="#top" class="nav-brand-link" id="navBrandHome" aria-label="CONEL — Home" title="CONEL — Home">
-        <img src="./assets/brand/logo/conel-logo-light.png" alt="CONEL" class="nav-brand-logo" width="107" height="26" />
+        <img src="./assets/brand/logo/conel-logo-light.png" alt="CONEL" class="nav-brand-logo" width="148" height="36" />
       </a>
     </div>
 
@@ -282,48 +282,98 @@
             </a>
           </div>
 
-          <!-- Bottom Ecosystem / Capabilities Ticker (matching Clients strip in reference) -->
+          <!-- Bottom Clients & Partners Continuous Scrolling Marquee -->
           <div class="fs-ecosystem">
             <div class="fs-eco-bar">
-              <span class="fs-eco-label">ECOSYSTEM</span>
-              <div class="fs-eco-controls">
-                <button type="button" class="fs-eco-btn" id="ecoPrevBtn" aria-label="Previous item">←</button>
-                <button type="button" class="fs-eco-btn" id="ecoNextBtn" aria-label="Next item">→</button>
-              </div>
+              <span class="fs-eco-label">CLIENTS &amp; PARTNERS</span>
+              <span class="works-dummy-badge">SAMPLE / DUMMY</span>
             </div>
 
-            <div class="fs-eco-viewport">
+            <div class="fs-eco-viewport" id="ecoViewport">
               <div class="fs-eco-track" id="ecoTrack">
+                <!-- 01: Nusantara Law -->
                 <div class="fs-eco-card">
-                  <span class="fs-eco-mark">01</span>
-                  <span class="fs-eco-name">CONEL WORKSPACE</span>
-                  <span class="fs-eco-tag">PRIVATE AI SUITE</span>
+                  <svg class="fs-client-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="2" y="22" width="24" height="3" fill="#0E0E10" />
+                    <rect x="5" y="9" width="3.5" height="11" fill="#0E0E10" />
+                    <rect x="12.25" y="9" width="3.5" height="11" fill="#F04E23" />
+                    <rect x="19.5" y="9" width="3.5" height="11" fill="#0E0E10" />
+                    <polygon points="14,3 25,7.5 3,7.5" fill="#0E0E10" />
+                  </svg>
+                  <div class="fs-client-info">
+                    <span class="fs-eco-name">Nusantara Law</span>
+                    <span class="fs-eco-tag">LEGAL · JAKARTA</span>
+                  </div>
                 </div>
+
+                <!-- 02: Mandala Logistics -->
                 <div class="fs-eco-card">
-                  <span class="fs-eco-mark">02</span>
-                  <span class="fs-eco-name">CONEL LEARN</span>
-                  <span class="fs-eco-tag">ADAPTIVE TUTOR</span>
+                  <svg class="fs-client-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <polygon points="3,19 14,13 25,19 14,25" fill="#A1A1AA" />
+                    <polygon points="3,14 14,8 25,14 14,20" fill="#0E0E10" />
+                    <polygon points="8,8.5 14,5 20,8.5 14,12" fill="#F04E23" />
+                  </svg>
+                  <div class="fs-client-info">
+                    <span class="fs-eco-name">Mandala Logistics</span>
+                    <span class="fs-eco-tag">SUPPLY CHAIN</span>
+                  </div>
                 </div>
+
+                <!-- 03: Karya Medika -->
                 <div class="fs-eco-card">
-                  <span class="fs-eco-mark">03</span>
-                  <span class="fs-eco-name">CONEL FLOW</span>
-                  <span class="fs-eco-tag">AUTOMATION</span>
+                  <svg class="fs-client-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="11" y="3" width="6" height="22" fill="#0E0E10" />
+                    <rect x="3" y="11" width="22" height="6" fill="#0E0E10" />
+                    <rect x="11" y="11" width="6" height="6" fill="#F04E23" />
+                  </svg>
+                  <div class="fs-client-info">
+                    <span class="fs-eco-name">Karya Medika</span>
+                    <span class="fs-eco-tag">HEALTHCARE</span>
+                  </div>
                 </div>
+
+                <!-- 04: Artha Fintech -->
                 <div class="fs-eco-card">
-                  <span class="fs-eco-mark">04</span>
-                  <span class="fs-eco-name">SOVEREIGN API</span>
-                  <span class="fs-eco-tag">SELF-HOSTED ID</span>
+                  <svg class="fs-client-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="3" y="17" width="5" height="8" fill="#A1A1AA" />
+                    <rect x="11.5" y="11" width="5" height="14" fill="#0E0E10" />
+                    <rect x="20" y="4" width="5" height="21" fill="#F04E23" />
+                  </svg>
+                  <div class="fs-client-info">
+                    <span class="fs-eco-name">Artha Fintech</span>
+                    <span class="fs-eco-tag">FINANCIAL TECH</span>
+                  </div>
                 </div>
+
+                <!-- 05: Sinar Energi -->
                 <div class="fs-eco-card">
-                  <span class="fs-eco-mark">05</span>
-                  <span class="fs-eco-name">PARTNER APPS</span>
-                  <span class="fs-eco-tag">CO-BUILDING</span>
+                  <svg class="fs-client-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <polygon points="14,2 26,14 14,26 2,14" stroke="#0E0E10" stroke-width="2.2" />
+                    <polygon points="14,8 20,14 14,20 8,14" fill="#F04E23" />
+                  </svg>
+                  <div class="fs-client-info">
+                    <span class="fs-eco-name">Sinar Energi</span>
+                    <span class="fs-eco-tag">ENERGY · INFRA</span>
+                  </div>
+                </div>
+
+                <!-- 06: Cakra Retail -->
+                <div class="fs-eco-card">
+                  <svg class="fs-client-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <circle cx="14" cy="14" r="10" stroke="#0E0E10" stroke-width="2.4" />
+                    <rect x="10.5" y="10.5" width="7" height="7" fill="#0E0E10" />
+                    <rect x="19" y="5" width="4.5" height="4.5" fill="#F04E23" />
+                  </svg>
+                  <div class="fs-client-info">
+                    <span class="fs-eco-name">Cakra Retail</span>
+                    <span class="fs-eco-tag">ENTERPRISE RETAIL</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="fs-eco-foot">
-              RUNS NATIVELY ON SOVEREIGN INFRASTRUCTURE IN INDONESIA — BUILT FOR PRIVACY-FIRST TEAMS.
+              SAMPLE CLIENT LOGOS FOR PREVIEW — BUILT FOR PRIVACY-FIRST TEAMS IN INDONESIA.
             </div>
           </div>
         </div>
@@ -618,7 +668,6 @@
               </p>
               <span class="works-count">
                 <span class="works-dummy-badge">SAMPLE / DUMMY DATA</span>
-                HOVER ANY CARD TO PAUSE
               </span>
             </div>
           </div>
@@ -754,51 +803,6 @@
           <span class="closing-btn-div" aria-hidden="true"></span>
           <span class="closing-btn-arrow" aria-hidden="true">→</span>
         </a>
-
-        <!-- Centered Minimal Architectural Perspective Blueprint (CONEL 3-Square Monument) -->
-        <div class="closing-monument" aria-hidden="true">
-          <svg class="closing-monument-svg" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Subtle perspective drafting floor grid -->
-            <line x1="18" y1="208" x2="402" y2="208" stroke="#141413" stroke-opacity="0.22" stroke-width="1" />
-            <line x1="56" y1="188" x2="364" y2="188" stroke="#141413" stroke-opacity="0.16" stroke-width="1" />
-            <line x1="92" y1="172" x2="328" y2="172" stroke="#141413" stroke-opacity="0.13" stroke-width="1" />
-            <line x1="126" y1="158" x2="294" y2="158" stroke="#141413" stroke-opacity="0.11" stroke-width="1" />
-
-            <!-- Perspective rays converging toward the monument -->
-            <line x1="36" y1="208" x2="156" y2="146" stroke="#141413" stroke-opacity="0.18" stroke-width="1" />
-            <line x1="104" y1="208" x2="178" y2="146" stroke="#141413" stroke-opacity="0.16" stroke-width="1" />
-            <line x1="168" y1="208" x2="196" y2="146" stroke="#141413" stroke-opacity="0.14" stroke-width="1" />
-            <line x1="252" y1="208" x2="224" y2="146" stroke="#141413" stroke-opacity="0.14" stroke-width="1" />
-            <line x1="316" y1="208" x2="242" y2="146" stroke="#141413" stroke-opacity="0.16" stroke-width="1" />
-            <line x1="384" y1="208" x2="264" y2="146" stroke="#141413" stroke-opacity="0.18" stroke-width="1" />
-
-            <!-- Architectural plinth & stepped stairs -->
-            <polygon points="154,208 182,146 238,146 266,208" fill="#ffffff" stroke="#141413" stroke-opacity="0.45"
-              stroke-width="1.1" />
-            <line x1="162" y1="192" x2="258" y2="192" stroke="#141413" stroke-opacity="0.24" stroke-width="1" />
-            <line x1="169" y1="176" x2="251" y2="176" stroke="#141413" stroke-opacity="0.24" stroke-width="1" />
-            <line x1="176" y1="161" x2="244" y2="161" stroke="#141413" stroke-opacity="0.24" stroke-width="1" />
-
-            <!-- Structural architectural frame behind CONEL mark -->
-            <rect x="134" y="64" width="152" height="82" stroke="#141413" stroke-opacity="0.24" stroke-width="1"
-              stroke-dasharray="3 4" />
-            <line x1="210" y1="24" x2="210" y2="150" stroke="#141413" stroke-opacity="0.14" stroke-width="1"
-              stroke-dasharray="2 4" />
-            <line x1="112" y1="104" x2="308" y2="104" stroke="#141413" stroke-opacity="0.14" stroke-width="1"
-              stroke-dasharray="2 4" />
-
-            <!-- CONEL 3 Stepped Evolution Squares (Hero Emblem) -->
-            <rect x="156" y="102" width="38" height="38" fill="#A1A1AA" stroke="#141413" stroke-opacity="0.25"
-              stroke-width="1" />
-            <rect x="191" y="67" width="38" height="38" fill="#63636C" stroke="#141413" stroke-opacity="0.28"
-              stroke-width="1" />
-            <rect x="226" y="32" width="38" height="38" fill="#F04E23" />
-
-            <!-- Precision registration ticks -->
-            <line x1="264" y1="32" x2="278" y2="32" stroke="#F04E23" stroke-opacity="0.55" stroke-width="1" />
-            <line x1="264" y1="70" x2="278" y2="70" stroke="#141413" stroke-opacity="0.28" stroke-width="1" />
-          </svg>
-        </div>
       </div>
     </section>
 
