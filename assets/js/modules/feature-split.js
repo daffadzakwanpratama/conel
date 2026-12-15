@@ -5,9 +5,8 @@
 export function initFeatureSplitSection() {
     const splitBody = document.getElementById('featureSplitBody');
     const statementEl = document.getElementById('fsScrollStatement');
+    const ecoViewport = document.getElementById('ecoViewport');
     const ecoTrack = document.getElementById('ecoTrack');
-    const ecoPrevBtn = document.getElementById('ecoPrevBtn');
-    const ecoNextBtn = document.getElementById('ecoNextBtn');
 
     if (!splitBody || !statementEl) return;
 
@@ -269,30 +268,33 @@ export function initFeatureSplitSection() {
       }
     }
 
-    // 3. Ecosystem strip arrow stepping
-    if (ecoTrack && ecoPrevBtn && ecoNextBtn) {
-      let ecoIndex = 0;
-      const cards = ecoTrack.querySelectorAll('.fs-eco-card');
+    // 3. Seamless infinite client logo marquee with off-screen pause
+    if (ecoTrack && !ecoTrack.dataset.cloned) {
+      const originals = Array.from(ecoTrack.children);
+      originals.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        ecoTrack.appendChild(clone);
+      });
+      ecoTrack.dataset.cloned = '1';
+    }
 
-      function applyEcoStep() {
-        const visibleCount = window.innerWidth <= 960 ? 2 : 3;
-        const maxIndex = Math.max(0, cards.length - visibleCount);
-        ecoIndex = Math.max(0, Math.min(maxIndex, ecoIndex));
-        const stepPct = (100 / visibleCount) * ecoIndex;
-        ecoTrack.style.transform = `translate3d(-${stepPct.toFixed(3)}%, 0, 0)`;
+    if (ecoViewport) {
+      let isMarqueeVisible = true;
+      const syncMarqueePause = () => {
+        ecoViewport.classList.toggle('is-paused', document.hidden || !isMarqueeVisible);
+      };
+      if ('IntersectionObserver' in window) {
+        const mqObserver = new IntersectionObserver(
+          (entries) => {
+            isMarqueeVisible = entries[0]?.isIntersecting ?? true;
+            syncMarqueePause();
+          },
+          { rootMargin: '80px 0px' }
+        );
+        mqObserver.observe(ecoViewport);
       }
-
-      ecoPrevBtn.addEventListener('click', () => {
-        ecoIndex -= 1;
-        applyEcoStep();
-      });
-
-      ecoNextBtn.addEventListener('click', () => {
-        ecoIndex += 1;
-        applyEcoStep();
-      });
-
-      window.addEventListener('resize', applyEcoStep);
+      document.addEventListener('visibilitychange', syncMarqueePause);
     }
   }
 
