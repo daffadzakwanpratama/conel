@@ -39,10 +39,6 @@
   transition: background-color 0.55s ease;
 }
 
-body.is-dark-section:not(.is-menu-open) .docked-topbar::before {
-  background: #0d0d0d;
-}
-
 body.is-docked .docked-topbar {
   opacity: 1;
   transform: translateY(0);
@@ -93,7 +89,7 @@ body.is-docked.is-nav-hidden .logo-flight-layer {
   height: 8px;
   background: #f04e23;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 100;
   opacity: 0;
   transform: translate3d(-100px, -100px, 0) scale(0.4);
   transition: opacity 0.14s ease;
@@ -188,7 +184,7 @@ body.is-docked.is-nav-hidden .logo-flight-layer {
   border-top: none;
   display: none;
   flex-direction: column;
-  z-index: 55;
+  z-index: 60;
 }
 
 .nav-cell-group:hover .nav-dropdown,
@@ -379,9 +375,4 @@ body.is-menu-open .trigger-close {
 
 body.is-docked .logo-viewport {
   cursor: pointer;
-}
-
-body.is-docked .logo-wireframe {
-  opacity: 0 !important;
-  transition: opacity 0.45s ease;
 }

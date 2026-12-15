@@ -60,7 +60,7 @@
   color: #141413;
   text-transform: uppercase;
   opacity: 0;
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
 }
 
 @media (max-width: 768px) {
@@ -88,7 +88,7 @@
   transform: translate3d(0, 22px, 0) scale(0.975);
   filter: blur(10px);
   pointer-events: none;
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
 }
 
 .works-header {
@@ -145,15 +145,6 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   color: #8a8981;
-}
-
-.works-dummy-badge {
-  padding: 2px 7px;
-  border: 1px solid rgba(240, 78, 35, 0.4);
-  background: rgba(240, 78, 35, 0.06);
-  color: #f04e23;
-  font-size: 8.5px;
-  letter-spacing: 0.1em;
 }
 
 /* Floating Cards Horizontal Glide (Left -> Right seamless loop) */
@@ -233,14 +224,6 @@
   align-items: center;
   gap: 5px;
   color: #15803d;
-}
-
-.wp-led {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #16a34a;
-  display: inline-block;
 }
 
 /* Dummy Product Thumbnail Preview */
@@ -485,13 +468,6 @@
   font-size: 9px;
   letter-spacing: 0.1em;
   color: #63636c;
-}
-
-.works-disc-sq {
-  width: 6px;
-  height: 6px;
-  background: #f04e23;
-  flex-shrink: 0;
 }
 
 @media (max-width: 960px) {
