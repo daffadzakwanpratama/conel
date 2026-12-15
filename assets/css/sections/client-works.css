@@ -7,7 +7,7 @@
   z-index: 2;
   width: 100%;
   margin-top: -100vh;
-  height: 700vh;
+  height: 460vh;
   background: transparent;
 }
 
@@ -65,7 +65,7 @@
 
 @media (max-width: 768px) {
   .arch-runway {
-    height: 560vh;
+    height: 400vh;
   }
 }
 
@@ -169,11 +169,6 @@
   will-change: transform;
 }
 
-.works-marquee-viewport:hover .works-marquee-track,
-.works-marquee-viewport:active .works-marquee-track {
-  animation-play-state: paused;
-}
-
 @keyframes worksGlideLTR {
   0%   { transform: translate3d(-50%, 0, 0); }
   100% { transform: translate3d(0%, 0, 0); }
@@ -191,18 +186,6 @@
   box-shadow:
     0 10px 26px rgba(14, 14, 16, 0.055),
     0 2px 6px rgba(14, 14, 16, 0.03);
-  transition:
-    transform 0.42s var(--ease-expo),
-    box-shadow 0.42s var(--ease-expo),
-    border-color 0.25s ease;
-}
-
-.wf-card:hover {
-  transform: translate3d(0, -8px, 0);
-  border-color: rgba(240, 78, 35, 0.48);
-  box-shadow:
-    0 20px 40px rgba(14, 14, 16, 0.095),
-    0 4px 12px rgba(240, 78, 35, 0.08);
 }
 
 .wf-card-top {

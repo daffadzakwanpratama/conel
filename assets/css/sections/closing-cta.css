@@ -6,7 +6,7 @@
   position: relative;
   z-index: 10;
   width: 100%;
-  padding: clamp(72px, 11vh, 128px) clamp(20px, 4vw, 48px) clamp(48px, 7vh, 80px);
+  padding: clamp(72px, 11vh, 128px) clamp(20px, 4vw, 48px) clamp(72px, 10vh, 116px);
   background: #ffffff;
   background-image:
     linear-gradient(to right, var(--grid-line-subtle) 1px, transparent 1px),
@@ -120,17 +120,4 @@
 
 .closing-cta-btn:hover .closing-btn-arrow {
   transform: translateX(3px);
-}
-
-.closing-monument {
-  margin-top: clamp(36px, 5vh, 56px);
-  width: min(420px, 92%);
-  display: flex;
-  justify-content: center;
-}
-
-.closing-monument-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
 }

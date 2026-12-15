@@ -662,7 +662,7 @@
   transform: translateX(2px);
 }
 
-/* Bottom Ecosystem Strip (matching Clients strip in reference) */
+/* Bottom Clients & Partners Scrolling Marquee */
 .fs-ecosystem {
   border-top: 1px solid rgba(14, 14, 16, 0.14);
   background: rgba(255, 255, 255, 0.85);
@@ -672,8 +672,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 34px;
-  padding-left: 16px;
+  height: 36px;
+  padding: 0 14px 0 16px;
   border-bottom: 1px solid rgba(14, 14, 16, 0.14);
 }
 
@@ -685,49 +685,37 @@
   color: #63636c;
 }
 
-.fs-eco-controls {
-  display: flex;
-  height: 100%;
-}
-
-.fs-eco-btn {
-  width: 34px;
-  height: 100%;
-  border: none;
-  border-left: 1px solid rgba(14, 14, 16, 0.14);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: #4f4e48;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.fs-eco-btn:hover {
-  background: #0e0e10;
-  color: #ffffff;
-}
-
 .fs-eco-viewport {
   overflow: hidden;
   border-bottom: 1px solid rgba(14, 14, 16, 0.14);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
 .fs-eco-track {
   display: flex;
-  transition: transform 0.55s var(--ease-expo);
+  width: max-content;
   will-change: transform;
+  animation: fsClientMarquee 26s linear infinite;
+}
+
+.fs-eco-viewport.is-paused .fs-eco-track {
+  animation-play-state: paused;
+}
+
+@keyframes fsClientMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
 }
 
 .fs-eco-card {
-  flex: 0 0 33.3333%;
-  min-width: 150px;
-  padding: 16px 16px;
+  flex: 0 0 auto;
+  min-width: 204px;
+  padding: 16px 20px;
   border-right: 1px solid rgba(14, 14, 16, 0.12);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  align-items: center;
+  gap: 12px;
   transition: background-color 0.2s ease;
 }
 
@@ -735,26 +723,33 @@
   background: rgba(14, 14, 16, 0.03);
 }
 
-.fs-eco-mark {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 500;
-  color: #f04e23;
+.fs-client-logo {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.fs-client-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .fs-eco-name {
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #0e0e10;
+  white-space: nowrap;
 }
 
 .fs-eco-tag {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.5px;
   letter-spacing: 0.08em;
   color: #8a8a93;
+  white-space: nowrap;
 }
 
 .fs-eco-foot {
@@ -789,7 +784,8 @@
   }
 
   .fs-eco-card {
-    flex: 0 0 50%;
+    min-width: 184px;
+    padding: 14px 16px;
   }
 }
 

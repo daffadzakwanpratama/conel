@@ -74,7 +74,7 @@ body.is-docked.is-nav-hidden .docked-topbar {
 
 .nav-brand-logo {
   display: block;
-  height: 26px;
+  height: 36px;
   width: auto;
   object-fit: contain;
   user-select: none;
@@ -369,6 +369,6 @@ body.is-menu-open .trigger-close {
   }
 
   .nav-brand-logo {
-    height: 22px;
+    height: 28px;
   }
 }
