@@ -152,6 +152,11 @@ body.is-docked.is-nav-hidden .docked-topbar {
     border-color 0.55s ease;
 }
 
+.nav-cell[aria-disabled="true"],
+.nav-dropdown-item[aria-disabled="true"] {
+  cursor: default;
+}
+
 .nav-cell:hover,
 .nav-cell-group:hover > .nav-cell {
   color: #ffffff;
