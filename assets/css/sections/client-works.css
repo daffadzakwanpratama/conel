@@ -14,12 +14,12 @@
 .arch-sticky {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100svh;
   width: 100%;
   display: grid;
   place-items: center;
   overflow: hidden;
-  padding: 24px 0;
+  padding: clamp(14px, 2.6vh, 28px) 0;
 }
 
 .arch-cross {
@@ -96,7 +96,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 28px;
-  padding: 0 clamp(24px, 4vw, 56px) clamp(14px, 2vh, 22px);
+  padding: 0 clamp(24px, 4vw, 56px) clamp(10px, 1.8vh, 22px);
   border-bottom: none;
   will-change: opacity, transform;
 }
@@ -152,7 +152,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: clamp(24px, 3.6vh, 38px) 0 clamp(28px, 4vh, 42px);
+  padding: clamp(14px, 2.6vh, 36px) 0 clamp(16px, 3vh, 40px);
   background: transparent;
   mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
@@ -175,14 +175,14 @@
 }
 
 .wf-card {
-  flex: 0 0 436px;
+  flex: 0 0 clamp(350px, 30vw, 436px);
   background: #ffffff;
   border: 1px solid rgba(14, 14, 16, 0.12);
   border-radius: 12px;
-  padding: 20px;
+  padding: clamp(14px, 2.2vh, 20px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(10px, 1.8vh, 16px);
   box-shadow:
     0 10px 26px rgba(14, 14, 16, 0.055),
     0 2px 6px rgba(14, 14, 16, 0.03);
@@ -217,7 +217,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  height: 204px;
+  height: clamp(138px, 22vh, 204px);
 }
 
 .wf-thumb-bar {

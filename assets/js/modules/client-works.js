@@ -34,19 +34,19 @@ export function initClientWorksStage() {
     const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
     const p = clamp01(-rect.top / maxScroll);
 
-    // PHASE 1 (0.00 -> 0.34): Statement 1 uncovered behind Section 2, then fades (0.24 -> 0.34)
+    // PHASE 1 (0.00 -> 0.30): Statement 1 uncovered behind Section 2, then fades (0.20 -> 0.30)
     if (stmt1) {
-      const s1Out = range01(p, 0.24, 0.34);
+      const s1Out = range01(p, 0.20, 0.30);
       const op1 = Math.max(0, 1 - s1Out);
       stmt1.style.opacity = op1.toFixed(3);
       stmt1.style.transform = `translate3d(0, ${(-s1Out * 12).toFixed(1)}px, 0)`;
       stmt1.style.filter = `blur(${(s1Out * 9).toFixed(1)}px)`;
     }
 
-    // PHASE 2 (0.38 -> 0.68): Statement 2 fades in (0.38 -> 0.48), holds, then blurs away (0.56 -> 0.68)
+    // PHASE 2 (0.32 -> 0.58): Statement 2 fades in (0.32 -> 0.42), holds, then blurs away (0.48 -> 0.58)
     if (stmt2) {
-      const s2In = easeOut(range01(p, 0.38, 0.48));
-      const s2Out = range01(p, 0.56, 0.68);
+      const s2In = easeOut(range01(p, 0.32, 0.42));
+      const s2Out = range01(p, 0.48, 0.58);
       const op2 = Math.max(0, s2In * (1 - s2Out));
       const y2 = (1 - s2In) * 14 - s2Out * 12;
       const scale2 = 1 - s2Out * 0.04;
@@ -56,26 +56,48 @@ export function initClientWorksStage() {
       stmt2.style.filter = `blur(${blur2.toFixed(1)}px)`;
     }
 
-    // PHASE 3 (0.66 -> 0.93): Floating Client Cards emerge and release cleanly into the next section
+    // PHASE 3 (0.58 -> 0.78 reveal, 0.78 -> 1.00 comfortable reading hold before releasing)
     if (worksWrap) {
-      const wrapT = easeOut(range01(p, 0.66, 0.84));
+      const wrapT = easeOut(range01(p, 0.58, 0.72));
       worksWrap.style.opacity = wrapT.toFixed(3);
       worksWrap.style.transform = `translate3d(0, ${((1 - wrapT) * 26).toFixed(1)}px, 0) scale(${(0.968 + wrapT * 0.032).toFixed(4)})`;
       worksWrap.style.filter = `blur(${((1 - wrapT) * 10).toFixed(1)}px)`;
       worksWrap.style.pointerEvents = wrapT > 0.65 ? 'auto' : 'none';
 
       if (worksHeader) {
-        const hT = easeOut(range01(p, 0.68, 0.86));
+        const hT = easeOut(range01(p, 0.60, 0.74));
         worksHeader.style.opacity = hT.toFixed(3);
         worksHeader.style.transform = `translate3d(0, ${((1 - hT) * 16).toFixed(1)}px, 0)`;
       }
 
       if (worksMarquee) {
-        const mT = easeOut(range01(p, 0.74, 0.93));
+        const mT = easeOut(range01(p, 0.64, 0.78));
         worksMarquee.style.opacity = mT.toFixed(3);
         worksMarquee.style.transform = `translate3d(0, ${((1 - mT) * 24).toFixed(1)}px, 0)`;
       }
     }
+  }
+
+  function scrollToClientWorks(behavior = 'smooth') {
+    const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
+    const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
+    const targetY = Math.round(runwayTop + maxScroll * 0.80);
+    window.scrollTo({ top: targetY, behavior });
+  }
+
+  // Ensure #architecture links land directly on the revealed Client Works stage (not behind Section 2)
+  document.querySelectorAll('a[href="#architecture"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (history.replaceState) {
+        history.replaceState(null, '', '#architecture');
+      }
+      scrollToClientWorks('smooth');
+    });
+  });
+
+  if (window.location.hash === '#architecture') {
+    requestAnimationFrame(() => scrollToClientWorks('auto'));
   }
 
   function onArchScroll() {

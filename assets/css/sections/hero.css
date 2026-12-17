@@ -8,13 +8,13 @@
 
 .hero-editorial {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100svh - var(--frame-inset) * 2);
   width: 100%;
-  padding: clamp(144px, 22vh, 232px) clamp(20px, 4vw, 56px) 72px;
+  padding: calc(var(--nav-offset) + clamp(24px, 4vh, 52px)) clamp(20px, 4vw, 56px) clamp(36px, 5.5vh, 68px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   overflow: hidden;
 }
 
