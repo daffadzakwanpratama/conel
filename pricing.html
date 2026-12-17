@@ -95,14 +95,70 @@
     </button>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Compact Architectural Mobile Navigation Drawer (<= 900px) -->
   <nav class="nav-mobile-drawer" id="mobileNavDrawer" aria-hidden="true" aria-label="Mobile Navigation">
-    <a href="index.html" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">HOME</span></a>
-    <a class="nav-dropdown-item" aria-disabled="true" data-pixel-cell><span class="nav-dropdown-label">PRODUCTS</span></a>
-    <a href="pricing.html" class="nav-dropdown-item" data-pixel-cell><span class="nav-dropdown-label">PRICING</span></a>
-    <a class="nav-dropdown-item" aria-disabled="true" data-pixel-cell><span class="nav-dropdown-label">PARTNERS</span></a>
+    <a href="index.html" class="nav-dropdown-item" data-pixel-cell>
+      <span class="nav-dropdown-label">HOME</span>
+    </a>
+
+    <div class="nav-mobile-acc">
+      <button type="button" class="nav-dropdown-item nav-mobile-acc-btn" aria-expanded="false" data-mobile-acc data-pixel-cell>
+        <span class="nav-dropdown-label">PRODUCTS</span>
+        <span class="nav-mobile-acc-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="nav-mobile-acc-panel">
+        <div class="nav-mobile-acc-inner">
+          <a class="nav-dropdown-item nav-mobile-subitem" aria-disabled="true" data-pixel-cell>
+            <span class="nav-dropdown-label"><span class="nav-sub-idx">01</span> CONEL WORKSPACE</span>
+            <span class="nav-soon-tag">SOON</span>
+          </a>
+          <a class="nav-dropdown-item nav-mobile-subitem" aria-disabled="true" data-pixel-cell>
+            <span class="nav-dropdown-label"><span class="nav-sub-idx">02</span> CONEL LEARN</span>
+            <span class="nav-soon-tag">SOON</span>
+          </a>
+          <a class="nav-dropdown-item nav-mobile-subitem" aria-disabled="true" data-pixel-cell>
+            <span class="nav-dropdown-label"><span class="nav-sub-idx">03</span> CONEL FLOW</span>
+            <span class="nav-soon-tag">SOON</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <a href="pricing.html" class="nav-dropdown-item is-current-page" aria-current="page" data-pixel-cell>
+      <span class="nav-dropdown-label">PRICING</span>
+    </a>
+
+    <a class="nav-dropdown-item" aria-disabled="true" data-pixel-cell>
+      <span class="nav-dropdown-label">PARTNERS</span>
+      <span class="nav-soon-tag">SOON</span>
+    </a>
+
+    <div class="nav-mobile-acc">
+      <button type="button" class="nav-dropdown-item nav-mobile-acc-btn" aria-expanded="false" data-mobile-acc data-pixel-cell>
+        <span class="nav-dropdown-label">EXPLORE</span>
+        <span class="nav-mobile-acc-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="nav-mobile-acc-panel">
+        <div class="nav-mobile-acc-inner">
+          <a class="nav-dropdown-item nav-mobile-subitem" aria-disabled="true" data-pixel-cell>
+            <span class="nav-dropdown-label"><span class="nav-sub-idx">01</span> VISION</span>
+            <span class="nav-soon-tag">SOON</span>
+          </a>
+          <a class="nav-dropdown-item nav-mobile-subitem" aria-disabled="true" data-pixel-cell>
+            <span class="nav-dropdown-label"><span class="nav-sub-idx">02</span> PARTNERS</span>
+            <span class="nav-soon-tag">SOON</span>
+          </a>
+          <a class="nav-dropdown-item nav-mobile-subitem" aria-disabled="true" data-pixel-cell>
+            <span class="nav-dropdown-label"><span class="nav-sub-idx">03</span> CONTACT</span>
+            <span class="nav-soon-tag">SOON</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <a class="nav-dropdown-item nav-dropdown-accent" aria-disabled="true" data-pixel-cell="accent">
       <span class="nav-dropdown-label">CONTACT US →</span>
+      <span class="nav-soon-tag nav-soon-tag-accent">SOON</span>
     </a>
   </nav>
 

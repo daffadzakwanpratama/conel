@@ -50,10 +50,10 @@ export function initPageTransitions({ durationMs = 190 } = {}) {
 
     e.preventDefault();
     isLeaving = true;
-    document.body.classList.remove('is-menu-open');
     document.body.classList.add('is-page-leaving');
 
     window.setTimeout(() => {
+      document.body.classList.remove('is-menu-open');
       window.location.href = destUrl.href;
     }, durationMs);
   });
