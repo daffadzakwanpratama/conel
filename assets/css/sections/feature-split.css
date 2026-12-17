@@ -795,7 +795,8 @@
   }
 
   .hero-editorial {
-    padding-top: clamp(118px, 22vh, 172px);
+    padding-top: calc(var(--nav-offset) + 12px);
+    padding-bottom: clamp(76px, 13vh, 120px);
   }
 
   .hero-monumental {

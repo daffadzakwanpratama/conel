@@ -65,7 +65,8 @@
 
 @media (max-width: 768px) {
   .arch-runway {
-    height: 400vh;
+    margin-top: -72vh;
+    height: 310vh;
   }
 }
 
