@@ -3,9 +3,14 @@
    ========================================================================== */
 
 export function initPixelMatrix() {
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    return { prewarmAll() {} };
+  }
+
   const TILE_SIZE = 11;
   const STAGGER_MS = 270;
   const TILE_FADE_MS = 145;
+  const MOBILE_BP = 900;
 
   const cells = Array.from(document.querySelectorAll('[data-pixel-cell]'));
   const instances = [];
@@ -162,7 +167,9 @@ export function initPixelMatrix() {
 
     const parentGroup = el.closest('.nav-cell-group');
     const hoverTarget = parentGroup && el.classList.contains('nav-cell') ? parentGroup : el;
-    hoverTarget.addEventListener('pointerenter', () => {
+
+    hoverTarget.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || window.innerWidth <= MOBILE_BP) return;
       setHover(true);
       if (parentGroup && el.classList.contains('nav-cell')) {
         requestAnimationFrame(() => {
@@ -174,7 +181,12 @@ export function initPixelMatrix() {
         });
       }
     });
-    hoverTarget.addEventListener('pointerleave', () => setHover(false));
+
+    hoverTarget.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      setHover(false);
+    });
+
     el.addEventListener('click', () => el.blur());
 
     instances.push({ el, prebuild });

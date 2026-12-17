@@ -188,3 +188,27 @@ body.is-docked .hero-cta-group {
   color: #ffffff;
   border-color: #1a1a18;
 }
+
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .hero-cta-primary:hover {
+    color: #f04e23;
+    background: rgba(240, 78, 35, 0.06);
+  }
+
+  .hero-cta-secondary:hover {
+    color: #4f4e48;
+    background: rgba(23, 23, 21, 0.04);
+  }
+
+  .hero-cta-primary:active {
+    background: #f04e23;
+    border-color: #f04e23;
+    color: #ffffff;
+  }
+
+  .hero-cta-secondary:active {
+    background: #1a1a18;
+    border-color: #1a1a18;
+    color: #ffffff;
+  }
+}

@@ -279,6 +279,30 @@ body.page-pricing .scroll-canvas {
   color: #ffffff;
 }
 
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .pr-cta:hover {
+    color: #141413;
+    background: rgba(23, 23, 21, 0.04);
+  }
+
+  .pr-cta.is-ember:hover {
+    color: #f04e23;
+    background: rgba(240, 78, 35, 0.06);
+  }
+
+  .pr-cta:active {
+    background: #1a1a18;
+    border-color: #1a1a18;
+    color: #ffffff;
+  }
+
+  .pr-cta.is-ember:active {
+    background: #f04e23;
+    border-color: #f04e23;
+    color: #ffffff;
+  }
+}
+
 .nav-cell.is-current-page:hover {
   color: #ffffff;
 }
