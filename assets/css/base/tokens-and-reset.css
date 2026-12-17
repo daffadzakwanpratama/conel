@@ -28,6 +28,16 @@ html {
   scroll-padding-top: calc(var(--nav-offset) + 8px);
 }
 
+::selection {
+  background: #f04e23;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: #f04e23;
+  color: #ffffff;
+}
+
 html,
 body {
   min-height: 100%;
