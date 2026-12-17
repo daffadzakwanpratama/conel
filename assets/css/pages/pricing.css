@@ -12,6 +12,13 @@ body.page-pricing .scroll-canvas {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
+  animation: conelPageEnter 0.42s var(--ease-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-pricing .scroll-canvas {
+    animation: none;
+  }
 }
 
 .nav-cell.is-current-page {
@@ -463,6 +470,46 @@ body.page-pricing .scroll-canvas {
   font-size: 14px;
   line-height: 1.6;
   color: #5c5b55;
+}
+
+@media (max-height: 780px) and (min-width: 961px) {
+  .pricing-hero {
+    padding: calc(var(--nav-offset) + 28px) clamp(20px, 3.5vw, 48px) 28px;
+  }
+
+  .pricing-title {
+    font-size: clamp(32px, 4.2vw, 54px);
+  }
+
+  .pricing-sub {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .pr-card {
+    padding: 22px 28px;
+  }
+
+  .pr-name {
+    margin: 14px 0 4px;
+  }
+
+  .pr-price-row {
+    margin: 16px 0 4px;
+  }
+
+  .pr-billing-note {
+    margin-bottom: 16px;
+  }
+
+  .pr-cta {
+    margin-bottom: 18px;
+    padding: 11px 14px;
+  }
+
+  .pr-features {
+    gap: 8px;
+  }
 }
 
 @media (max-width: 960px) {

@@ -8,6 +8,8 @@
   --grid-line-subtle: rgba(23, 23, 21, 0.04);
   --frame-inset: 12px;
   --frame-border: rgba(23, 23, 21, 0.14);
+  --nav-height: 68px;
+  --nav-offset: calc(var(--nav-height) + var(--frame-inset));
 
   --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -20,6 +22,10 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-offset) + 8px);
 }
 
 html,
@@ -77,6 +83,51 @@ body.is-docked .scroll-canvas {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   pointer-events: auto;
+}
+
+/* Smooth cross-page navigation transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+  animation-timing-function: var(--ease-expo);
+}
+
+body.is-page-leaving .scroll-canvas,
+body.page-pricing.is-page-leaving .scroll-canvas {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s var(--ease-expo);
+}
+
+@keyframes conelPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+
+  body.is-page-leaving .scroll-canvas,
+  body.page-pricing.is-page-leaving .scroll-canvas {
+    transition: none;
+    transform: none;
+  }
 }
 
 /* Shared status & sample-data micro-badges */

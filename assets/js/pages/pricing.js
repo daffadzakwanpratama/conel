@@ -3,10 +3,12 @@
    ========================================================================== */
 
 import { initNavbar } from '../modules/navbar.js';
+import { initPageTransitions } from '../modules/page-transition.js';
 import { initPixelMatrix } from '../modules/pixel-matrix.js';
 import { initEmberCursor } from '../modules/cursor.js';
 
 initNavbar({ withAutoHide: false });
+initPageTransitions();
 const pixelEngine = initPixelMatrix();
 initEmberCursor();
 pixelEngine.prewarmAll();
