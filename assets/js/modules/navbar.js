@@ -8,7 +8,7 @@ export function initNavbar({ withAutoHide = true } = {}) {
   const navBrandHome = document.getElementById('navBrandHome');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-  const heroHeadline = document.querySelector('.hero-monumental');
+  const heroHeadline = document.querySelector('.hero-monumental, .pricing-title');
   const section2El = document.getElementById('products');
 
   let lastScrollY = window.scrollY;
@@ -66,11 +66,15 @@ export function initNavbar({ withAutoHide = true } = {}) {
     }
   }
 
+  function isInLowerSections() {
+    if (section2El) return section2El.getBoundingClientRect().top <= 160;
+    return window.scrollY > 220;
+  }
+
   function scheduleNavAutoHide(delayMs = 2500) {
     clearNavAutoHide();
     navAutoHideTimer = setTimeout(() => {
-      const stillInSec2 = section2El ? section2El.getBoundingClientRect().top <= 160 : false;
-      if (stillInSec2 && !isPointerOverNav && !body.classList.contains('is-menu-open')) {
+      if (isInLowerSections() && !isPointerOverNav && !body.classList.contains('is-menu-open')) {
         body.classList.add('is-nav-hidden');
       }
       navAutoHideTimer = null;
@@ -84,8 +88,7 @@ export function initNavbar({ withAutoHide = true } = {}) {
     });
     dockedTopbar.addEventListener('pointerleave', () => {
       isPointerOverNav = false;
-      const inSec2 = section2El ? section2El.getBoundingClientRect().top <= 160 : false;
-      if (inSec2 && !body.classList.contains('is-nav-hidden')) {
+      if (isInLowerSections() && !body.classList.contains('is-nav-hidden')) {
         scheduleNavAutoHide(1800);
       }
     });
@@ -99,8 +102,8 @@ export function initNavbar({ withAutoHide = true } = {}) {
 
     const currentY = window.scrollY;
     const delta = currentY - lastScrollY;
-    const inSection2OrBelow = section2El ? section2El.getBoundingClientRect().top <= 160 : false;
-    const passedHeroHeadline = heroHeadline ? heroHeadline.getBoundingClientRect().bottom <= 84 : currentY > 260;
+    const inSection2OrBelow = isInLowerSections();
+    const passedHeroHeadline = heroHeadline ? heroHeadline.getBoundingClientRect().bottom <= 84 : currentY > 220;
 
     if (inSection2OrBelow) {
       if (delta > 4) {
